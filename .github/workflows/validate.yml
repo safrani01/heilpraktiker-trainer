@@ -17,10 +17,9 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-            .map(match => match[1]).filter(script => script.trim());
+          const scripts = html.split('<script>').slice(1).map(part => part.split('</script>')[0]).filter(script => script.trim());
           if (!scripts.length) throw new Error('Inline application scripts not found');
-          fs.writeFileSync('/tmp/app.js', scripts.join('\n;\n'));
+          fs.writeFileSync('/tmp/app.js', scripts.join(String.fromCharCode(10) + ';' + String.fromCharCode(10)));
           console.log('Extracted ' + scripts.length + ' inline script blocks.');
           NODE
       - name: Check JavaScript syntax
@@ -32,9 +31,9 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const topics = new Set([...html.matchAll(/addTopic\(\{id:'([^']+)'/g)].map(m => m[1]));
-          const lessons = new Set([...html.matchAll(/\{id:'([^']+)',title:'/g)].map(m => m[1]));
-          const questions = [...html.matchAll(/\bQ\('([^']+)','([^']+)'/g)];
+          const topics = new Set([...html.matchAll(/addTopic.{0,2}id:'([^']+)'/g)].map(m => m[1]));
+          const lessons = new Set([...html.matchAll(/id:'([^']+)',title:'/g)].map(m => m[1]));
+          const questions = [...html.matchAll(/Q[(]'([^']+)','([^']+)'/g)];
           const errors = [];
           for (const [, topic, lesson] of questions) {
             if (!topics.has(topic)) errors.push('Unknown topic: ' + topic);
@@ -46,7 +45,7 @@ jobs:
             if (!html.includes(feature)) errors.push('Missing learning feature: ' + feature);
           }
           if (errors.length) {
-            console.error(errors.join('\n'));
+            console.error(errors.join(String.fromCharCode(10)));
             process.exit(1);
           }
           console.log('Validated ' + topics.size + ' topics, ' + lessons.size + ' lesson identifiers and ' + questions.length + ' questions.');
