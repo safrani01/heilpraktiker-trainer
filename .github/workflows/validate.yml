@@ -34,6 +34,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
+          const academy = fs.readFileSync('academy.js', 'utf8');
           const topics = new Set([...html.matchAll(/addTopic.{0,2}id:'([^']+)'/g)].map(m => m[1]));
           const lessonMatches = [...html.matchAll(/id:'([^']+)',title:'/g)];
           const lessons = new Set(lessonMatches.map(m => m[1]));
