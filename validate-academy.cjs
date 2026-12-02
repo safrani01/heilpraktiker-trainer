@@ -54,6 +54,7 @@ if (app.CASE_BANK.length !== 50) throw new Error("Expected 50 clinical cases, go
 const caseIds = app.CASE_BANK.map(c => c.id);
 if (new Set(caseIds).size !== caseIds.length) throw new Error("Duplicate clinical case IDs found.");
 if (app.CASE_BANK.some(c => !c.title || !c.scenario || !Array.isArray(c.steps) || c.steps.length !== 3 || c.steps.some(s => !s[0] || !s[1]))) throw new Error("A clinical case is incomplete.");
+if (app.CASE_BANK.some(c => typeof c.source !== "string" || !/^https:\/\//.test(c.source))) throw new Error("A clinical case is missing its HTTPS source reference.");
 const lessonBlock = academy.match(/const LESSON_DEEP=\{([\s\S]*?)\n\};/);
 if (!lessonBlock) throw new Error("Lesson-specific deepening library is missing.");
 const lessonDeepCount = [...lessonBlock[1].matchAll(/^([a-z][a-z0-9]*):\[/gm)].length;
@@ -96,4 +97,4 @@ if (flowCount !== 8) throw new Error("Expected 8 visual emergency algorithms, go
 for (const label of ["ABCDE-Ersteinschätzung", "Säugling", "Anaphylaxie", "Hitzschlag"]) {
   if (!view.innerHTML.includes(label)) throw new Error("Missing emergency algorithm: " + label);
 }
-console.log("Academy checks passed: 6 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
+console.log("Academy checks passed: 6 x 60 unique exam questions, 50 sourced cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
