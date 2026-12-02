@@ -23,3 +23,5 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Kniegelenk-Anatomie | Kari Stammen | Public Domain | https://commons.wikimedia.org/wiki/File:Human_Knee_Anatomy.jpg |
 | Herzdruckmassage bei CPR (animierte Sequenz) | Bangkok Hospital Phuket / Mikael Häggström | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Chest_compressions.gif |
 | Krampfadern und Venenklappeninsuffizienz | National Heart, Lung, and Blood Institute | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Varicose_veins.jpg |
+| Atherosklerose: gesunde und verengte Arterie | National Heart, Lung, and Blood Institute | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Atherosclerosis_diagram.png |
+| Menschliche Niere (BioArt 229) | NIAID / Ryan Kissinger | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).png |
