@@ -2085,6 +2085,7 @@ function impo(){
   const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
   i.onchange=()=>{
     const file=i.files&&i.files[0];if(!file)return;
+    if(file.size>5*1024*1024){alert('Die Sicherungsdatei ist zu groß (maximal 5 MB).');return;}
     const r=new FileReader();
     r.onload=()=>{
       try{
@@ -2102,6 +2103,9 @@ function impo(){
         for(const k of ['st','done','cards','caseReview','daily','doneAt']){
           if(data[k]!==undefined&&(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k])))throw new Error('Ungültiger Datenbereich: '+k);
         }
+        if(data.sims!==undefined&&!Array.isArray(data.sims))throw new Error('Ungültiger Bereich für Prüfungsergebnisse.');
+        if(data.dailyGoal!==undefined&&(!Number.isFinite(Number(data.dailyGoal))||Number(data.dailyGoal)<5||Number(data.dailyGoal)>50))throw new Error('Ungültiges tägliches Lernziel.');
+        if(data.exam!==undefined&&(typeof data.exam!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(data.exam)))throw new Error('Ungültiges Prüfungsdatum.');
         const questionCount=Object.keys(data.st||{}).length;
         const caseCount=Object.keys(data.caseReview||{}).length;
         const when=parsed.exportedAt?new Date(parsed.exportedAt).toLocaleString('de-DE'):'ältere Sicherung';
