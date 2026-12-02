@@ -60,6 +60,16 @@ Die Fallvignetten sind didaktische Prüfungssimulationen, keine Diagnose- oder T
 - [American Diabetes Association: Standards of Care in Diabetes—2026, Abschnitt 6](https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic) – Hypoglykämie-Stufen: <70 mg/dl (<3,9 mmol/l), <54 mg/dl (<3,0 mmol/l) und schwere Hypoglykämie als Ereignis mit Hilfebedarf.
 - [British Thoracic Society: Guideline for oxygen use in adults in healthcare and emergency settings](https://thorax.bmj.com/content/72/1/ii1) – organische Ursachen bei Hyperventilation ausschließen; Rückatmung in Papiertüten wird nicht empfohlen.
 
+### Dokumentierte Korrekturen der Notfall- und Impflektionen (02.12.2026)
+
+- **Meningokokken:** MenB-Standardimpfung für Säuglinge ab 2 Monaten; MenACWY-Standardimpfung für 12- bis 14-Jährige, Nachholen bis unter 25 Jahre. Keine STIKO-Standardimpfung mehr gegen MenC im zweiten Lebensjahr.
+- **Hypoglykämie:** Warnschwelle unter 70 mg/dl (3,9 mmol/l); unter 54 mg/dl (3,0 mmol/l) klinisch bedeutsame Hypoglykämie. Eine schwere Hypoglykämie wird durch den erforderlichen Hilfebedarf und nicht allein durch einen Glukosewert definiert.
+- **Fremdkörperverlegung:** Erwachsenen-/Kinderalgorithmus von Säuglingen unterscheiden; bei Säuglingen Rückenschläge und Thoraxstöße, keine abdominalen Kompressionen.
+- **Schock und Anaphylaxie:** Schock möglichst in Rückenlage; passive Beinhebung nicht routinemäßig. Bei Anaphylaxie sitzen oder liegen lassen, nicht aufstehen oder gehen lassen; Adrenalin ist die entscheidende Erstmaßnahme.
+- **Hyperventilation:** Keine Rückatmung in Papier- oder Plastikbeutel; körperliche Ursachen müssen ausgeschlossen werden.
+- **Hitzschlag:** Neurologische Funktionsstörung bei Hitzeexposition ist ein zentrales Warnzeichen; sofortige aktive Kühlung und Notruf, ohne auf trockene Haut oder eine Temperaturmessung über 40 °C zu warten.
+- **Hypertensiver Notfall:** Akute Organschädigung ist entscheidend; ein hoher Messwert allein genügt nicht.
+
 ## Pädiatrie, Geriatrie und Arzneimittelsicherheit
 
 - [gesund.bund.de: Notruf und Notaufnahme bei Kindern](https://gesund.bund.de/wege-im-gesundheitswesen/kindheit/notfaelle/notruf-und-notaufnahme) – Warnzeichen schwerer kindlicher Erkrankungen und Notruf 112.
