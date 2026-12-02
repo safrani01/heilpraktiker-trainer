@@ -1147,7 +1147,7 @@ const nextExam=()=>{const d=new Date();const y=d.getFullYear();const c=[];
 const fmtISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  S=S||{};S.st=S.st||{};S.done=S.done||{};S.sims=S.sims||[];S.cards=S.cards||{};S.start=S.start||today();
+  S=S||{};S.st=S.st||{};S.done=S.done||{};S.sims=S.sims||[];S.cards=S.cards||{};S.caseReview=S.caseReview||{};S.start=S.start||today();
   S.exam=S.exam||fmtISO(nextExam());S.dark=!!S.dark;S.color=S.color||'#0f766e';if(S.dark)document.body.classList.add('dark');applyColor()}
 const COLORS=[['Türkis','#0f766e'],['Blau','#2563eb'],['Violett','#7c3aed'],['Rosa','#db2777'],['Rot','#dc2626'],['Orange','#ea580c'],['Grün','#16a34a'],['Schiefer','#475569']];
 function applyColor(){document.body.style.setProperty('--pri',S.color);document.body.style.setProperty('--pri2','color-mix(in srgb,'+S.color+' 14%,var(--card))');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.color}
@@ -1176,7 +1176,7 @@ function plan(){
 // ---- Views ----
 let tab='home';
 const TABS=[['home','🏠','Heute'],['themen','📚','Themen'],['trainer','✏️','Trainer'],['sim','⏱️','Prüfung'],['arch','🗂️','Archiv'],['karten','🃏','Karten'],['stat','📊','Mehr']];
-function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',fall:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
 function go(t,arg){tab=t;nav();window.scrollTo(0,0);V[t](arg)}
 const tg=t=>`<span class="tag ${t.prio}">${t.prio}</span>`;
 const V={};
@@ -1337,6 +1337,7 @@ V.karten=()=>{const known=Object.values(S.cards).filter(x=>x).length;
   $('#v').innerHTML=`<h2>Karten</h2>
   <div class="card"><h3>🖼️ Lernkarten</h3><p class="mut">Kurze Zusammenfassungen mit Abbildungen – Karte für Karte durchblättern (wichtigstes zuerst).</p><button class="b" onclick="openDeck('lern','A')">Alle Themen mit Priorität A</button><details><summary>Nach Thema</summary>${TOPICS.map(t=>row(t,'lern')).join('')}</details></div>
   <div class="card"><h3>🃏 Übungskarten</h3><p class="mut">Frage ansehen, selbst antworten, Karte umdrehen, bewerten. Falsche Karten kommen im Trainer wieder.</p><button class="b" onclick="openDeck('ueb','ALL')">Alle Fragen mischen</button><button class="b s" onclick="openDeck('ueb','DUE')">Fällige (${dueQs().length})</button><details><summary>Nach Thema</summary>${TOPICS.map(t=>row(t,'ueb')).join('')}</details></div>
+  <div class="card"><h3>🩺 Klinisches Falltraining</h3><p class="mut">Vier Notfallvignetten mit Prüferfragen. Antworte zuerst laut, vergleiche dann mit den Kernpunkten und bewerte dich selbst.</p><button class="b" onclick="go('fall')">Falltraining starten</button></div>
   <div class="card"><h3>🗣️ Mündliche Prüfung</h3><p class="mut">${known}/${CARDS.length} gewusst</p><button class="b" onclick="go('mund')">Karten öffnen</button></div>`};
 function openDeck(mode,id){let list;
   if(mode==='lern'){list=id==='A'?TOPICS.filter(t=>t.prio==='A').flatMap(t=>cardsFor(t.id)):cardsFor(id)}
@@ -1357,6 +1358,38 @@ function renderDeck(){const d=CK,c=d.list[d.i],n=d.list.length;let h='';
   const el=$('#kc');let x0=null,y0=null;el.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}};el.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;y0=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();el.dataset.swiped='1';deckMove(dx<0?1:-1)}}}
 function deckMove(k){const d=CK;const j=d.i+k;if(j<0)return;if(j>=d.list.length){alert('Geschafft! Alle Karten durch.');go('karten');return}d.i=j;d.flip=false;renderDeck();window.scrollTo(0,0)}
 function rate(ok){record(CK.list[CK.i],ok);deckMove(1)}
+// ---- Klinisches Falltraining ----
+const CASE_BANK=[
+{id:'thorax',title:'Akuter Brustschmerz',scenario:'Ein 58-jähriger Patient hat seit 25 Minuten starke Brustschmerzen mit Ausstrahlung in den linken Arm. Er ist blass, kaltschweißig und übel.',source:'https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-English/',steps:[
+['Was hat jetzt oberste Priorität?','Verdacht auf akutes Koronarsyndrom/Herzinfarkt: sofort 112 alarmieren, den Patienten nicht allein lassen, Ruhe ermöglichen und Bewusstsein sowie Atmung beobachten. Keine eigene Diagnostik darf den Notruf verzögern.'],
+['Welche gefährlichen Differenzialdiagnosen bedenken Sie?','Insbesondere Lungenembolie, Aortendissektion, Spannungspneumothorax und Perikardtamponade. Die Abgrenzung gehört in die ärztliche Notfalldiagnostik; ein Ausschluss in der Praxis ist nicht möglich.'],
+['Wie handeln Sie bis zum Eintreffen des Rettungsdienstes?','Beruhigen, überwachen, Rettungsdienst einweisen und Beginn, Verlauf, Vorerkrankungen sowie Medikamente mitteilen. Bei Bewusstlosigkeit und fehlender normaler Atmung nach Notruf/Leitstellenanweisung reanimieren und einen AED einsetzen, sobald verfügbar.']
+]},
+{id:'stroke',title:'Plötzliche neurologische Ausfälle',scenario:'Eine 72-jährige Patientin entwickelt plötzlich eine hängende rechte Mundseite, kann den rechten Arm kaum heben und spricht verwaschen.',source:'https://www.gesundheitsinformation.de/was-sind-die-anzeichen-eines-schlaganfalls.html',steps:[
+['Welche Verdachtsdiagnose stellen Sie und was tun Sie zuerst?','Akuter Schlaganfall ist dringend zu vermuten. Sofort 112 wählen und den Schlaganfallverdacht nennen. Nicht abwarten, ob die Symptome verschwinden.'],
+['Welche Informationen sind für den Rettungsdienst besonders wichtig?','Zeitpunkt des Beginns bzw. wann die Patientin zuletzt sicher symptomfrei war, beobachtete Ausfälle, Verlauf, Vorerkrankungen und bekannte Medikamente, insbesondere Gerinnungshemmer. FAST strukturiert Warnzeichen, ersetzt aber keine Diagnostik.'],
+['Welche Maßnahmen und Unterlassungen sind wichtig?','Patientin nicht allein lassen, beruhigen und Atmung/Bewusstsein beobachten. Nichts essen, trinken oder eigenständig Medikamente geben (mögliche Schluckstörung). Bei Bewusstlosigkeit mit normaler Atmung stabile Seitenlage; bei Kreislaufstillstand Reanimation.']
+]},
+{id:'anaphylaxie',title:'Schwere allergische Reaktion',scenario:'Wenige Minuten nach einem Insektenstich entwickelt eine 34-jährige Patientin generalisierte Quaddeln, Lippenschwellung, Atemnot und Schwindel. Sie wirkt zunehmend schwach.',source:'https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-English/',steps:[
+['Woran erkennen Sie die lebensbedrohliche Situation?','Rasch einsetzende Beschwerden mehrerer Organsysteme nach möglichem Allergenkontakt – hier Haut/Schleimhaut, Atemwege und Kreislauf. Eine Anaphylaxie bis hin zum anaphylaktischen Schock ist dringend anzunehmen.'],
+['Was ist die unmittelbare Priorität?','Sofort 112 alarmieren, Allergenkontakt beenden, Patientin nicht allein lassen und Bewusstsein/Atmung beobachten. Lagerung nach Zustand: bei Kreislaufproblemen flach mit angehobenen Beinen, bei ausgeprägter Atemnot atemerleichternde Position; nicht aufstehen oder gehen lassen.'],
+['Wie gehen Sie mit einem vorhandenen Adrenalin-Autoinjektor um?','Wenn ein eigener verordneter Autoinjektor vorhanden ist, die Patientin bei der Anwendung nach ihrem Notfallplan unterstützen und den Anweisungen der Leitstelle folgen. Den Notruf nicht verzögern. Bei Kreislaufstillstand Reanimation und AED.']
+]},
+{id:'meningitis',title:'Fieber, Nackensteife und Hautblutungen',scenario:'Ein 19-jähriger Patient hat starke Kopfschmerzen und Fieber, wirkt schwer krank und zeigt Nackensteife sowie punktförmige, nicht wegdrückbare Hautblutungen an den Beinen.',source:'https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Falldefinitionen/Falldefinitionen_des_RKI_2023.pdf',steps:[
+['Welche gefährliche Erkrankung müssen Sie dringend vermuten?','Eine bakterielle Meningitis bzw. invasive Meningokokken-Erkrankung mit möglicher Sepsis. Fieber, Meningismus und Petechien sind hochgradige Warnzeichen. Das Fehlen einzelner klassischer Zeichen schließt einen Notfall nicht aus.'],
+['Was ist jetzt zu veranlassen?','Sofort 112 alarmieren und den Verdacht klar benennen. Patienten nicht allein lassen, Bewusstsein und Atmung beobachten und geeignete Basishygiene/Schutzmaßnahmen beachten. Keine Verzögerung durch eigene Untersuchungen oder Hausmittel.'],
+['Welche rechtliche Grenze ist für Heilpraktiker entscheidend?','Feststellung und Behandlung der nach § 24 IfSG dem Arzt vorbehaltenen Infektionskrankheiten dürfen nicht durch Heilpraktiker erfolgen. Bei Verdacht unverzüglich notfallmedizinische Abklärung veranlassen; Meldepflichten nach IfSG beachten.']
+]}
+];
+let FC=null;
+function caseProgress(c){const vals=c.steps.map((_,i)=>S.caseReview[c.id+'_'+i]);return{done:vals.filter(Boolean).length,known:vals.filter(x=>x&&x.known).length}}
+function renderCaseList(){FC=null;const total=CASE_BANK.reduce((a,c)=>a+c.steps.length,0),done=CASE_BANK.reduce((a,c)=>a+caseProgress(c).done,0);
+ $('#v').innerHTML=`<div class="card"><button class="b s" onclick="go('karten')">← Karten</button><h2>🩺 Mündliches Falltraining</h2><p class="mut">Situation erfassen, Gefahr erkennen, Vorgehen begründen und Kompetenzgrenzen benennen.</p><div class="bar"><i style="width:${pct(done,total)}%"></i></div><p class="mut">${done} von ${total} Prüferfragen bearbeitet</p></div>${CASE_BANK.map(c=>{const p=caseProgress(c);return `<div class="card"><h3>${esc(c.title)}</h3><p class="mut">${p.done}/3 Fragen bearbeitet · ${p.known} sicher</p><button class="b" onclick="startCase('${c.id}')">${p.done?'Erneut üben':'Fall starten'}</button></div>`}).join('')}`;}
+function startCase(id){FC={id,step:0,reveal:false};renderCase();window.scrollTo(0,0)}
+function renderCase(){const c=CASE_BANK.find(x=>x.id===FC.id),step=c.steps[FC.step],p=caseProgress(c);
+ $('#v').innerHTML=`<div class="row"><button class="b s" onclick="renderCaseList()">← Fallübersicht</button><span class="mut">${FC.step+1}/3</span></div><div class="bar"><i style="width:${pct(FC.step+1,3)}%"></i></div><div class="card"><div class="mut">FALLBESCHREIBUNG</div><h2>${esc(c.title)}</h2><p>${esc(c.scenario)}</p></div><div class="card"><div class="mut">PRÜFERFRAGE ${FC.step+1}</div><h3>${esc(step[0])}</h3>${FC.reveal?`<div class="exp"><b>Erwartete Kernpunkte</b><p>${esc(step[1])}</p></div><p class="mut">Vergleiche deine laut formulierte Antwort mit den Kernpunkten und bewerte dich ehrlich.</p><button class="b r" onclick="rateCase(false)">Noch unsicher – wiederholen</button><button class="b" onclick="rateCase(true)">Sicher beantwortet</button>`:`<p class="mut">Antworte zuerst laut, als säßest du vor dem Prüfungsausschuss.</p><button class="b" onclick="FC.reveal=true;renderCase()">Musterantwort / Kernpunkte anzeigen</button>`}</div><div class="card mut">Bisher: ${p.known} sicher von ${p.done} bewerteten Fragen. <br><a href="${c.source}" target="_blank" rel="noopener noreferrer">Fachquelle zum Nachlesen ↗</a></div>`;}
+function rateCase(known){const c=CASE_BANK.find(x=>x.id===FC.id);S.caseReview[c.id+'_'+FC.step]={known,day:today()};save();if(FC.step<c.steps.length-1){FC.step++;FC.reveal=false;renderCase();window.scrollTo(0,0)}else{FC=null;renderCaseList()}}
+V.fall=renderCaseList;
 // ---- Mündlich ----
 let ci=0,cf=false;
 V.mund=()=>{const c=CARDS[ci];const k=S.cards;const known=Object.values(k).filter(x=>x).length;
