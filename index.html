@@ -39,6 +39,78 @@ details summary{cursor:pointer;font-weight:600}
 .kc{touch-action:pan-y;user-select:none;-webkit-user-select:none}.kc.lerncard{cursor:grab;transition:transform .18s ease,box-shadow .18s ease}.kc.lerncard:active{cursor:grabbing}.kc .cardhint{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 12px}.kc .ki{max-height:250px;overflow:hidden}.kc .ki .fig svg{max-height:225px}.kc .flipback{min-height:250px;display:flex;flex-direction:column;justify-content:center}@media(display-mode:standalone){header{padding-top:calc(12px + env(safe-area-inset-top,0px))}nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
 
 .kc .topic-photo{margin:0 auto 10px;max-width:100%;text-align:center}.kc .topic-photo img{display:block;width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:12px}.kc .topic-photo figcaption{font-size:10px;line-height:1.35;color:var(--mut);padding:6px 8px}.kc .topic-photo figcaption a{color:var(--acc);text-decoration:underline}
+
+/* ===== Lernakademie: premium, mobile-first visual system ===== */
+:root{--bg:#f3f7f8;--card:#fff;--tx:#172b35;--mut:#647782;--pri:#087f78;--pri2:#e1f4f1;--bd:#dce7e9;--ok:#16845b;--bad:#c64e56;--warn:#b7791f;--acc:#087f78}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.58;background:radial-gradient(ellipse at 12% 0%,rgba(13,148,136,.10),transparent 34%),var(--bg);letter-spacing:-.012em;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+body.dark{--bg:#0d171c;--card:#16252b;--tx:#e8f1f2;--mut:#a1b5ba;--pri:#42c7b6;--pri2:#173d3a;--bd:#2b4147;--acc:#42c7b6}
+header{background:linear-gradient(112deg,#075e63 0%,#087f78 54%,#159a8c 100%);padding:15px 18px 17px;box-shadow:0 8px 26px rgba(6,72,76,.18);border-bottom:1px solid rgba(255,255,255,.16)}
+header h1{font-size:clamp(17px,4.4vw,21px);font-weight:760;letter-spacing:-.035em;display:flex;align-items:center;gap:8px}
+header small{display:block;margin-left:34px;font-size:12px;letter-spacing:.025em;color:rgba(255,255,255,.82)}
+main{max-width:820px;margin:0 auto;padding:16px 15px 24px}
+nav{background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(207,222,225,.9);padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(22,52,61,.07)}
+body.dark nav{background:rgba(18,34,40,.96);border-color:var(--bd)}
+nav button{padding:7px 2px 5px;font-size:10px;font-weight:600;letter-spacing:.01em;transition:color .18s ease}
+nav button span{font-size:19px;margin-bottom:1px;filter:saturate(.75)}
+nav button.on{color:var(--pri)}
+nav button.on span{transform:translateY(-1px)}
+.card{background:var(--card);border:1px solid rgba(210,225,228,.85);border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 5px 18px rgba(31,67,76,.045);transition:box-shadow .2s ease,transform .2s ease}
+body.dark .card{border-color:var(--bd);box-shadow:0 7px 20px rgba(0,0,0,.12)}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.035em;font-weight:760;margin:5px 0 9px}
+h3{font-size:16px;line-height:1.35;letter-spacing:-.02em;font-weight:720;margin:5px 0 8px}
+.mut{color:var(--mut);font-size:13px}
+button.b,a.b{background:linear-gradient(135deg,#087f78,#0d9488);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:680;font-size:14px;letter-spacing:-.01em;box-shadow:0 4px 10px rgba(8,127,120,.13);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button.b:active{transform:scale(.975);filter:brightness(.96)}
+button.b.s{background:var(--pri2);color:var(--pri);box-shadow:none;border:1px solid rgba(8,127,120,.10)}
+button.b.r{background:#c64e56;box-shadow:0 4px 10px rgba(198,78,86,.12)}
+.row{gap:10px}
+.bar{height:9px;background:color-mix(in srgb,var(--bd) 82%,transparent);border-radius:99px;margin:10px 0 7px}
+.bar i{background:linear-gradient(90deg,#0d9488,#55c8a9);border-radius:99px}
+.opt{border:1px solid var(--bd);border-left:4px solid var(--pri);border-radius:13px;padding:13px 12px;box-shadow:0 2px 7px rgba(24,56,64,.025)}
+.opt .lt{width:28px;height:28px;background:var(--pri);font-weight:700}
+.opt.sel{box-shadow:0 0 0 2px var(--pri) inset;background:var(--pri2)}
+.exp{background:var(--pri2);border:1px solid rgba(8,127,120,.10);border-radius:13px;padding:12px}
+.pt{padding:11px 0;border-bottom:1px solid var(--bd)}
+.tag{border-radius:7px;padding:2px 8px;font-size:10px;letter-spacing:.04em}
+.kc{border:1px solid rgba(199,218,220,.9);border-radius:22px;box-shadow:0 14px 36px rgba(22,58,66,.10);background:var(--card);min-height:360px}
+.kh{background:linear-gradient(112deg,#075e63,#0b8b80);padding:15px 17px;font-size:14px;letter-spacing:-.01em}
+.kh small{margin-top:3px;font-size:12px;opacity:.82}
+.kc .ki{padding:14px;background:linear-gradient(180deg,#f7fbfa,#eef6f5)}
+body.dark .kc .ki{background:#1b3035}
+.kc .ki .fig svg{max-height:245px}
+.kc .topic-photo img{max-height:310px;border-radius:14px;background:#fff}
+.kc .topic-photo figcaption{font-size:10px;line-height:1.4;padding:8px 5px 2px}
+.kb{padding:17px 19px}
+.kb h3{font-size:20px;line-height:1.3}
+.kb li{margin:8px 0;line-height:1.55}
+.ks{font-size:17px;color:#d69b28}
+.kc .cardhint{font-size:11px;letter-spacing:.02em;padding-top:8px}
+.kc .flipback{min-height:260px}
+details{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}
+details summary{padding:5px 0;color:var(--pri)}
+input[type=date]{border-radius:11px;padding:10px 12px}
+.swb{width:40px;height:40px}
+.fig figcaption{line-height:1.4}
+#v>h2:first-child{margin:5px 2px 13px}
+#v>.card:first-child{margin-top:4px}
+#v .hero{position:relative;overflow:hidden;border:0;color:#fff;background:linear-gradient(120deg,#075e63 0%,#087f78 55%,#22a58f 100%);padding:22px 20px 19px;box-shadow:0 12px 28px rgba(5,94,99,.20)}
+#v .hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 49px rgba(255,255,255,.025)}
+#v .hero h2{font-size:25px;max-width:290px;margin:0 0 7px;position:relative;z-index:1}
+#v .hero .mut{color:rgba(255,255,255,.82);font-size:12px;position:relative;z-index:1}
+#v .hero .bar{background:rgba(255,255,255,.22);height:8px;position:relative;z-index:1;margin-top:19px}
+#v .hero .bar i{background:#b8f1d9}
+#v .hero .hero-meta{font-size:12px;color:rgba(255,255,255,.88);position:relative;z-index:1}
+#v .hero .hero-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);padding:5px 9px;border-radius:99px;font-size:11px;margin-bottom:14px;position:relative;z-index:1}
+#v .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+#v .quick-tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;min-height:82px;box-shadow:0 4px 13px rgba(31,67,76,.035)}
+#v .quick-tile strong{display:block;font-size:13px;margin-top:5px}
+#v .quick-tile small{font-size:11px;color:var(--mut)}
+#v .quick-tile .qi{font-size:20px}
+#v .section-head{display:flex;align-items:center;gap:8px;margin:20px 2px 8px}
+#v .section-head h3{margin:0;font-size:16px}
+#v .today-card{border-left:3px solid var(--pri)}
+@media(min-width:650px){main{padding:22px 24px 30px}#v .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.kc .ki{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1076,17 +1148,22 @@ V.home=()=>{const p=plan();const dueN=dueQs().length;
   const todayLs=p.ls.filter(x=>p.off<p.avail?x.day===p.off:false);
   const late=p.ls.filter(x=>x.day<Math.min(p.off,p.avail)&&!S.done[x.l.id]);
   const doneN=Object.keys(S.done).length;
-  let h=`<div class="card"><div class="row"><div><h2>Noch ${p.days} Tage bis zur Prüfung</h2><div class="mut">Schriftlich: ${S.exam.split('-').reverse().join('.')} · 60 Fragen · 120 Min. · 75 % zum Bestehen</div></div></div>
-  <div class="bar"><i style="width:${pct(doneN,p.ls.length)}%"></i></div><div class="mut">${doneN} von ${p.ls.length} Lektionen erledigt · ${p.avail} Lerntage + ${p.reserve} Tage Wiederholung</div></div>`;
-  if(p.off>=p.avail) h+=`<div class="card"><h3>🔁 Wiederholungsphase</h3><p class="mut">Jetzt nur noch wiederholen: fällige Fragen, schwache Themen und Probeprüfungen.</p></div>`;
+  let h=`<section class="card hero"><div class="hero-pill">✦ Dein persönlicher Lernplan</div><h2>Noch ${p.days} Tage bis zur Prüfung</h2><div class="mut">Schriftlich: ${S.exam.split('-').reverse().join('.')} · 60 Fragen · 120 Min. · 75 % zum Bestehen</div><div class="bar"><i style="width:${pct(doneN,p.ls.length)}%"></i></div><div class="hero-meta">${doneN} von ${p.ls.length} Lektionen abgeschlossen · ${p.avail} Lerntage + ${p.reserve} Tage Wiederholung</div></section>
+  <div class="quick-grid">
+    <div class="quick-tile" onclick="go('themen')"><span class="qi">📚</span><strong>Themen lernen</strong><small>Alle Lerngebiete</small></div>
+    <div class="quick-tile" onclick="go('karten')"><span class="qi">🗂️</span><strong>Lernkarten</strong><small>Wissen festigen</small></div>
+    <div class="quick-tile" onclick="dailyQuiz()"><span class="qi">🎯</span><strong>Tages-Quiz</strong><small>${dueN} Wiederholungen fällig</small></div>
+    <div class="quick-tile" onclick="go('stat')"><span class="qi">📈</span><strong>Lernfortschritt</strong><small>Deine Statistik</small></div>
+  </div>`;
+  if(p.off>=p.avail) h+=`<div class="card"><div class="section-head"><h3>🔁 Wiederholungsphase</h3></div><p class="mut">Jetzt nur noch wiederholen: fällige Fragen, schwache Themen und Probeprüfungen.</p></div>`;
   else{
-    h+=`<div class="card"><h3>📅 Heute zu lernen</h3>`;
+    h+=`<div class="section-head"><h3>📅 Heute auf deinem Lernplan</h3></div><div class="card today-card">`;
     h+=todayLs.map(x=>lessonRow(x)).join('')||'<p class="mut">Heute keine neue Lektion geplant.</p>';
     h+=`</div>`;
-    if(late.length)h+=`<div class="card"><h3>⏳ Nachholen (${late.length})</h3>${late.slice(0,6).map(lessonRow).join('')}</div>`;
+    if(late.length)h+=`<div class="section-head"><h3>⏳ Noch offen (${late.length})</h3></div><div class="card">${late.slice(0,6).map(lessonRow).join('')}</div>`;
   }
-  h+=`<div class="card"><h3>🎯 Tages-Quiz</h3><p class="mut">~8 Fragen: Heutige Lektionen + fällige Wiederholungen (${dueN} fällig).</p><button class="b" onclick="dailyQuiz()">Starten</button></div>`;
-  $('#v').innerHTML=h;$('#sub').textContent='Tag '+(Math.max(0,p.off)+1)+' · '+doneN+'/'+p.ls.length+' Lektionen';
+  h+=`<div class="section-head"><h3>🎯 Tägliche Wissensrunde</h3></div><div class="card"><p class="mut">Etwa 8 Fragen zu den heutigen Lektionen und fälligen Wiederholungen. Kleine Einheiten bringen dich Schritt für Schritt ans Ziel.</p><button class="b" onclick="dailyQuiz()">Quiz starten →</button></div>`;
+  $('#v').innerHTML=h;$('#sub').textContent='Lerntag '+(Math.max(0,p.off)+1)+' · '+doneN+'/'+p.ls.length+' Lektionen';
 };
 function lessonRow(x){const d=S.done[x.l.id];return `<div class="row pt"><div>${tg(x.t)}<b>${esc(x.t.icon)} ${esc(x.l.title)}</b><div class="mut">${esc(x.t.name)} · ${x.star}× ★★★${d?' · ✅':''}</div></div><button class="b s" onclick="go('lesson','${x.l.id}')">Öffnen</button></div>`}
 V.themen=()=>{
