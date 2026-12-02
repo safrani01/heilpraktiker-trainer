@@ -29,6 +29,4 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 - Die Abbildungen sind Lernhilfen. Sie ersetzen weder eine fachliche Prüfung der Inhalte noch klinische Diagnostik.
 
 | Variköse Venen und Klappeninsuffizienz | National Heart, Lung, and Blood Institute | Public Domain | https://commons.wikimedia.org/wiki/File:Varicose_veins.jpg |
-| Histopathologie des Lungenemphysems | Mikael Häggström, M.D. | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Histopathology_of_emphysema.jpg |
 
-| Menschliche Bauchspeicheldrüse | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Pancreas_(NIH_BioArt_239).png |
