@@ -1,9 +1,9 @@
 const fs = require("node:fs");
 const html = fs.readFileSync("index.html", "utf8");
 const errors = [];
-const topicIds = [...html.matchAll(/addTopic\\(\\{id:'([^']+)'/g)].map(m => m[1]);
-const lessonIds = new Set([...html.matchAll(/\\{id:'([^']+)',title:'[^']+',pts:\\[/g)].map(m => m[1]));
-const pattern = /Q\\('([^']+)','([^']+)','([^']*)',"((?:[^"\\\\]|\\\\.)*)",(\\[[\\s\\S]*?\\]),(\\[[\\d,\\s]*\\]),"((?:[^"\\\\]|\\\\.)*)"(?:,'([^']*)')?\\);/g;
+const topicIds = [...html.matchAll(/addTopic\(\{id:'([^']+)'/g)].map(m => m[1]);
+const lessonIds = new Set([...html.matchAll(/\{id:'([^']+)',title:'[^']+',pts:\[/g)].map(m => m[1]));
+const pattern = /Q\('([^']+)','([^']+)','([^']*)',"((?:[^"\\]|\\.)*)",(\[[\s\S]*?\]),(\[[\d,\s]*\]),"((?:[^"\\]|\\.)*)"(?:,'([^']*)')?\);/g;
 const questions = [...html.matchAll(pattern)].map((m, i) => {
   let options, correct;
   try { options = JSON.parse(m[5]); correct = JSON.parse(m[6]); }
@@ -23,7 +23,7 @@ for (const [i,q] of questions.entries()) {
   if (!Array.isArray(q.correct) || !q.correct.length || q.correct.some(x => !Number.isInteger(x) || x < 0 || x >= q.options.length) || new Set(q.correct).size !== q.correct.length) errors.push("Question " + i + " has invalid correct-answer indices.");
   if (q.options.some(x => typeof x !== "string" || !x.trim())) errors.push("Question " + i + " has an empty option.");
   if (!q.explanation.trim()) errors.push("Question " + i + " has no explanation.");
-  const key = q.prompt.toLocaleLowerCase("de-DE").normalize("NFC").replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  const key = q.prompt.toLocaleLowerCase("de-DE").normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (seen.has(key)) errors.push("Duplicate question prompt: \"" + q.prompt + "\" (records " + seen.get(key) + " and " + i + ").");
   else seen.set(key, i);
 }
@@ -32,6 +32,6 @@ for (const id of lessonIds) if (!byLesson.has(id)) errors.push("Lesson " + id + 
 if (topicIds.length !== 20) errors.push("Expected 20 topics, found " + topicIds.length + ".");
 if (lessonIds.size !== 84) errors.push("Expected 84 lesson records, found " + lessonIds.size + ".");
 if (questions.length !== 466) errors.push("Expected 466 question records, found " + questions.length + ".");
-if (errors.length) { console.error(errors.join("\\n")); process.exit(1); }
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("Question-bank audit passed: " + topicIds.length + " topics, " + lessonIds.size + " lessons, " + questions.length + " unique questions; options, answer indices, explanations and lesson links valid.");
 console.log("Per-topic question counts: " + Object.entries(byTopic).map(([id,n]) => id + "=" + n).join(", "));
