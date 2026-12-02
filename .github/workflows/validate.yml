@@ -33,6 +33,8 @@ jobs:
         run: node validate-media.cjs
       - name: Test academy exam sets and learning libraries
         run: node validate-academy.cjs
+      - name: Audit question bank quality and coverage
+        run: node validate-question-bank.cjs
       - name: Check current medical safety content
         run: node validate-medical.cjs
       - name: Validate PWA manifest
