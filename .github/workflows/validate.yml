@@ -66,6 +66,9 @@ jobs:
           for (const feature of ['function makeExamSets()', 'Musterprüfung ', 'const GLOSSARY=', 'const COMPARE=', 'A.V.notfall=', 'A.V.adaptiv=']) {
             if (!academy.includes(feature)) errors.push('Missing academy module: ' + feature);
           }
+          const glossary = academy.split('const GLOSSARY=[')[1]?.split('];')[0] || '';
+          if ([...glossary.matchAll(/\\[\"[^\"]+\",\"[^\"]+\"\\]/g)].length < 80) errors.push('German medical glossary is incomplete.');
+          if ([...academy.matchAll(/^\\[\"[^\"]+ und [^\"]+\",\\[\\[/gm)].length < 20) errors.push('Differential diagnosis comparison library is incomplete.');
           if (errors.length) {
             console.error(errors.join(String.fromCharCode(10)));
             process.exit(1);
