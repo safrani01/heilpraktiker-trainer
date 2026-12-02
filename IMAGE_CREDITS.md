@@ -15,6 +15,10 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Endokrine Drüsen | TheBartgry | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Endocrine_glands.png |
 | Anatomisches Augenmodell | RWhitwam | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Eye_model.png |
 | Übersicht menschlicher Organe (NIH BioArt 519) | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Anatomy_(NIH_BioArt_519_-_657946).png |
+| Masern-Exanthem (klinisches Foto) | CDC / National Center for Immunization and Respiratory Diseases | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Photo_of_childhood_rash_obtained_from_measles.jpg |
+| Thorax-Röntgenbild bei Lungentuberkulose | CDC Public Health Image Library (PHIL #2543) | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray.jpg |
+| Zecke in der Haut | Prowler9009 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Tick_in_my_skin.png |
+| Tinea corporis (Hautpilz) | Dr. Gandikota Raghurama Rao | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1403_Tinea_Corporis.jpg |
 
 ## Hinweise
 - Die Bilddateien werden derzeit direkt von Wikimedia Commons geladen; die App speichert sie beim Aufruf nach Möglichkeit für die spätere Offline-Nutzung zwischen.
