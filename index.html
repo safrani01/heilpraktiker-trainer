@@ -1784,6 +1784,50 @@ const CASE_BANK=[
 ['Welche rechtliche Grenze ist für Heilpraktiker entscheidend?','Feststellung und Behandlung der nach § 24 IfSG dem Arzt vorbehaltenen Infektionskrankheiten dürfen nicht durch Heilpraktiker erfolgen. Bei Verdacht unverzüglich notfallmedizinische Abklärung veranlassen; Meldepflichten nach IfSG beachten.']
 ]}
 ];
+
+CASE_BANK.push(
+{id:'asthma',title:'Schwerer Asthmaanfall',scenario:'Eine 26-jährige Patientin mit bekanntem Asthma ist stark kurzatmig, spricht nur einzelne Worte und setzt die Atemhilfsmuskulatur ein. Ihr Notfallspray bringt keine ausreichende Besserung.',source:'https://register.awmf.org/de/leitlinien/detail/020-009',steps:[
+['Welche Warnzeichen zeigen einen schweren Verlauf?','Sprechdyspnoe, ausgeprägte Atemarbeit, Erschöpfung, Zyanose, Bewusstseinsveränderung oder ein kaum hörbares Atemgeräusch sind hochgradige Warnzeichen. Ein leiser werdendes Atemgeräusch kann Erschöpfung bedeuten.'],
+['Was ist Ihre unmittelbare Priorität?','Sofort 112 alarmieren, Patientin nicht allein lassen, atemerleichternde Position ermöglichen, Bewusstsein und Atmung überwachen und den eigenen Notfallplan bzw. die Leitstellenanweisung beachten.'],
+['Welche Differenzialdiagnosen und Grenzen beachten Sie?','Unter anderem Anaphylaxie, Lungenembolie, Pneumothorax und akutes Koronarsyndrom bedenken. Keine Verzögerung durch eigene Diagnostik; die akute Versorgung gehört in den Rettungsdienst und ärztliche Behandlung.']
+]},
+{id:'hypogly',title:'Bewusstseinsstörung bei Diabetes',scenario:'Ein 64-jähriger Patient mit Diabetes ist plötzlich verwirrt, blass und stark verschwitzt. Er zittert und kann Fragen nur unklar beantworten.',source:'https://register.awmf.org/assets/guidelines/nvl-001l_S3_Typ-2-Diabetes_2026-02.pdf',steps:[
+['Welche Ursache müssen Sie sofort bedenken?','Eine Hypoglykämie ist bei Diabetes und adrenergen/neuroglykopenischen Symptomen dringend zu vermuten. Wenn verfügbar, Blutzucker messen, ohne Notfallhilfe zu verzögern.'],
+['Was tun Sie bei eingeschränktem Bewusstsein?','Nichts oral geben, wegen Aspirationsgefahr. Sofort 112 bei Bewusstseinsstörung, Atmung und Kreislauf überwachen und bei fehlender normaler Atmung nach Leitstellenanweisung reanimieren.'],
+['Welche Informationen sind für die Übergabe wichtig?','Bekannte Diabetesform, Insulin/Medikamente, letzte Mahlzeit, körperliche Belastung, gemessener Blutzucker, Beginn der Symptome und bereits ergriffene Maßnahmen mitteilen.']
+]},
+{id:'gi_bleed',title:'Akute gastrointestinale Blutung',scenario:'Ein 70-jähriger Patient berichtet über schwarzen teerartigen Stuhl. Er ist blass, schwach und klagt über Schwindel beim Aufstehen.',source:'https://www.gesundheitsinformation.de/',steps:[
+['Wie interpretieren Sie den schwarzen Stuhl?','Meläna kann auf eine obere gastrointestinale Blutung hinweisen. Zusammen mit Blässe, Schwäche und Orthostase besteht Verdacht auf relevante Blutung und Kreislaufgefährdung.'],
+['Was ist jetzt zu tun?','Bei Kreislaufzeichen oder deutlicher Schwäche sofort 112. Patient nicht allein lassen, sicher lagern, Bewusstsein und Atmung überwachen und keine orale Nahrungs- oder Medikamentengabe veranlassen.'],
+['Welche Angaben sind für den Rettungsdienst wichtig?','Beginn und Menge der Blutung, Erbrechen von Blut, Bauchschmerz, Vorerkrankungen, Antikoagulanzien/Thrombozytenhemmer, NSAR und Kreislaufwerte soweit verfügbar mitteilen.']
+]},
+{id:'sepsis',title:'Infektion mit Sepsisverdacht',scenario:'Eine 78-jährige Patientin wirkt seit dem Morgen stark verwirrt. Sie hat Fieber, schnelle Atmung, einen schnellen Puls und kalte feuchte Haut.',source:'https://www.rki.de/DE/Content/Infekt/IfSG/IfSG_node.html',steps:[
+['Welche gefährliche Komplikation müssen Sie vermuten?','Eine Sepsis mit möglicher Organdysfunktion. Akute Verwirrtheit, Tachypnoe, Tachykardie und Kreislaufzeichen bei möglicher Infektion sind Warnzeichen.'],
+['Was hat Vorrang?','Sofort 112 alarmieren, Infektions- und Sepsisverdacht ausdrücklich nennen, Patientin überwachen und eine rasche notfallmedizinische Versorgung ermöglichen.'],
+['Welche Besonderheit gilt bei älteren Menschen?','Schwere Infektionen können ohne hohes Fieber oder typische Beschwerden verlaufen. Akute Verwirrtheit oder plötzlicher Funktionsverlust können erste Hinweise sein.']
+]},
+{id:'appendix',title:'Akuter rechter Unterbauchschmerz',scenario:'Ein 19-jähriger Patient hat seit mehreren Stunden zunehmende Bauchschmerzen. Anfangs waren sie um den Nabel, inzwischen liegen sie rechts im Unterbauch. Dazu kommen Übelkeit und leichtes Fieber.',source:'https://www.awmf.org/leitlinien',steps:[
+['Welche Verdachtsdiagnose liegt nahe und welche Differenzialdiagnosen sind wichtig?','Appendizitis ist möglich. Differenzialdiagnosen sind unter anderem Gastroenteritis, Mesenteriallymphadenitis, Harnleiterstein, Harnwegsinfekt und – bei entsprechender Anatomie – gynäkologische Ursachen.'],
+['Welche Befunde würden die Dringlichkeit erhöhen?','Abwehrspannung, Loslassschmerz, zunehmender Schmerz, Kreislaufstörung, hohes Fieber oder reduzierter Allgemeinzustand. Eine Perforation oder Peritonitis muss bedacht werden.'],
+['Wie handeln Sie?','Zeitnahe dringliche ärztliche Abklärung veranlassen; bei schwerem Zustand oder Peritonitiszeichen 112. Keine Verzögerung durch wiederholte Selbsttests oder eigenständige Behandlung.']
+]},
+{id:'obstructed_kidney',title:'Fieber und Flankenschmerz bei Nierenkolik',scenario:'Ein 46-jähriger Patient hat wellenförmige Flankenschmerzen mit Ausstrahlung in die Leiste. Er hat Fieber und Schüttelfrost und wirkt zunehmend krank.',source:'https://www.awmf.org/leitlinien',steps:[
+['Welche gefährliche Konstellation müssen Sie erkennen?','Ein Harnleiterstein mit infiziertem Harnstau ist möglich. Fieber und Schüttelfrost bei Kolikschmerz können auf eine obstruierte infizierte Niere hinweisen.'],
+['Was ist die richtige Priorität?','Sofortige notfallmäßige urologische Abklärung; bei schwerem Allgemeinzustand, Kreislaufproblemen oder Sepsiszeichen 112.'],
+['Welche Informationen sind relevant?','Beginn und Verlauf der Schmerzen, Fieber/Schüttelfrost, Urinmenge, bekannte Steine, Einzelniere, Nierenerkrankungen, Medikamente und Allergien mitteilen.']
+]},
+{id:'acute_eye',title:'Akutes schmerzhaftes rotes Auge',scenario:'Eine 62-jährige Patientin entwickelt plötzlich starke Augenschmerzen, verschwommenes Sehen, Halos um Lichtquellen, Kopfschmerzen und Übelkeit.',source:'https://www.gesundheitsinformation.de/',steps:[
+['Welche Diagnose müssen Sie als Notfall erwägen?','Ein akuter Winkelblock (akutes Engwinkelglaukom) ist möglich. Es droht rascher und bleibender Sehverlust.'],
+['Was veranlassen Sie?','Unverzügliche augenärztliche Notfallversorgung organisieren. Bei schwerem Zustand oder fehlender sicherer Transportmöglichkeit Rettungsdienst rufen.'],
+['Welche Untersuchung oder Behandlung dürfen Sie nicht verzögern?','Keine Zeit durch eigene Experimente, Augendruckmanipulation oder nicht indizierte Tropfen verlieren. Die definitive Diagnostik und Behandlung ist augenärztlich.']
+]},
+{id:'suicide_crisis',title:'Akute psychische Krise mit Suizidgedanken',scenario:'Eine 31-jährige Person berichtet im Gespräch, sie wolle nicht mehr leben. Sie nennt einen konkreten Plan und sagt, die dafür vorgesehenen Mittel seien zu Hause verfügbar.',source:'https://www.telefonseelsorge.de/',steps:[
+['Wie schätzen Sie die Situation ein?','Konkreter Plan und verfügbare Mittel bedeuten eine akute Suizidgefahr. Ruhig, direkt und wertfrei nach Absicht, zeitlicher Nähe und unmittelbarer Sicherheit fragen.'],
+['Was ist sofort zu tun?','Person nicht allein lassen, unmittelbare professionelle Krisenhilfe organisieren und bei akuter Gefahr 112 verständigen. Gefährdungsmittel nur ohne Eigengefährdung und im Rahmen sicherer Möglichkeiten auf Abstand bringen.'],
+['Welche Gesprächsfehler müssen vermieden werden?','Nicht bagatellisieren, nicht moralisieren, keine Geheimhaltung versprechen und nicht allein auf einen späteren Termin verweisen. Beobachtungen und eingeleitete Maßnahmen sachlich dokumentieren.']
+]}
+);
+
 let FC=null;
 function caseProgress(c){const vals=c.steps.map((_,i)=>S.caseReview[c.id+'_'+i]);return{done:vals.filter(Boolean).length,known:vals.filter(x=>x&&x.known).length}}
 function renderCaseList(){FC=null;const total=CASE_BANK.reduce((a,c)=>a+c.steps.length,0),done=CASE_BANK.reduce((a,c)=>a+caseProgress(c).done,0);
