@@ -64,7 +64,7 @@ if (glossaryCount < 80) throw new Error("Expected at least 80 German glossary en
 const comparisonCount = [...academy.matchAll(/^\["[^"]+ und [^"]+",\[\[/gm)].length;
 if (comparisonCount < 20) throw new Error("Expected at least 20 comparison tables, got " + comparisonCount);
 const allIds = new Set();
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 6; i++) {
   app.startExam(i);
   if (!app.QZ || app.QZ.list.length !== 60) throw new Error("Musterprüfung " + (i + 1) + " does not contain 60 questions.");
   const actualByTopic = Object.fromEntries(topics.map(t => [t.id, 0]));
@@ -84,8 +84,8 @@ for (let i = 0; i < 4; i++) {
     allIds.add(item.q.id);
   }
 }
-if (allIds.size !== 240) throw new Error("Expected 240 unique exam questions, got " + allIds.size);
+if (allIds.size !== 360) throw new Error("Expected 360 unique exam questions, got " + allIds.size);
 for (const name of ["glossar", "vergleich", "notfall", "adaptiv", "sim", "mehr", "arch"]) {
   if (typeof app.V[name] !== "function") throw new Error("Missing academy view: " + name);
 }
-console.log("Academy checks passed: 4 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
+console.log("Academy checks passed: 6 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
