@@ -29,3 +29,6 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 - Die in der App vorhandenen, selbst erstellten SVG-Schemata sind keine externen Commons-Dateien und werden daher hier nicht einzeln aufgeführt.
 - Die Abbildungen sind Lernhilfen. Sie ersetzen weder eine fachliche Prüfung der Inhalte noch klinische Diagnostik.
 
+
+| Atherosklerose: gesunde und verengte Arterie | National Heart, Lung, and Blood Institute | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Atherosclerosis_diagram.png |
+| Menschliche Niere (BioArt 229) | NIAID / Ryan Kissinger | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).png |
