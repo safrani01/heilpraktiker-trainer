@@ -35,6 +35,8 @@ jobs:
         run: node validate-academy.cjs
       - name: Audit question bank quality and coverage
         run: node validate-question-bank.cjs
+      - name: Validate progress backup and restore safety
+        run: node validate-progress-backup.cjs
       - name: Check current medical safety content
         run: node validate-medical.cjs
       - name: Validate PWA manifest
