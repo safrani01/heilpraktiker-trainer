@@ -1410,7 +1410,7 @@ V.fall=renderCaseList;
 // ---- Mündlich ----
 let ci=0,cf=false;
 V.mund=()=>{const c=CARDS[ci];const k=S.cards;const known=Object.values(k).filter(x=>x).length;
-  $('#v').innerHTML=`<button class="b s" onclick="go('karten')">← Karten</button><h2>Mündliche Prüfung</h2><p class="mut">Typische Fragen der mündlichen Prüfung. Erst laut antworten, dann umdrehen. ${known}/${CARDS.length} gewusst.</p>
+  $('#v').innerHTML=`<button class="b s" onclick="go('karten')">← Karten</button><h2>Mündliche Prüfung</h2><p class="mut">Typische Fragen der mündlichen Prüfung. Erst laut antworten, dann umdrehen. ${known}/${CARDS.length} gewusst.</p><button class="b" onclick="go('fall')">🩺 Klinische Fälle trainieren</button>
   <div class="card flip" onclick="cf=!cf;V.mund()">${cf?esc(c[1]):'<b>'+esc(c[0])+'</b>'}</div><div class="mut" style="text-align:center">${ci+1}/${CARDS.length} · Tippen zum Umdrehen</div>
   <div class="row"><button class="b s" onclick="ci=(ci+CARDS.length-1)%CARDS.length;cf=false;V.mund()">←</button><button class="b r" onclick="S.cards[ci]=false;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Nicht gewusst</button><button class="b" onclick="S.cards[ci]=true;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Gewusst</button></div>`};
 // ---- Statistik / Einstellungen ----
