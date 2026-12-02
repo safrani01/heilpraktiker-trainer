@@ -19,6 +19,9 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Thorax-Röntgenbild bei Lungentuberkulose | CDC Public Health Image Library (PHIL #2543) | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray.jpg |
 | Zecke in der Haut | Prowler9009 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Tick_in_my_skin.png |
 | Tinea corporis (Hautpilz) | Dr. Gandikota Raghurama Rao | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1403_Tinea_Corporis.jpg |
+| CT-Bildgebung bei Schlaganfall | Goleisureintl | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Brain_CT_Scan_for_Stroke_Diagnosis.jpg |
+| Kniegelenk-Anatomie | Kari Stammen | Public Domain | https://commons.wikimedia.org/wiki/File:Human_Knee_Anatomy.jpg |
+| Herzdruckmassage bei CPR (animierte Sequenz) | Bangkok Hospital Phuket / Mikael Häggström | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Chest_compressions.gif |
 
 ## Hinweise
 - Die Bilddateien werden derzeit direkt von Wikimedia Commons geladen; die App speichert sie beim Aufruf nach Möglichkeit für die spätere Offline-Nutzung zwischen.
