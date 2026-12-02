@@ -38,3 +38,11 @@ Medizinische Lerninhalte (Diagnostik, Differenzialdiagnosen, Notfälle, Infektio
 - § 9 Abs. 4 IfSG: Die Meldung geht grundsätzlich an das Gesundheitsamt des derzeitigen oder letzten Aufenthaltsorts der betroffenen Person, nicht pauschal an das Gesundheitsamt ihres Wohnorts.
 - MPBetreibV, Anlage 2: Nichtinvasive Blutdruckmessgeräte 2 Jahre; medizinische Elektrothermometer 2 Jahre; Infrarot-Strahlungsthermometer 1 Jahr.
 - HWG: Ein pauschales Verbot sämtlicher Vorher-Nachher-Bilder oder sämtlicher Patientendankschreiben wäre zu weit. § 11 HWG enthält differenzierte Tatbestände; für operative plastisch-chirurgische Eingriffe besteht ein ausdrückliches Verbot vergleichender Vorher-Nachher-Werbung.
+
+## Notfall- und Falltraining (Stand: 02.12.2026)
+
+- [European Resuscitation Council: Guidelines 2025](https://www.erc.edu/science-research/guidelines/guidelines-2025/guidelines-2025-English/) – aktuelle europäische Empfehlungen zu Basismaßnahmen, Reanimation, AED und Erster Hilfe.
+- [Gesundheitsinformation.de (IQWiG): Anzeichen eines Schlaganfalls](https://www.gesundheitsinformation.de/was-sind-die-anzeichen-eines-schlaganfalls.html) – Warnzeichen und Erste-Hilfe-Maßnahmen; bei Verdacht sofort 112.
+- [Robert Koch-Institut: Falldefinitionen zur Übermittlungspflicht](https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Falldefinitionen/Falldefinitionen_des_RKI_2023.pdf) – klinische Kriterien u. a. für invasive Meningokokken-Erkrankungen.
+
+Die Fallvignetten sind didaktische Prüfungssimulationen, keine Diagnose- oder Therapieanleitungen. In realen Notfällen gelten die aktuelle Leitstellenanweisung, die geltenden Leitlinien und die gesetzlichen Kompetenzgrenzen.
