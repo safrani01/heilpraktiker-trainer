@@ -2034,6 +2034,7 @@ function impo(){const i=document.createElement('input');i.type='file';i.accept='
 window.HPApp={get state(){return S},save:save,TOPICS:TOPICS,QS:QS,LES:LES,TM:TM,V:V,CASE_BANK:CASE_BANK,quiz:quiz,dueQs:dueQs,wrongQs:wrongQs,shuffle:shuffle,pct:pct,esc:esc,go:go,startCase:startCase,finishSim:finishSim,get QZ(){return QZ},set QZ(v){QZ=v},get simTimer(){return simT},set simTimer(v){simT=v},startSim:startSim};
 load();go('home');if('serviceWorker' in navigator){
 window.addEventListener('load',async()=>{
+  sessionStorage.removeItem('hp-sw-reloaded');
   const hadController=!!navigator.serviceWorker.controller;
   if(hadController){
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
