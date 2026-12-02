@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><title>Heilpraktiker-Trainer</title><style>:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--pri:#0f766e;--pri2:#ccfbf1;--bd:#e4e7ec;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 54C11 39 5 22 15 13c8-7 15-3 17 4 2-7 9-11 17-4 10 9 4 26-17 41z' fill='%23fff'/%3E%3Cpath d='M16 33h10l4-10 6 18 4-8h8' stroke='%230f766e' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 54C11 39 5 22 15 13c8-7 15-3 17 4 2-7 9-11 17-4 10 9 4 26-17 41z' fill='%23fff'/%3E%3Cpath d='M16 33h10l4-10 6 18 4-8h8' stroke='%230f766e' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Heilpraktiker-Trainer</title><style>:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--pri:#0f766e;--pri2:#ccfbf1;--bd:#e4e7ec;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
 body.dark{--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mut:#98a2b3;--pri:#2dd4bf;--pri2:#123a38;--bd:#2a3340}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:76px}
 header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}header h1{margin:0;font-size:18px}header small{opacity:.9}
@@ -20,7 +20,22 @@ button.b.s{background:var(--pri2);color:var(--pri)}button.b.r{background:var(--b
 .flip{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;padding:20px;cursor:pointer}
 input[type=date]{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
 details summary{cursor:pointer;font-weight:600}
-</style></head><body><header><h1>🩺 Heilpraktiker-Trainer</h1><small id="sub"></small></header><main id="v"></main>
+
+.opt{display:flex;gap:10px;align-items:flex-start;border-left-width:8px}
+.opt{border-left-color:var(--pri)}.opt .lt{background:var(--pri);flex:none;width:26px;height:26px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.opt.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.22)}.opt.no{border-color:var(--bad);background:rgba(220,38,38,.2)}
+.fig{margin:0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.pt.s3{border-left:5px solid var(--pri);padding-left:8px}.pt.s2{border-left:5px solid color-mix(in srgb,var(--pri) 50%,transparent);padding-left:8px}.pt.s1{border-left:5px solid var(--bd);padding-left:8px}
+.heart{display:inline-block;width:26px;height:26px;vertical-align:-5px;margin-right:6px}
+
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.swb{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--bd)}.swb.on{box-shadow:0 0 0 3px var(--tx)}
+.kc{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:12px 0;overflow:hidden;min-height:320px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.kh{background:var(--pri);color:#fff;padding:12px 16px;font-weight:700}.kh small{display:block;font-weight:400;opacity:.9;font-size:13px}
+.ki{padding:10px;background:#f8fafc}.kb{padding:14px 18px}.kb h3{font-size:19px;margin:6px 0 10px}.kb ul{padding-left:20px;margin:0}.kb li{margin:6px 0}
+.ks{color:var(--pri);font-weight:700;font-size:18px}.kb ul.opts{list-style:none;padding:0}.kb ul.opts li{padding:8px 10px;border:1px solid var(--bd);border-radius:10px}
+.flipc{cursor:pointer}
+</style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker-Trainer</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
 function Q(topic,lesson,type,q,opts,correct,expl,tag){
@@ -872,6 +887,141 @@ Q('sinne','si1','s',"Welcher Befund ist typisch für eine akute Otitis media?",[
 Q('sinne','si1','s',"Drehschwindelanfälle, Tinnitus und Hörminderung über Stunden sprechen für:",["Morbus Menière","BPPV","Hörsturz","Otitis externa","Akustikusneurinom immer"],[0],"BPPV: Sekunden, lageabhängig.");
 Q('patho','pa1','s',"Was versteht man unter einem Karzinom?",["Maligner Tumor epithelialen Ursprungs","Maligner Tumor des Bindegewebes","Gutartiger Tumor","Tumor des Knorpels","Entzündung"],[0],"Sarkom = mesenchymal; Adenom = gutartiger Drüsentumor.");
 Q('patho','pa2','s',"Welches Merkmal spricht für Malignität eines Tumors?",["Infiltratives Wachstum mit Metastasierung","Verdrängendes Wachstum mit Kapsel","Langsames Wachstum","Scharfe Abgrenzung","Keine Zellatypien"],[0],"Zellatypien, Kern-Plasma-Relation ↑, Mitosen.");
+
+// Eigene schematische Abbildungen (SVG) je Lektion
+const IMG={};
+const _s=(h,body,cap)=>`<figure class="fig"><svg viewBox="0 0 360 ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><rect width="360" height="${h}" rx="10" fill="#f8fafc"/>${body}</svg><figcaption>${cap}</figcaption></figure>`;
+const _t=(x,y,s,o)=>{o=o||{};return `<text x="${x}" y="${y}" font-size="${o.z||11}" fill="${o.c||'#1e293b'}" text-anchor="${o.a||'middle'}" font-weight="${o.w||400}">${s}</text>`};
+const _heart=(extra)=>`<path d="M180 250 C95 195 70 120 100 80 C125 50 165 62 180 95 C195 62 235 50 260 80 C290 120 265 195 180 250Z" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>${extra||''}`;
+// Herz: Erregungsleitung + EKG
+IMG.h1=_s(352,
+ `<g>${_heart(`<line x1="180" y1="95" x2="180" y2="235" stroke="#b91c1c" stroke-width="2"/><line x1="105" y1="150" x2="255" y2="150" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4"/>
+ <circle cx="225" cy="85" r="7" fill="#2563eb"/><circle cx="188" cy="140" r="6" fill="#7c3aed"/><path d="M188 146 L182 175 L150 215 M182 175 L214 215" stroke="#16a34a" stroke-width="3" fill="none"/>`)}
+ ${_t(262,62,'① Sinusknoten',{a:'start',z:10,c:'#2563eb'})}${_t(262,74,'60–80/min',{a:'start',z:9,c:'#2563eb'})}${_t(205,142,'② AV-Knoten',{a:'start',z:10,c:'#7c3aed'})}${_t(12,220,'③ His-Bündel →',{a:'start',z:10,c:'#16a34a'})}${_t(12,233,'Tawara-Schenkel → Purkinje',{a:'start',z:10,c:'#16a34a'})}</g>
+ <path d="M10 305 H50 q5 -18 12 0 H85 l5 6 l7 -40 l7 52 l6 -18 H135 q15 -26 32 0 H350" stroke="#0f766e" stroke-width="2" fill="none"/>
+ ${_t(56,284,'P',{c:'#0f766e'})}${_t(104,270,'R',{c:'#0f766e'})}${_t(104,330,'QRS',{c:'#0f766e',z:9})}${_t(150,282,'T',{c:'#0f766e'})}${_t(180,346,'P = Vorhof · QRS = Kammer · T = Rückbildung',{z:9.5,c:'#475569'})}`,
+ 'Erregungsleitung des Herzens und normale EKG-Kurve (schematisch)');
+// Herz: Kranzarterien
+IMG.h2=_s(280,
+ `${_heart(`<path d="M140 90 Q120 140 135 200" stroke="#1d4ed8" stroke-width="4" fill="none"/><path d="M215 90 Q245 140 225 205" stroke="#0f766e" stroke-width="4" fill="none"/><path d="M180 100 L180 215" stroke="#d97706" stroke-width="4" fill="none"/>`)}
+ ${_t(10,100,'RCX',{a:'start',c:'#1d4ed8',w:700})}${_t(10,113,'(Hinterwand/Seite)',{a:'start',c:'#1d4ed8',z:9})}
+ ${_t(350,100,'RCA',{a:'end',c:'#0f766e',w:700})}${_t(350,113,'(Hinterwand, Sinusknoten)',{a:'end',c:'#0f766e',z:9})}
+ ${_t(10,235,'LAD (RIVA): Vorderwand,',{a:'start',c:'#d97706',z:10,w:700})}${_t(10,248,'Septum – häufigster Infarkt',{a:'start',c:'#d97706',z:10})}`,
+ 'Koronararterien und typische Infarktlokalisation (Schema)');
+// Herz: Klappen & Blutfluss
+IMG.h3=_s(300,
+ `${_heart(`<line x1="180" y1="95" x2="180" y2="235" stroke="#b91c1c" stroke-width="2"/><line x1="105" y1="150" x2="255" y2="150" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4"/>`)}
+ ${_t(140,125,'RA',{z:13,w:700,c:'#1d4ed8'})}${_t(222,125,'LA',{z:13,w:700,c:'#b91c1c'})}${_t(140,200,'RV',{z:13,w:700,c:'#1d4ed8'})}${_t(222,200,'LV',{z:13,w:700,c:'#b91c1c'})}
+ ${_t(10,30,'Klappen: Trikuspidal (RA→RV) · Pulmonal (RV→A. pulm.)',{a:'start',z:10})}${_t(10,44,'Mitral (LA→LV) · Aortenklappe (LV→Aorta)',{a:'start',z:10})}
+ ${_t(10,275,'Blau = sauerstoffarm · Rot = sauerstoffreich',{a:'start',z:10})}${_t(10,290,'Systolikum: Aortenstenose, Mitralinsuffizienz · Diastolikum: Aorteninsuffizienz, Mitralstenose',{a:'start',z:8.5,c:'#475569'})}`,
+ 'Herzkammern, Klappen und Blutfluss');
+// Lunge
+IMG.at1=_s(280,
+ `<rect x="172" y="20" width="16" height="70" rx="6" fill="#bae6fd" stroke="#0369a1"/>
+ <path d="M180 90 L140 130 M180 90 L220 130" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+ <path d="M135 60 C60 80 50 200 85 245 C110 262 140 245 142 215 L142 110 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+ <path d="M225 60 C300 80 310 200 275 245 C250 262 220 245 218 215 L218 110 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+ <path d="M70 130 L142 140 M80 190 L142 175" stroke="#b45309" stroke-dasharray="4"/><path d="M290 160 L218 150" stroke="#b45309" stroke-dasharray="4"/>
+ ${_t(105,100,'rechts:',{z:10,w:700})}${_t(105,112,'3 Lappen',{z:10})}${_t(255,100,'links:',{z:10,w:700})}${_t(255,112,'2 Lappen',{z:10})}
+ ${_t(180,12,'Trachea',{z:10,c:'#0369a1'})}${_t(180,275,'Obstruktion: Ausatmung erschwert · Restriktion: Einatmung eingeschränkt',{z:9,c:'#475569'})}`,
+ 'Atemwege und Lungenlappen (Schema)');
+// Verdauung
+IMG.v1=_s(310,
+ `<rect x="165" y="15" width="12" height="55" rx="5" fill="#fbcfe8" stroke="#be185d"/>
+ <path d="M170 70 C110 80 100 150 150 165 C185 170 205 140 195 120" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+ <path d="M195 165 C230 160 240 190 215 200 C190 210 190 235 215 240 C250 245 265 215 285 225" fill="none" stroke="#c2410c" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+ <path d="M80 195 V245 H285 V120 H80 V160" fill="none" stroke="#7c3aed" stroke-width="10" stroke-linecap="round" opacity=".45"/>
+ <ellipse cx="240" cy="95" rx="40" ry="18" fill="#86efac" stroke="#15803d"/>
+ ${_t(240,99,'Leber',{z:10,c:'#14532d'})}${_t(85,92,'Magen',{z:10,a:'start'})}${_t(150,262,'Dünndarm',{z:10,c:'#9a3412'})}${_t(182,150,'Kolon (Dickdarm)',{z:10,c:'#5b21b6'})}
+ ${_t(10,288,'Ulcus duodeni: Nüchternschmerz · Ulcus ventriculi: nach dem Essen',{a:'start',z:9})}${_t(10,302,'Crohn: gesamter Trakt · Colitis ulcerosa: nur Kolon',{a:'start',z:9})}`,
+ 'Verdauungstrakt (Übersicht, vereinfacht)');
+// Leber / Galle / Pankreas
+IMG.l2=_s(260,
+ `<ellipse cx="110" cy="70" rx="85" ry="42" fill="#bbf7d0" stroke="#15803d"/>${_t(100,74,'Leber',{c:'#14532d'})}
+ <ellipse cx="150" cy="135" rx="20" ry="30" fill="#fde047" stroke="#a16207"/>${_t(150,139,'Gallenbl.',{z:9,c:'#713f12'})}
+ <path d="M140 105 L185 150 V185" stroke="#a16207" stroke-width="5" fill="none"/>${_t(200,160,'Ductus choledochus',{a:'start',z:10,c:'#a16207'})}
+ <path d="M185 185 C150 190 140 215 160 225 H300 C330 225 330 200 300 195 H215" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>${_t(240,214,'Pankreas',{c:'#7c2d12'})}
+ <path d="M185 185 V235" stroke="#7c3aed" stroke-width="8" opacity=".5"/>${_t(180,252,'Duodenum / Papilla Vateri',{z:10,c:'#5b21b6'})}
+ ${_t(345,40,'Gallenkolik: re. Oberbauch → Schulter',{a:'end',z:9})}${_t(345,53,'Pankreatitis: gürtelförmig → Rücken',{a:'end',z:9})}${_t(345,66,'Courvoisier: schmerzloser Ikterus + tastbare GB',{a:'end',z:9})}`,
+ 'Leber, Gallenwege und Pankreas (Schema)');
+// Ikterus
+IMG.l1=_s(250,
+ `<rect x="10" y="20" width="90" height="42" rx="8" fill="#fecaca" stroke="#b91c1c"/>${_t(55,38,'Hämolyse',{z:11,w:700})}${_t(55,52,'Hämoglobin → Bilirubin',{z:8})}
+ <rect x="135" y="20" width="90" height="42" rx="8" fill="#bbf7d0" stroke="#15803d"/>${_t(180,38,'Leber',{w:700})}${_t(180,52,'Konjugation',{z:9})}
+ <rect x="260" y="20" width="90" height="42" rx="8" fill="#fde68a" stroke="#a16207"/>${_t(305,38,'Galle / Darm',{w:700})}${_t(305,52,'Stuhlfarbe',{z:9})}
+ <path d="M100 41 H135 M225 41 H260" stroke="#475569" stroke-width="2"/>
+ ${_t(55,95,'prähepatisch',{w:700,c:'#b91c1c'})}${_t(55,109,'indirektes Bili ↑',{z:10})}${_t(55,122,'Urin normal',{z:10})}${_t(55,135,'LDH ↑ Hapto ↓',{z:10})}
+ ${_t(180,95,'intrahepatisch',{w:700,c:'#15803d'})}${_t(180,109,'GPT/GOT ↑',{z:10})}${_t(180,122,'direktes + indirektes ↑',{z:10})}${_t(180,135,'Urin dunkel',{z:10})}
+ ${_t(305,95,'posthepatisch',{w:700,c:'#a16207'})}${_t(305,109,'direktes Bili ↑',{z:10})}${_t(305,122,'γ-GT, AP ↑',{z:10})}${_t(305,135,'acholischer Stuhl',{z:10})}${_t(305,148,'dunkler Urin, Juckreiz',{z:10})}
+ ${_t(180,200,'Faustregel: wasserlösliches (direktes) Bilirubin → Urin dunkel',{z:10,c:'#475569'})}${_t(180,216,'Kein Bilirubin im Darm → Stuhl hell (acholisch)',{z:10,c:'#475569'})}`,
+ 'Ikterusformen im Vergleich');
+// Niere
+IMG.ni1=_s(290,
+ `<path d="M120 40 C75 40 70 110 100 125 C115 130 120 115 118 100 C115 85 130 70 135 60 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+ <path d="M240 40 C285 40 290 110 260 125 C245 130 240 115 242 100 C245 85 230 70 225 60 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+ <path d="M125 90 C140 150 165 190 170 215 M235 90 C220 150 195 190 190 215" stroke="#0369a1" stroke-width="5" fill="none"/>
+ <ellipse cx="180" cy="240" rx="42" ry="30" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+ <path d="M180 270 V285" stroke="#0369a1" stroke-width="5"/>
+ ${_t(60,60,'Niere',{z:11,w:700})}${_t(300,60,'Niere',{z:11,w:700})}${_t(180,244,'Blase',{z:11,w:700})}${_t(130,175,'Harnleiter',{z:10,a:'end',c:'#0369a1'})}${_t(225,285,'Harnröhre',{z:10,a:'start',c:'#0369a1'})}
+ ${_t(180,20,'Enge Stellen der Harnleiter: Abgang · Kreuzung Iliakalgefäße · Blasenmündung',{z:8.5,c:'#475569'})}`,
+ 'Niere und ableitende Harnwege (Schema)');
+// Zyklus
+IMG.gy1=_s(280,
+ `<line x1="30" y1="230" x2="340" y2="230" stroke="#94a3b8"/>
+ <path d="M30 210 C70 200 100 120 150 90 C170 100 175 150 200 160 C230 125 260 120 280 150 C300 190 320 210 340 215" fill="none" stroke="#2563eb" stroke-width="3"/>
+ <path d="M30 225 H165 C195 190 230 80 255 80 C280 90 300 200 340 225" fill="none" stroke="#16a34a" stroke-width="3"/>
+ <path d="M140 230 V60 Q150 40 160 60 V230" fill="#f59e0b" opacity=".35"/>
+ <path d="M30 250 H165 L170 242 H340" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+ ${_t(75,110,'Östrogen',{c:'#2563eb',w:700,z:10})}${_t(280,70,'Progesteron',{c:'#16a34a',w:700,z:10})}${_t(150,35,'LH-Peak → Ovulation (Tag 14)',{c:'#b45309',z:10})}${_t(250,265,'Basaltemperatur ↑ (+0,3–0,5 °C)',{c:'#dc2626',z:10})}
+ ${_t(95,245,'Follikelphase',{z:9,c:'#475569'})}${_t(260,245,'Lutealphase',{z:9,c:'#475569'})}${_t(30,22,'Zyklus (28 Tage)',{a:'start',w:700,z:11})}`,
+ 'Hormonverlauf im weiblichen Zyklus (schematisch)');
+// Hormonachse
+IMG.en2=_s(290,
+ `<rect x="130" y="12" width="100" height="32" rx="8" fill="#e9d5ff" stroke="#7e22ce"/>${_t(180,32,'Hypothalamus',{w:700})}
+ <rect x="130" y="75" width="100" height="32" rx="8" fill="#fbcfe8" stroke="#be185d"/>${_t(180,95,'Hypophyse',{w:700})}
+ <path d="M180 44 V75 M180 107 V135" stroke="#475569" stroke-width="2"/>
+ <rect x="20" y="135" width="105" height="40" rx="8" fill="#bbf7d0" stroke="#15803d"/>${_t(72,152,'Schilddrüse',{w:700})}${_t(72,166,'T3 / T4',{z:10})}
+ <rect x="135" y="135" width="105" height="40" rx="8" fill="#fed7aa" stroke="#c2410c"/>${_t(187,152,'Nebennierenrinde',{w:700,z:10})}${_t(187,166,'Cortisol',{z:10})}
+ <rect x="250" y="135" width="95" height="40" rx="8" fill="#bae6fd" stroke="#0369a1"/>${_t(297,152,'Gonaden',{w:700})}${_t(297,166,'Sexualhormone',{z:9})}
+ <path d="M140 107 L72 135 M180 107 V135 M220 107 L297 135" stroke="#475569" stroke-width="2"/>
+ ${_t(85,128,'TSH',{z:10})}${_t(193,125,'ACTH',{z:10,a:'start'})}${_t(270,125,'FSH/LH',{z:10})}
+ ${_t(180,205,'Negative Rückkopplung: hohe Hormonspiegel hemmen Hypothalamus/Hypophyse',{z:9,c:'#475569'})}
+ ${_t(180,230,'Hyperthyreose: TSH ↓, fT4 ↑ · Hypothyreose (primär): TSH ↑, fT4 ↓',{z:9.5})}${_t(180,246,'Cushing: Cortisol ↑ · Addison: Cortisol ↓, ACTH ↑',{z:9.5})}`,
+ 'Hormonachsen: Hypothalamus – Hypophyse – Zielorgane');
+// Haut: ABCDE + Schichten
+IMG.ha1=_s(270,
+ `<rect x="15" y="15" width="95" height="14" fill="#fcd9b6"/><rect x="15" y="29" width="95" height="40" fill="#fbbf9a"/><rect x="15" y="69" width="95" height="45" fill="#fde68a"/>
+ ${_t(120,26,'Epidermis',{a:'start',z:10})}${_t(120,52,'Dermis (Korium)',{a:'start',z:10})}${_t(120,95,'Subkutis',{a:'start',z:10})}
+ <path d="M60 20 q10 -14 22 0 q10 12 -4 18" fill="#78350f" opacity=".0"/>
+ <path d="M205 40 c-25 5 -30 40 -5 55 c25 12 55 0 60 -25 c3 -20 -20 -40 -55 -30z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+ <circle cx="235" cy="60" r="10" fill="#1c1917" opacity=".8"/>
+ ${_t(235,30,'unregelmäßig, mehrfarbig',{z:9,c:'#7c2d12'})}
+ ${_t(15,150,'A – Asymmetrie',{a:'start',z:11})}${_t(15,166,'B – Begrenzung unscharf/gezackt',{a:'start',z:11})}${_t(15,182,'C – Colorit uneinheitlich',{a:'start',z:11})}${_t(15,198,'D – Durchmesser > 6 mm',{a:'start',z:11})}${_t(15,214,'E – Entwicklung/Erhabenheit, Veränderung',{a:'start',z:11})}
+ ${_t(15,248,'Basaliom: Perlschnurrand · Spinaliom: schuppend, nicht heilend',{a:'start',z:9.5,c:'#475569'})}`,
+ 'Hautschichten und ABCDE-Regel beim Melanom');
+// Reanimation
+IMG.e1=_s(260,
+ `<rect x="95" y="10" width="170" height="30" rx="8" fill="#fef3c7" stroke="#b45309"/>${_t(180,30,'Ansprechen · Schütteln',{w:700})}
+ <path d="M180 40 V55" stroke="#475569" stroke-width="2"/>
+ <rect x="95" y="55" width="170" height="30" rx="8" fill="#fecaca" stroke="#b91c1c"/>${_t(180,75,'Atmung prüfen (≤ 10 s)',{w:700})}
+ <path d="M180 85 V100" stroke="#475569" stroke-width="2"/>
+ <rect x="95" y="100" width="170" height="30" rx="8" fill="#fecaca" stroke="#b91c1c"/>${_t(180,120,'Notruf 112 · AED holen',{w:700})}
+ <path d="M180 130 V145" stroke="#475569" stroke-width="2"/>
+ <rect x="60" y="145" width="240" height="44" rx="8" fill="#bbf7d0" stroke="#15803d"/>${_t(180,164,'30 × Herzdruckmassage : 2 × Beatmung',{w:700})}${_t(180,180,'5–6 cm tief · 100–120/min · Mitte Brustkorb',{z:10})}
+ <path d="M180 189 V204" stroke="#475569" stroke-width="2"/>
+ <rect x="60" y="204" width="240" height="40" rx="8" fill="#bae6fd" stroke="#0369a1"/>${_t(180,222,'AED: Anweisungen folgen',{w:700})}${_t(180,236,'bis Rettungsdienst übernimmt',{z:10})}
+ ${_t(345,60,'atmet normal:',{a:'end',z:9})}${_t(345,72,'stabile Seitenlage',{a:'end',z:9})}`,
+ 'Basismaßnahmen der Wiederbelebung (Erwachsene)');
+// Allergietypen
+IMG.b2=_s(250,
+ `${[['I','Soforttyp','IgE','Heuschnupfen, Asthma, Anaphylaxie','#fecaca'],['II','zytotoxisch','IgG/IgM','Transfusionszwischenfall, Rh-Inkompatibilität','#fed7aa'],['III','Immunkomplex','IgG','Serumkrankheit, Alveolitis, GN','#fde68a'],['IV','Spättyp','T-Zellen','Nickel-Kontaktekzem, Tuberkulintest','#bbf7d0']].map((r,i)=>`<rect x="10" y="${15+i*58}" width="340" height="50" rx="8" fill="${r[4]}" stroke="#64748b"/>${_t(35,46+i*58,'Typ '+r[0],{z:14,w:700})}${_t(95,38+i*58,r[1]+' · '+r[2],{a:'start',z:11,w:700})}${_t(95,55+i*58,r[3],{a:'start',z:10})}`).join('')}`,
+ 'Überempfindlichkeitsreaktionen nach Coombs und Gell');
+// Gewebe: Gefäße (g1): Arterien/Venen Vergleich
+IMG.g1=_s(230,
+ `<circle cx="95" cy="90" r="50" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/><circle cx="95" cy="90" r="28" fill="#fff" stroke="#b91c1c"/>${_t(95,94,'Lumen',{z:10})}${_t(95,165,'Arterie',{w:700,c:'#b91c1c'})}${_t(95,180,'dicke Muskelwand · Pulsation',{z:9})}${_t(95,193,'weg vom Herz · Hochdruck',{z:9})}
+ <circle cx="265" cy="90" r="50" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><ellipse cx="265" cy="90" rx="38" ry="30" fill="#fff" stroke="#1d4ed8"/>${_t(265,94,'Lumen',{z:10})}${_t(265,165,'Vene',{w:700,c:'#1d4ed8'})}${_t(265,180,'dünne Wand · Klappen',{z:9})}${_t(265,193,'zum Herz · Niederdruck',{z:9})}
+ ${_t(180,222,'Thrombose: Virchow-Trias = Gefäßwand · Blutstrom · Gerinnung',{z:9.5,c:'#475569'})}`,
+ 'Arterie und Vene im Vergleich');
 </script><script>'use strict';
 const KEY='hpTrainerV1';
 const $=s=>document.querySelector(s);
@@ -886,7 +1036,9 @@ const fmtISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+S
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=S||{};S.st=S.st||{};S.done=S.done||{};S.sims=S.sims||[];S.cards=S.cards||{};S.start=S.start||today();
-  S.exam=S.exam||fmtISO(nextExam());S.dark=!!S.dark;if(S.dark)document.body.classList.add('dark')}
+  S.exam=S.exam||fmtISO(nextExam());S.dark=!!S.dark;S.color=S.color||'#0f766e';if(S.dark)document.body.classList.add('dark');applyColor()}
+const COLORS=[['Türkis','#0f766e'],['Blau','#2563eb'],['Violett','#7c3aed'],['Rosa','#db2777'],['Rot','#dc2626'],['Orange','#ea580c'],['Grün','#16a34a'],['Schiefer','#475569']];
+function applyColor(){document.body.style.setProperty('--pri',S.color);document.body.style.setProperty('--pri2','color-mix(in srgb,'+S.color+' 14%,var(--card))');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.color}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const INT=[0,1,3,7,14,30];
 const TM={};TOPICS.forEach(t=>TM[t.id]=t);
@@ -911,8 +1063,8 @@ function plan(){
 }
 // ---- Views ----
 let tab='home';
-const TABS=[['home','🏠','Heute'],['themen','📚','Themen'],['trainer','✏️','Trainer'],['sim','⏱️','Prüfung'],['arch','🗂️','Archiv'],['mund','🗣️','Mündlich'],['stat','📊','Mehr']];
-function nav(){ $('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+const TABS=[['home','🏠','Heute'],['themen','📚','Themen'],['trainer','✏️','Trainer'],['sim','⏱️','Prüfung'],['arch','🗂️','Archiv'],['karten','🃏','Karten'],['stat','📊','Mehr']];
+function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
 function go(t,arg){tab=t;nav();window.scrollTo(0,0);V[t](arg)}
 const tg=t=>`<span class="tag ${t.prio}">${t.prio}</span>`;
 const V={};
@@ -944,7 +1096,7 @@ V.themen=()=>{
 V.lesson=id=>{const l=LES[id],t=TM[l.topic];
   const pts=l.pts.slice().sort((a,b)=>b[0]-a[0]);
   $('#v').innerHTML=`<div class="card"><button class="b s" onclick="go('themen')">← Themen</button><h2>${esc(t.icon)} ${esc(l.title)}</h2><div class="mut">${tg(t)}${esc(t.name)} · ${esc(t.stat)}</div></div>
-  <div class="card">${pts.map(p=>`<div class="pt"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
+  ${IMG[id]?`<div class="card">${IMG[id]}</div>`:''}<div class="card">${pts.map(p=>`<div class="pt s${p[0]}"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
   <div class="card"><button class="b" onclick="quiz(QS.filter(q=>q.l==='${id}'),'${esc(l.title)}')">Fragen zur Lektion</button>
   <button class="b s" onclick="S.done['${id}']=!S.done['${id}'];save();go('lesson','${id}')">${S.done[id]?'✅ Erledigt (rückgängig)':'Als erledigt markieren'}</button></div>`};
 V.trainer=()=>{const dueN=dueQs().length;const weak=weakTopics();
@@ -963,7 +1115,7 @@ function renderQ(){const z=QZ,it=z.list[z.i],q=it.q;const need=q.c.length;
   <div class="card"><div class="mut">${tg(TM[q.t])}${esc(TM[q.t].name)}${q.tag?' · 🗂️ Archiv':''}</div><h3>${esc(q.q)}</h3>`;
   it.order.forEach((oi,k)=>{const sel=it.sel.includes(oi);let cls='opt'+(sel?' sel':'');
     if(it.done&&!z.sim){if(q.c.includes(oi))cls='opt ok';else if(sel)cls='opt no'}
-    h+=`<button class="${cls}" onclick="pick(${oi})">${String.fromCharCode(65+k)}) ${esc(q.o[oi])}</button>`});
+    h+=`<button class="${cls} k${k}" onclick="pick(${oi})"><b class="lt">${String.fromCharCode(65+k)}</b>${esc(q.o[oi])}</button>`});
   if(it.done&&!z.sim)h+=`<div class="exp"><b>${isOK(it)?'✅ Richtig':'❌ Falsch'}</b><br>${esc(q.e)}</div>`;
   h+=`<p class="mut">${need===1?'Eine Antwort wählen':'Zwei Antworten wählen'}</p>`;
   if(z.sim){h+=`<button class="b s" onclick="nextQ(-1)" ${z.i?'':'disabled'}>←</button><button class="b" onclick="nextQ(1)">${z.i===z.list.length-1?'Abgeben':'Weiter →'}</button>`}
@@ -1009,10 +1161,41 @@ V.arch=()=>{const a=QS.filter(q=>q.tag);const by={};a.forEach(q=>{(by[q.t]=by[q.
   <div class="card"><h3>Themenhäufigkeit (Anteil an der Prüfung)</h3>${TOPICS.slice().sort((x,y)=>y.w-x.w).map(t=>`<div class="pt">${tg(t)}${esc(t.name)} <span class="mut">· ${esc(t.stat)}</span><div class="bar"><i style="width:${t.w*10}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>Archiv-Fragen nach Thema</h3>${Object.keys(by).map(k=>`<div class="row pt"><span>${esc(TM[k].name)} (${by[k].length})</span><button class="b s" onclick="quiz(shuffle(QS.filter(q=>q.tag&&q.t==='${k}')),'Archiv: ${esc(TM[k].name)}')">Üben</button></div>`).join('')}</div>`;
   $('#v').innerHTML=h};
+// ---- Lern- & Übungskarten ----
+let CK=null;
+function cardsFor(tid){const out=[];const t=TM[tid];t.lessons.forEach(l=>{l.pts.slice().sort((a,b)=>b[0]-a[0]).forEach((p,i)=>{
+  const m=p[1].match(/^([^:]{3,70}):\s*([\s\S]*)$/);const title=m?m[1]:p[1].split(/[.;]/)[0].slice(0,60);const rest=m?m[2]:p[1];
+  const bl=rest.split(/;\s+|\.\s+(?=[A-ZÄÖÜ])/).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean);
+  out.push({t,l,st:p[0],title,bl,img:i===0?IMG[l.id]:''})})});return out}
+V.karten=()=>{const known=Object.values(S.cards).filter(x=>x).length;
+  const row=(t,mode)=>`<div class="row pt"><span>${esc(t.icon)} <b>${esc(t.name)}</b> ${tg(t)}</span><button class="b s" onclick="openDeck('${mode}','${t.id}')">Öffnen</button></div>`;
+  $('#v').innerHTML=`<h2>Karten</h2>
+  <div class="card"><h3>🖼️ Lernkarten</h3><p class="mut">Kurze Zusammenfassungen mit Abbildungen – Karte für Karte durchblättern (wichtigstes zuerst).</p><button class="b" onclick="openDeck('lern','A')">Alle Themen mit Priorität A</button><details><summary>Nach Thema</summary>${TOPICS.map(t=>row(t,'lern')).join('')}</details></div>
+  <div class="card"><h3>🃏 Übungskarten</h3><p class="mut">Frage ansehen, selbst antworten, Karte umdrehen, bewerten. Falsche Karten kommen im Trainer wieder.</p><button class="b" onclick="openDeck('ueb','ALL')">Alle Fragen mischen</button><button class="b s" onclick="openDeck('ueb','DUE')">Fällige (${dueQs().length})</button><details><summary>Nach Thema</summary>${TOPICS.map(t=>row(t,'ueb')).join('')}</details></div>
+  <div class="card"><h3>🗣️ Mündliche Prüfung</h3><p class="mut">${known}/${CARDS.length} gewusst</p><button class="b" onclick="go('mund')">Karten öffnen</button></div>`};
+function openDeck(mode,id){let list;
+  if(mode==='lern'){list=id==='A'?TOPICS.filter(t=>t.prio==='A').flatMap(t=>cardsFor(t.id)):cardsFor(id)}
+  else{list=id==='ALL'?shuffle(QS):id==='DUE'?dueQs():shuffle(QS.filter(q=>q.t===id))}
+  if(!list.length){alert('Keine Karten vorhanden.');return}
+  CK={mode,list,i:0,flip:false};tab=mode;nav();window.scrollTo(0,0);renderDeck()}
+function renderDeck(){const d=CK,c=d.list[d.i],n=d.list.length;let h='';
+  const top=`<div class="row"><button class="b s" onclick="go('karten')">← Karten</button><span class="mut">${d.i+1} / ${n}</span></div><div class="bar"><i style="width:${pct(d.i+1,n)}%"></i></div>`;
+  if(d.mode==='lern'){
+    h=top+`<div class="kc" id="kc"><div class="kh">${esc(c.t.icon)} ${esc(c.t.name)}<small>${esc(c.l.title)}</small></div>${c.img?`<div class="ki">${c.img}</div>`:''}<div class="kb"><div class="ks">${'★'.repeat(c.st)}</div><h3>${esc(c.title)}</h3><ul>${c.bl.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></div>`;
+  }else{
+    const q=c;h=top+`<div class="kc flipc" id="kc" onclick="CK.flip=!CK.flip;renderDeck()"><div class="kh">${esc(TM[q.t].icon)} ${esc(TM[q.t].name)}<small>${CK.flip?'Antwort':'Frage – tippen zum Umdrehen'}</small></div><div class="kb">${CK.flip?`<div class="ks">✓</div><ul>${q.c.map(i=>`<li><b>${esc(q.o[i])}</b></li>`).join('')}</ul><div class="exp">${esc(q.e)}</div>`:`<h3>${esc(q.q)}</h3><ul class="opts">${q.o.map((o,k)=>`<li>${String.fromCharCode(65+k)}) ${esc(o)}</li>`).join('')}</ul><p class="mut">${q.c.length===1?'1 richtige Antwort':'2 richtige Antworten'}</p>`}</div></div>`;
+  }
+  h+=`<div class="row"><button class="b s" onclick="deckMove(-1)">← Zurück</button>`;
+  if(d.mode==='ueb'&&d.flip)h+=`<button class="b r" onclick="rate(false)">Nicht gewusst</button><button class="b" onclick="rate(true)">Gewusst</button>`;
+  else h+=`<button class="b" onclick="deckMove(1)">Weiter →</button>`;
+  h+='</div>';$('#v').innerHTML=h;
+  const el=$('#kc');let x0=null;el.ontouchstart=e=>{x0=e.touches[0].clientX};el.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70)deckMove(dx<0?1:-1)}}
+function deckMove(k){const d=CK;const j=d.i+k;if(j<0)return;if(j>=d.list.length){alert('Geschafft! Alle Karten durch.');go('karten');return}d.i=j;d.flip=false;renderDeck();window.scrollTo(0,0)}
+function rate(ok){record(CK.list[CK.i],ok);deckMove(1)}
 // ---- Mündlich ----
 let ci=0,cf=false;
 V.mund=()=>{const c=CARDS[ci];const k=S.cards;const known=Object.values(k).filter(x=>x).length;
-  $('#v').innerHTML=`<h2>Mündliche Prüfung</h2><p class="mut">Typische Fragen der mündlichen Prüfung. Erst laut antworten, dann umdrehen. ${known}/${CARDS.length} gewusst.</p>
+  $('#v').innerHTML=`<button class="b s" onclick="go('karten')">← Karten</button><h2>Mündliche Prüfung</h2><p class="mut">Typische Fragen der mündlichen Prüfung. Erst laut antworten, dann umdrehen. ${known}/${CARDS.length} gewusst.</p>
   <div class="card flip" onclick="cf=!cf;V.mund()">${cf?esc(c[1]):'<b>'+esc(c[0])+'</b>'}</div><div class="mut" style="text-align:center">${ci+1}/${CARDS.length} · Tippen zum Umdrehen</div>
   <div class="row"><button class="b s" onclick="ci=(ci+CARDS.length-1)%CARDS.length;cf=false;V.mund()">←</button><button class="b r" onclick="S.cards[ci]=false;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Nicht gewusst</button><button class="b" onclick="S.cards[ci]=true;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Gewusst</button></div>`};
 // ---- Statistik / Einstellungen ----
@@ -1020,6 +1203,7 @@ V.stat=()=>{const all=Object.values(S.st);const seen=all.reduce((a,s)=>a+s.seen,
   $('#v').innerHTML=`<h2>Statistik</h2><div class="card"><div class="row"><span>Beantwortet: <b>${seen}</b></span><span>Richtig: <b>${pct(right,seen)} %</b></span><span>Gelernt (Box ≥ 3): <b>${all.filter(s=>s.box>=3).length}/${QS.length}</b></span></div></div>
   <div class="card"><h3>Nach Themen</h3>${TOPICS.map(t=>{const ss=QS.filter(q=>q.t===t.id).map(q=>S.st[q.id]).filter(Boolean);const a=pct(ss.reduce((x,s)=>x+s.right,0),ss.reduce((x,s)=>x+s.seen,0));return `<div class="pt">${tg(t)}${esc(t.name)}: ${ss.length?a+' %':'–'}<div class="bar"><i style="width:${a}%"></i></div></div>`}).join('')}</div>
   <div class="card"><h3>Einstellungen</h3><p>Prüfungsdatum: <input type="date" value="${S.exam}" onchange="S.exam=this.value;save();V.stat()"></p><p class="mut">Nächste schriftliche Prüfungen: 3. Mittwoch im März, 2. Mittwoch im Oktober.</p>
+  <p><b>Farbe der App</b></p><div class="sw">${COLORS.map(c=>`<button class="swb${S.color===c[1]?' on':''}" style="background:${c[1]}" title="${c[0]}" onclick="S.color='${c[1]}';save();applyColor();V.stat()"></button>`).join('')}</div>
   <button class="b s" onclick="S.dark=!S.dark;document.body.classList.toggle('dark');save()">🌙 Dunkelmodus</button>
   <button class="b s" onclick="expo()">⬇️ Fortschritt sichern</button><button class="b s" onclick="impo()">⬆️ Fortschritt laden</button>
   <button class="b r" onclick="if(confirm('Wirklich alles zurücksetzen?')){localStorage.removeItem(KEY);load();go('home')}">Zurücksetzen</button></div>
