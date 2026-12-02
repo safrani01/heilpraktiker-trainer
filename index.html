@@ -111,6 +111,26 @@ input[type=date]{border-radius:11px;padding:10px 12px}
 #v .today-card{border-left:3px solid var(--pri)}
 @media(min-width:650px){main{padding:22px 24px 30px}#v .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.kc .ki{padding:18px}}
 button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid #f0b44d;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Topic explorer: visual subject cards */
+.topic-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:10px 0 18px}
+.topic-card{overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:0 6px 20px rgba(25,60,70,.055)}
+.topic-card-image{height:190px;overflow:hidden;background:linear-gradient(145deg,#e9f4f3,#f7fafb);display:flex;align-items:center;justify-content:center;padding:10px}
+.topic-card-image .topic-visual{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.topic-card-image .fig{width:100%;height:100%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.topic-card-image .fig svg{width:100%;height:155px;max-height:155px}
+.topic-card-image .topic-photo{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.topic-card-image .topic-photo img{width:100%;height:145px;object-fit:contain}
+.topic-card-image figcaption{font-size:9px;line-height:1.25;color:var(--mut);text-align:center;max-height:26px;overflow:hidden}
+.topic-card-body{padding:14px 15px 16px}
+.topic-card-body h3{font-size:17px;margin:8px 0 5px}
+.topic-card-kicker{font-size:11px;color:var(--mut);font-weight:650;letter-spacing:.025em}
+.topic-lessons{margin-top:10px}
+.topic-lessons .pt{gap:8px;align-items:center}
+.topic-lessons .pt span{font-size:12px;line-height:1.4}
+.topic-lessons .pt button{white-space:nowrap;flex-shrink:0}
+.topic-quiz{margin-top:12px;width:100%}
+@media(min-width:700px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card-image{height:205px}}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1169,13 +1189,17 @@ V.home=()=>{const p=plan();const dueN=dueQs().length;
   $('#v').innerHTML=h;$('#sub').textContent='Lerntag '+(Math.max(0,p.off)+1)+' · '+doneN+'/'+p.ls.length+' Lektionen';
 };
 function lessonRow(x){const d=S.done[x.l.id];return `<div class="row pt"><div>${tg(x.t)}<b>${esc(x.t.icon)} ${esc(x.l.title)}</b><div class="mut">${esc(x.t.name)} · ${x.star}× ★★★${d?' · ✅':''}</div></div><button class="b s" onclick="go('lesson','${x.l.id}')">Öffnen</button></div>`}
+function topicVisual(t){
+ const l=t.lessons[0], image=IMG[l.id]||lessonVisual(l.id,t.id,l.title);
+ return '<div class="topic-visual">'+image+'</div>';
+}
 V.themen=()=>{
-  let h='<h2>Themen nach Priorität</h2><p class="mut">A = sehr häufig geprüft · B = häufig · C = gelegentlich · ★★★ = unbedingt wissen</p>';
+  let h='<section class="card hero"><div class="hero-pill">✦ Lerngebiete im Überblick</div><h2>Dein Lernatlas</h2><div class="hero-meta">Alle Prüfungsbereiche mit Abbildungen, Lektionen und passenden Übungsfragen.</div></section><p class="mut">A = sehr häufig geprüft · B = häufig · C = gelegentlich · ★★★ = unbedingt wissen</p>';
   ['A','B','C','D'].forEach(pr=>{const ts=TOPICS.filter(t=>t.prio===pr);if(!ts.length)return;
-    h+=`<h3>Priorität ${pr}</h3>`;ts.forEach(t=>{const qs=QS.filter(q=>q.t===t.id);const ss=qs.map(q=>S.st[q.id]).filter(Boolean);const acc=pct(ss.reduce((a,s)=>a+s.right,0),ss.reduce((a,s)=>a+s.seen,0));
-      h+=`<div class="card"><div class="row"><div>${tg(t)}<b>${esc(t.icon)} ${esc(t.name)}</b><div class="mut">Prüfungsanteil: ${esc(t.stat)} · ${qs.length} Fragen${ss.length?' · Trefferquote '+acc+' %':''}</div></div></div>
-      ${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'⬜'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}
-      <button class="b" onclick="quiz(QS.filter(q=>q.t==='${t.id}'),'${esc(t.name)}')">Fragen üben</button></div>`})});
+    h+=`<div class="section-head"><h3>Priorität ${pr}</h3></div><div class="topic-grid">`;ts.forEach(t=>{const qs=QS.filter(q=>q.t===t.id);const ss=qs.map(q=>S.st[q.id]).filter(Boolean);const acc=pct(ss.reduce((a,s)=>a+s.right,0),ss.reduce((a,s)=>a+s.seen,0));
+      h+=`<article class="topic-card"><div class="topic-card-image">${topicVisual(t)}</div><div class="topic-card-body"><div class="topic-card-kicker">${tg(t)} · ${qs.length} Fragen</div><h3>${esc(t.icon)} ${esc(t.name)}</h3><div class="mut">Prüfungsanteil: ${esc(t.stat)}${ss.length?' · Trefferquote '+acc+' %':''}</div>
+      <div class="topic-lessons">${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'⬜'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}</div>
+      <button class="b topic-quiz" onclick="quiz(QS.filter(q=>q.t==='${t.id}'),'${esc(t.name)}')">Fragen üben →</button></div></article>`});h+='</div>'});
   $('#v').innerHTML=h};
 V.lesson=id=>{const l=LES[id],t=TM[l.topic];
   const pts=l.pts.slice().sort((a,b)=>b[0]-a[0]);
