@@ -37,6 +37,8 @@ details summary{cursor:pointer;font-weight:600}
 .flipc{cursor:pointer}
 
 .kc{touch-action:pan-y;user-select:none;-webkit-user-select:none}.kc.lerncard{cursor:grab;transition:transform .18s ease,box-shadow .18s ease}.kc.lerncard:active{cursor:grabbing}.kc .cardhint{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 12px}.kc .ki{max-height:250px;overflow:hidden}.kc .ki .fig svg{max-height:225px}.kc .flipback{min-height:250px;display:flex;flex-direction:column;justify-content:center}@media(display-mode:standalone){header{padding-top:calc(12px + env(safe-area-inset-top,0px))}nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
+
+.kc .topic-photo{margin:0 auto 10px;max-width:100%;text-align:center}.kc .topic-photo img{display:block;width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:12px}.kc .topic-photo figcaption{font-size:10px;line-height:1.35;color:var(--mut);padding:6px 8px}.kc .topic-photo figcaption a{color:var(--acc);text-decoration:underline}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1163,7 +1165,24 @@ V.arch=()=>{const a=QS.filter(q=>q.tag);const by={};a.forEach(q=>{(by[q.t]=by[q.
   <div class="card"><h3>Themenhäufigkeit (Anteil an der Prüfung)</h3>${TOPICS.slice().sort((x,y)=>y.w-x.w).map(t=>`<div class="pt">${tg(t)}${esc(t.name)} <span class="mut">· ${esc(t.stat)}</span><div class="bar"><i style="width:${t.w*10}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>Archiv-Fragen nach Thema</h3>${Object.keys(by).map(k=>`<div class="row pt"><span>${esc(TM[k].name)} (${by[k].length})</span><button class="b s" onclick="quiz(shuffle(QS.filter(q=>q.tag&&q.t==='${k}')),'Archiv: ${esc(TM[k].name)}')">Üben</button></div>`).join('')}</div>`;
   $('#v').innerHTML=h};
-function lessonVisual(id,topicId,title){const m={r:['⚖️','Recht & Berufskunde'],i:['🦠','Infektionen & Erreger'],p:['🧠','Psychische Gesundheit'],n:['🧠','Nervensystem'],o:['🦴','Bewegungsapparat'],a:['🩺','Untersuchung'],e:['🚑','Notfallmedizin'],h:['❤️','Herz & Kreislauf'],g:['🩸','Gefäßsystem'],pa:['🔬','Pathologie'],gy:['⚕️','Fortpflanzungsorgane'],v:['🥼','Verdauungssystem'],l:['🟤','Leber & Galle'],ni:['🫘','Nieren & Harnwege'],at:['🫁','Atmungssystem'],b:['🩸','Blut & Immunsystem'],en:['🦋','Hormonsystem'],ha:['🖐️','Haut'],si:['👁️','Sinnesorgane'],la:['🧪','Diagnostik & Labor']};const k=(id.match(/^(pa|gy|ni|at|en|ha|si|la|[ripnoaehgvbl])/)||[])[1]||'a';const x=m[k]||m.a;return '<figure class="fig"><svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="210" rx="12" fill="#ecfeff"/><circle cx="180" cy="92" r="65" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/><text x="180" y="116" text-anchor="middle" font-size="64">'+x[0]+'</text><path d="M65 177h230" stroke="#99f6e4" stroke-width="5" stroke-linecap="round"/><text x="180" y="196" text-anchor="middle" font-size="12" fill="#115e59">'+esc(x[1])+'</text></svg><figcaption>'+esc(title)+' · Schematische Lernillustration</figcaption></figure>'}
+const TOPIC_MEDIA={
+ legal:{file:'202301_Medical_Examination_Woman.svg',page:'https://commons.wikimedia.org/wiki/File:202301_Medical_Examination_Woman.svg',alt:'Ärztliche Untersuchungssituation',credit:'DBCLS · CC BY 4.0'},
+ infection:{file:'Observing_Bacteria_with_a_Microscope.jpg',page:'https://commons.wikimedia.org/wiki/File:Observing_Bacteria_with_a_Microscope.jpg',alt:'Laborperson untersucht Bakterien mit einem Mikroskop',credit:'M. Joko Apriyo Putro · CC0 1.0'},
+ brain:{file:'Human_brain.svg',page:'https://commons.wikimedia.org/wiki/File:Human_brain.svg',alt:'Anatomische Seitenansicht des menschlichen Gehirns',credit:'InjuryMap · CC BY-SA 4.0'},
+ skeleton:{file:'Human_skeleton_diagram.png',page:'https://commons.wikimedia.org/wiki/File:Human_skeleton_diagram.png',alt:'Skelett des Menschen',credit:'Collier’s New Encyclopedia (1921) · Public Domain'},
+ exam:{file:'Auscultation_of_a_women.jpg',page:'https://commons.wikimedia.org/wiki/File:Auscultation_of_a_women.jpg',alt:'Ärztliche Untersuchung mit Stethoskop',credit:'Wesley Carter, U.S. Air Force · Public Domain'},
+ histology:{file:'Histologic_Slide_under_MIcroscope.jpg',page:'https://commons.wikimedia.org/wiki/File:Histologic_Slide_under_MIcroscope.jpg',alt:'Histologisches Präparat unter dem Mikroskop',credit:'Ed Uthman · CC BY-SA 2.0'},
+ reproductive:{file:'Scheme_female_reproductive_system-en.svg',page:'https://commons.wikimedia.org/wiki/File:Scheme_female_reproductive_system-en.svg',alt:'Schematische Darstellung des weiblichen Reproduktionssystems',credit:'CDC · Public Domain'},
+ blood:{file:'Blood_smears.jpg',page:'https://commons.wikimedia.org/wiki/File:Blood_smears.jpg',alt:'Blutausstrich unter dem Mikroskop',credit:'Shbier · CC0 1.0'},
+ endocrine:{file:'Endocrine_glands.png',page:'https://commons.wikimedia.org/wiki/File:Endocrine_glands.png',alt:'Wichtige Hormondrüsen des menschlichen Körpers',credit:'TheBartgry · CC BY-SA 4.0'},
+ eye:{file:'Eye_model.png',page:'https://commons.wikimedia.org/wiki/File:Eye_model.png',alt:'Anatomisches Augenmodell mit den Einzelteilen',credit:'RWhitwam · CC BY-SA 4.0'},
+ anatomy:{file:'Human_Anatomy_(NIH_BioArt_519_-_657946).png',page:'https://commons.wikimedia.org/wiki/File:Human_Anatomy_(NIH_BioArt_519_-_657946).png',alt:'Übersicht menschlicher Organe und Körpersysteme',credit:'NIAID / Ryan Kissinger · Public Domain'}
+};
+function lessonVisual(id,topicId,title){
+ const k=id.startsWith('r')?'legal':id.startsWith('i')?'infection':id.startsWith('p')||id.startsWith('n')?'brain':id.startsWith('o')?'skeleton':id.startsWith('a')?'exam':id==='e2'?'exam':id==='g2'?'anatomy':id.startsWith('pa')?'histology':id==='gy2'?'reproductive':id==='b1'?'blood':id==='b2'?'anatomy':id==='en1'?'endocrine':id.startsWith('si')?'eye':id.startsWith('la')?'infection':'anatomy';
+ const m=TOPIC_MEDIA[k];
+ return '<figure class="fig topic-photo"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/'+m.file+'?width=900" alt="'+esc(m.alt)+'"><figcaption>'+esc(title)+' · <a href="'+m.page+'" target="_blank" rel="noopener noreferrer">Bildquelle</a> · '+esc(m.credit)+'</figcaption></figure>';
+}
 // ---- Lern- & Übungskarten ----
 let CK=null;
 function cardsFor(tid){const out=[];const t=TM[tid];t.lessons.forEach(l=>{l.pts.slice().sort((a,b)=>b[0]-a[0]).forEach((p,i)=>{
