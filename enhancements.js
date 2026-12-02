@@ -28,9 +28,10 @@ function dashboard(){
     '<div class="dash-top"><div><b>🎯 Dein Tagesziel</b><div class="dash-meta">'+done+' von '+goal+' Fragen · '+(d.lessons||0)+' Lektionen · '+(d.cases||0)+' Fallfragen</div></div><div class="dash-number">'+progress+' %</div></div>'+
     '<div class="bar"><i style="width:'+progress+'%"></i></div>'+
     '<div class="row"><span class="dash-meta">🔥 Lernserie: <b>'+streak+' Tage</b></span><span class="dash-meta">Heute richtig: <b>'+accuracy+' %</b></span></div>'+
-    (weak.length?'<div style="margin-top:12px"><b class="mut">Deine aktuellen Schwachstellen</b>'+weak.map(w=>'<div class="dash-weak"><span>'+esc(w.name)+' · '+w.accuracy+' %</span><button type="button" onclick="HPApp.quiz(HPApp.shuffle(HPApp.QS.filter(q=>q.t===\''+w.id+'\')).slice(0,10),\'Wiederholung: '+esc(w.name).replace(/'/g,'&#39;')+'\')">Üben</button></div>').join('')+'</div>':'<div class="dash-meta" style="margin-top:10px">Beantworte einige Fragen – dann erscheinen hier automatisch deine schwächsten Themen.</div>')+
+    (weak.length?'<div style="margin-top:12px"><b class="mut">Deine aktuellen Schwachstellen</b>'+weak.map(w=>'<div class="dash-weak"><span>'+esc(w.name)+' · '+w.accuracy+' %</span><button type="button" onclick="HPAppRepeatTopic(\\''+w.id+'\\')">Üben</button></div>').join('')+'</div>':'<div class="dash-meta" style="margin-top:10px">Beantworte einige Fragen – dann erscheinen hier automatisch deine schwächsten Themen.</div>')+
     '</section>';
 }
+window.HPAppRepeatTopic=id=>{const t=A.TOPICS.find(x=>x.id===id);if(t)A.quiz(A.shuffle(A.QS.filter(q=>q.t===id)).slice(0,10),'Wiederholung: '+t.name)};
 const home=A.V.home;
 A.V.home=function(){home();const root=document.querySelector('#v');if(root)root.insertAdjacentHTML('beforeend',dashboard())};
 const stat=A.V.stat;
