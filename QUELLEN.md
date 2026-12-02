@@ -1,0 +1,40 @@
+# Quellenregister und Aktualisierungshinweise
+
+Stand der hier geprüften Rechtsquellen: 02.12.2026
+
+Diese Liste dokumentiert die amtlichen Grundlagen für die rechtlichen und prüfungsorganisatorischen Lerninhalte. Sie ersetzt keine vollständige Einzelprüfung sämtlicher medizinischer Aussagen und ist keine Rechtsberatung.
+
+## Baden-Württemberg: Heilpraktiker-Kenntnisüberprüfung
+
+- [HP-VwV Baden-Württemberg vom 21.03.2025](https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885) – insbesondere Nummer 5.2 (ergänzende Prüfungsinhalte), Nummer 5.3 (Ablauf der Kenntnisüberprüfung) und Nummer 5.4 (Wiederholungsmöglichkeiten).
+- [Serviceportal Baden-Württemberg: Heilpraktikererlaubnis beantragen](https://www.service-bw.de/zufi/leistungen/6019541) – allgemeine Kenntnisüberprüfung: 60 Multiple-Choice-Fragen, 120 Minuten, 45 richtige Antworten (75 %); schriftlicher Teil als Voraussetzung für den mündlich-praktischen Teil.
+- [Landkreis Tübingen: Heilpraktiker](https://www.kreis-tuebingen.de/%2CLde/gesundheit_%2Blebensmittel/gesundheit/heilpraktiker) – regionale organisatorische Hinweise und aktuelle Termine; örtliche Angaben können sich ändern.
+
+## Bundesgesetze und Verordnungen
+
+- [Heilpraktikergesetz (HeilprG)](https://www.gesetze-im-internet.de/heilprg/)
+- [Erste Durchführungsverordnung zum Heilpraktikergesetz (HeilprGDV 1)](https://www.gesetze-im-internet.de/heilprgdv_1/)
+- [Infektionsschutzgesetz (IfSG)](https://www.gesetze-im-internet.de/ifsg/) – besonders §§ 6–9 (Meldepflichten und Zuständigkeit), § 23 (Infektionshygiene) und § 24 (Arztvorbehalt und Ausnahmen für patientennahe Schnelltests).
+- [Bürgerliches Gesetzbuch (BGB)](https://www.gesetze-im-internet.de/bgb/) – besonders §§ 630a–630h (Behandlungsvertrag, Einwilligung, Aufklärung, Dokumentation und Haftung).
+- [Heilmittelwerbegesetz (HWG)](https://www.gesetze-im-internet.de/heilmwerbg/) – besonders §§ 3, 11 und 12 sowie Anlage. Die Reichweite des Verbots von Bildwerbung und Vorher-Nachher-Vergleichen ist differenziert zu beachten.
+- [Arzneimittelgesetz (AMG)](https://www.gesetze-im-internet.de/amg_1976/) – unter anderem §§ 13 und 67.
+- [Transfusionsgesetz (TFG)](https://www.gesetze-im-internet.de/tfg/) – Anforderungen an die Anwendung von Blutprodukten und Eigenblut.
+- [Medizinprodukte-Betreiberverordnung (MPBetreibV)](https://www.gesetze-im-internet.de/mpbetreibv_2025/) – besonders § 15 und Anlage 2 zu messtechnischen Kontrollen.
+- [Bundesdatenschutzgesetz (BDSG)](https://www.gesetze-im-internet.de/bdsg_2018/) – insbesondere § 38 zur Benennung von Datenschutzbeauftragten.
+- [Datenschutz-Grundverordnung (DSGVO)](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=de)
+
+## Baden-Württemberg: Hygiene und Arbeitsschutz
+
+- [HP-VwV Baden-Württemberg](https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885), Nummer 5.2 Buchstabe e – Infektionshygiene, KRINKO-Empfehlungen, Hygieneverordnung Baden-Württemberg und Arbeitshygiene.
+- [Biostoffverordnung (BioStoffV)](https://www.gesetze-im-internet.de/biostoffv_2013/)
+- [BAuA: TRBA 250 – Biologische Arbeitsstoffe im Gesundheitswesen und in der Wohlfahrtspflege](https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250)
+
+## Fachliche Aktualisierung
+
+Medizinische Lerninhalte (Diagnostik, Differenzialdiagnosen, Notfälle, Infektionskrankheiten, Pharmakologie und Therapiegrenzen) müssen zusätzlich regelmäßig anhand aktueller RKI-/STIKO-Empfehlungen, AWMF-Leitlinien, Fachinformationen und einschlägiger amtlicher Veröffentlichungen überprüft werden. Eine bloße Übereinstimmung mit einem älteren Lehrbuch oder einer früheren Prüfungsfrage reicht nicht aus.
+
+## Korrekturen aus der laufenden Prüfung
+
+- § 9 Abs. 4 IfSG: Die Meldung geht grundsätzlich an das Gesundheitsamt des derzeitigen oder letzten Aufenthaltsorts der betroffenen Person, nicht pauschal an das Gesundheitsamt ihres Wohnorts.
+- MPBetreibV, Anlage 2: Nichtinvasive Blutdruckmessgeräte 2 Jahre; medizinische Elektrothermometer 2 Jahre; Infrarot-Strahlungsthermometer 1 Jahr.
+- HWG: Ein pauschales Verbot sämtlicher Vorher-Nachher-Bilder oder sämtlicher Patientendankschreiben wäre zu weit. § 11 HWG enthält differenzierte Tatbestände; für operative plastisch-chirurgische Eingriffe besteht ein ausdrückliches Verbot vergleichender Vorher-Nachher-Werbung.
