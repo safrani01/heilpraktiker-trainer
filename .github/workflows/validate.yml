@@ -53,7 +53,7 @@ jobs:
           for (const marker of ['60 Fragen', '120 Minuten', '75 %', 'topic-search', 'sim-grid']) {
             if (!html.includes(marker)) errors.push('Missing exam/mobile requirement: ' + marker);
           }
-          const caseIds = [...html.matchAll(/\\{id:'([^']+)',title:'[^']+',scenario:/g)].map(m => m[1]);
+          const caseIds = [...html.matchAll(/[{]id:'([^']+)',title:'[^']+',scenario:/g)].map(m => m[1]);
           if (caseIds.length < 8) errors.push('Clinical case bank unexpectedly small: ' + caseIds.length);
           if (errors.length) {
             console.error(errors.join(String.fromCharCode(10)));
