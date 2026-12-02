@@ -56,3 +56,15 @@ Die Fallvignetten sind didaktische Prüfungssimulationen, keine Diagnose- oder T
 - [gesund.bund.de: Notruf und Notaufnahme bei Kindern](https://gesund.bund.de/wege-im-gesundheitswesen/kindheit/notfaelle/notruf-und-notaufnahme) – Warnzeichen schwerer kindlicher Erkrankungen und Notruf 112.
 - [AWMF: S3-Leitlinie Delir im höheren Lebensalter](https://register.awmf.org/assets/guidelines/109-001l_S3_Delir-im-hoeheren-Lebensalter_2025-03.pdf) – akuter Beginn, Ursachen, Diagnostik und Notfallcharakter eines neu aufgetretenen Delirs.
 - [BfArM: Pharmakovigilanz](https://www.bfarm.de/DE/Arzneimittel/Pharmakovigilanz/_node.html) – Arzneimittelsicherheit, Nebenwirkungen, Wechselwirkungen und Risikoinformationen.
+
+## Medizinische Vertiefung und laufende Aktualisierung
+
+- [Robert Koch-Institut: STIKO-Empfehlungen 2026](https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen-der-STIKO/Empfehlungen/empfehlungen-node.html) – Impfkalender und Indikations-/Auffrischimpfungen; jährlich und bei Aktualisierungen prüfen.
+- [AWMF: Nationale VersorgungsLeitlinie Typ-2-Diabetes, Version 3.0](https://register.awmf.org/assets/guidelines/nvl-001l_S3_Typ-2-Diabetes_2026-02.pdf) – Diagnostik, Krankheitsbild und Versorgung von Menschen mit Typ-2-Diabetes.
+- [AWMF: Nationale VersorgungsLeitlinie COPD](https://register.awmf.org/assets/guidelines/nvl-003l_S3_COPD_2026-02.pdf) – COPD, Diagnostik und Versorgung; Gültigkeitsstatus vor einer inhaltlichen Aktualisierung prüfen.
+- [AWMF: S2k-Leitlinie gastroösophageale Refluxkrankheit und eosinophile Ösophagitis](https://register.awmf.org/assets/guidelines/021-013l_S2k_Gastrooesophageale-Refluxkrankheit-eosinophile_Oesophagitis_2023-09.pdf) – Refluxkrankheit und Warnzeichen.
+- [AWMF: Patienteninformation Schlaganfall – schnell erkennen und richtig handeln](https://register.awmf.org/assets/guidelines/030_D_Ges_fuer_Neurologie/030-046ki1_S2e_Akuttherapie-des-ischaemischen-Schlaganfalls_2025-03.pdf) – Warnzeichen und sofortiges Handeln bei Schlaganfallverdacht.
+- [AWMF-Leitlinienregister](https://register.awmf.org/de/leitlinien/aktuelle-leitlinien) – für die Prüfung weiterer und aktualisierter Leitlinien zu Herz-Kreislauf-Erkrankungen, Neurologie, Psychiatrie, Orthopädie, Gynäkologie, Dermatologie und Urologie.
+- [Gesundheitsinformation.de (IQWiG)](https://www.gesundheitsinformation.de/) – verständliche, evidenzbasierte Patienteninformationen zur Ergänzung medizinischer Grundlagentexte.
+
+**Redaktionelle Regel:** Medizinische Aussagen in der App sind Lerninhalte, keine individuellen Diagnose- oder Therapieanweisungen. Vor jeder Veröffentlichung müssen kritische Aussagen mit aktuellen Leitlinien und amtlichen Quellen gegengeprüft werden. Bei abgelaufenen oder ersetzten Leitlinien darf nicht stillschweigend von fortbestehender Aktualität ausgegangen werden. Impfempfehlungen, Meldepflichten, gesetzliche Kompetenzgrenzen und Notfallstandards sind versioniert zu führen und regelmäßig zu kontrollieren.
