@@ -149,6 +149,25 @@ body.dark nav{background:rgba(15,29,34,.96);border-color:var(--bd)}
 body.dark nav button.on{background:rgba(66,199,182,.13);box-shadow:inset 0 0 0 1px rgba(66,199,182,.15)}
 @media(max-width:370px){nav{gap:2px;padding-left:4px;padding-right:4px}nav button{font-size:8px}nav button span{font-size:17px}}
 @media(min-width:700px){.lesson-image-card .fig svg,.lesson-image-card .topic-photo img{max-height:300px}nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,820px);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0}}
+
+/* Strictly contained lesson media: fixed viewport, no page zoom needed */
+.lesson-image-card{padding:12px 12px 9px;overflow:hidden;display:flex;justify-content:center}
+.lesson-image-card .fig,.lesson-image-card figure.topic-photo{box-sizing:border-box;width:100%;max-width:100%;height:230px;max-height:230px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.lesson-image-card .fig svg{box-sizing:border-box;display:block;width:100%;height:190px;max-height:190px;flex:0 1 190px;object-fit:contain}
+.lesson-image-card figure.topic-photo img{box-sizing:border-box;display:block;width:100%;height:190px;max-height:190px;min-height:0;flex:0 1 190px;object-fit:contain;object-position:center;background:#f7fafb;border-radius:12px}
+.lesson-image-card figcaption{box-sizing:border-box;width:100%;max-height:34px;overflow:hidden;font-size:10px;line-height:1.3;color:var(--mut);text-align:center;padding:5px 4px 0;overflow-wrap:anywhere}
+@media(min-width:700px){.lesson-image-card .fig,.lesson-image-card figure.topic-photo{height:285px;max-height:285px}.lesson-image-card .fig svg,.lesson-image-card figure.topic-photo img{height:240px;max-height:240px;flex-basis:240px}}
+/* Consistent outlined icon family for the bottom navigation */
+#nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:4px;padding:8px 7px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(250,253,253,.94);border-top:1px solid rgba(207,222,225,.8);box-shadow:0 -10px 30px rgba(20,54,64,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#nav button{min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:15px;background:transparent;color:var(--mut);padding:5px 1px 4px;font-size:9px;font-weight:650;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;transition:background .18s ease,color .18s ease,transform .18s ease}
+#nav button .nav-ico{width:25px;height:25px;display:grid;place-items:center;color:currentColor;transition:transform .18s ease}
+#nav button .nav-ico svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--pri);background:linear-gradient(145deg,rgba(8,127,120,.13),rgba(13,148,136,.055));box-shadow:inset 0 0 0 1px rgba(8,127,120,.10)}
+#nav button.on .nav-ico{transform:translateY(-1px) scale(1.06)}
+#nav button:active{transform:scale(.96)}
+body.dark #nav{background:rgba(15,29,34,.97);border-color:var(--bd)}
+body.dark #nav button.on{background:rgba(66,199,182,.14);box-shadow:inset 0 0 0 1px rgba(66,199,182,.17)}
+@media(max-width:370px){#nav{gap:2px;padding-left:4px;padding-right:4px}#nav button{font-size:8px}#nav button .nav-ico,#nav button .nav-ico svg{width:21px;height:21px}}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1180,8 +1199,17 @@ function plan(){
 }
 // ---- Views ----
 let tab='home';
-const TABS=[['home','🏠','Heute'],['themen','📚','Themen'],['trainer','✏️','Trainer'],['sim','⏱️','Prüfung'],['arch','🗂️','Archiv'],['karten','🃏','Karten'],['stat','📊','Mehr']];
-function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+const TABS=[['home','home','Heute'],['themen','book-open','Themen'],['trainer','pencil-line','Trainer'],['sim','timer','Prüfung'],['arch','archive','Archiv'],['karten','layers','Karten'],['stat','chart-no-axes-column-increasing','Mehr']];
+const NAV_ICONS={
+ home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg>',
+ 'book-open':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg>',
+ 'pencil-line':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 20 9-9-8-8-9 9-1 8z"/><path d="m14 5 5 5M3 21l5-1"/></svg>',
+ timer:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2"/></svg>',
+ archive:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v12h14V8M9 12h6"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+ 'chart-no-axes-column-increasing':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h17M8 16v-4h3v4M14 16V8h3v8M20 16V5h2v11"/></svg>'
+};
+function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span class="nav-ico">${NAV_ICONS[t[1]]}</span><span class="nav-label">${t[2]}</span></button>`).join('')}
 function go(t,arg){tab=t;nav();window.scrollTo(0,0);V[t](arg)}
 const tg=t=>`<span class="tag ${t.prio}">${t.prio}</span>`;
 const V={};
