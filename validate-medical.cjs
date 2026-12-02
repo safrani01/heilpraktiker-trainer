@@ -8,7 +8,7 @@ const required = [
   "5 Rückenschläge und 5 Thoraxstöße",
   "Beine nicht routinemäßig hochlagern",
   "trockene Haut ist keine Voraussetzung",
-  "akute Organschädigung",
+  "Organschädigung",
   "Keine Rückatmung in Tüten oder Beutel"
 ];
 const forbidden = [
