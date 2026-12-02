@@ -4,6 +4,8 @@ Stand der hier geprüften Rechtsquellen: 02.12.2026
 
 Diese Liste dokumentiert die amtlichen Grundlagen für die rechtlichen und prüfungsorganisatorischen Lerninhalte. Sie ersetzt keine vollständige Einzelprüfung sämtlicher medizinischer Aussagen und ist keine Rechtsberatung.
 
+- [Bundesministerium für Gesundheit: Heilpraktikeranwärter-Leitlinie (BAnz AT 22.12.2017 B5)](https://www.bundesgesundheitsministerium.de/heilpraktikeranwaerter-leitlinie) – bundesweite Prüfungsgrundlage, insbesondere Inhalte 1.1–1.6 sowie schriftlicher und mündlich-praktischer Teil.
+
 ## Baden-Württemberg: Heilpraktiker-Kenntnisüberprüfung
 
 - [HP-VwV Baden-Württemberg vom 21.03.2025](https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885) – insbesondere Nummer 5.2 (ergänzende Prüfungsinhalte), Nummer 5.3 (Ablauf der Kenntnisüberprüfung) und Nummer 5.4 (Wiederholungsmöglichkeiten).
