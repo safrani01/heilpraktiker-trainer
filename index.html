@@ -1492,6 +1492,53 @@ Q('patho','pa4','s',"Was kennzeichnet einen malignen Tumor im Unterschied zu ein
 Q('patho','pa4','s',"Welche Aussage zu Metastasen trifft zu?",["Metastasen sind Absiedlungen eines malignen Primärtumors","Metastasen sind immer gutartige Zysten","Metastasen entstehen ausschließlich in der Haut","Metastasen sind identisch mit einer lokalen Entzündung"],[0],"Metastasen sind Tumorabsiedlungen an anderen Körperstellen.");
 Q('patho','pa4','m',"Welche Befunde können allgemeine Krebswarnzeichen sein? (zwei Antworten)",["Ungewollter Gewichtsverlust","Anhaltende ungeklärte Anämie","Kurzfristiger Muskelkater nach Sport","Einmaliges Niesen"],[0,1],"Ungewollter Gewichtsverlust und ungeklärte Anämie können Warnzeichen sein und müssen abgeklärt werden.");
 
+
+TOPICS.find(t=>t.id==='nerv').lessons.push(
+{id:'n5',title:'Neurologische Untersuchung & zentrale Warnzeichen',pts:[
+[3,'Die neurologische Basisuntersuchung umfasst Bewusstsein und Orientierung, Sprache, Hirnnerven, Motorik, Sensibilität, Reflexe, Koordination und Gangbild. Befunde möglichst seitenvergleichend erheben.'],
+[3,'Ein akuter fokal-neurologischer Ausfall wie Gesichtslähmung, Armschwäche, Sprach- oder Sehstörung ist bis zum Beweis des Gegenteils ein Schlaganfall. Sofort 112; Beginn bzw. zuletzt symptomfreier Zeitpunkt dokumentieren.'],
+[3,'FAST steht für Face, Arms, Speech, Time. Der Test hilft, typische Schlaganfallzeichen zu erkennen, schließt bei negativem Ergebnis einen Schlaganfall aber nicht sicher aus.'],
+[3,'Ein erstmaliger epileptischer Anfall, ein Anfall über fünf Minuten, Serienanfälle ohne Erholung, Verletzung, Schwangerschaft oder Atemstörung erfordern den Notruf. Während des Anfalls vor Verletzungen schützen und nichts in den Mund stecken.'],
+[3,'Plötzlicher stärkster Kopfschmerz, Meningismus, Fieber mit Bewusstseinsstörung, neue Lähmung oder rasche Bewusstseinsverschlechterung sind neurologische Notfälle.'],
+[2,'Bei Schwindel sind Beginn, Dauer, Auslöser, Begleitsymptome, Gangunsicherheit, Hörsymptome und neurologische Zeichen wichtig. Akute zentrale Ursachen müssen bei Warnzeichen bedacht werden.']
+]});
+TOPICS.find(t=>t.id==='ortho').lessons.push(
+{id:'o4',title:'Orthopädische Untersuchung, Rückenschmerz & Red Flags',pts:[
+[3,'Die muskuloskelettale Untersuchung umfasst Inspektion, Palpation, aktive und passive Beweglichkeit, Kraft, Sensibilität, Reflexe, Durchblutung und Seitenvergleich. Schmerzort und Funktionseinschränkung genau dokumentieren.'],
+[3,'Akuter Rückenschmerz ist häufig unspezifisch. Warnzeichen sind relevantes Trauma, Fieber, Immunsuppression, Tumoranamnese, intravenöser Drogenkonsum, ungeklärter Gewichtsverlust und ausgeprägter nächtlicher Schmerz.'],
+[3,'Cauda-equina-Syndrom: neue Blasen- oder Darmentleerungsstörung, Reithosenanästhesie, beidseitige radikuläre Beschwerden oder zunehmende Beinlähmung. Sofortige notfallmäßige Abklärung erforderlich.'],
+[3,'Frakturverdacht besteht bei Trauma, Fehlstellung, deutlichem Druckschmerz, Funktionsverlust oder Belastungsunfähigkeit. Bei offener Fraktur, Durchblutungs- oder Sensibilitätsstörung ist die Situation besonders dringlich.'],
+[2,'Arthrose ist eine degenerative Gelenkerkrankung mit belastungsabhängigem Schmerz, Anlaufschmerz und Bewegungseinschränkung. Entzündliche Überwärmung und akuter starker Gelenkschmerz verlangen Differenzialdiagnostik.'],
+[3,'Eine septische Arthritis kann sich mit akut schmerzhaftem, überwärmtem, geschwollenem Gelenk und Fieber zeigen. Sie ist ein dringlicher medizinischer Notfall, da Gelenkschäden rasch entstehen können.']
+]});
+TOPICS.find(t=>t.id==='blut').lessons.push(
+{id:'b3',title:'Hämatologie: Blutbild, Anämien & Gerinnung',pts:[
+[3,'Erythrozyten transportieren Sauerstoff über Hämoglobin. Leukozyten übernehmen Immunfunktionen; Thrombozyten sind wesentlich an der primären Hämostase beteiligt.'],
+[3,'Anämie ist eine Verminderung der Hämoglobinkonzentration. Ursachen sind Blutverlust, verminderte Bildung oder vermehrter Abbau von Erythrozyten. Symptome können Müdigkeit, Blässe, Belastungsdyspnoe und Tachykardie sein.'],
+[3,'Mikrozytäre Anämien sind häufig mit Eisenmangel oder Thalassämien verbunden; makrozytäre Anämien unter anderem mit Vitamin-B12- oder Folatmangel. MCV und weitere Laborwerte helfen bei der Einordnung.'],
+[3,'Leukozytose kann bei Infektionen, Entzündungen, Stress oder hämatologischen Erkrankungen auftreten. Leukopenie kann unter anderem durch Medikamente, Infektionen oder Knochenmarkerkrankungen entstehen.'],
+[3,'Bei Thrombozytopenie besteht je nach Ausmaß und Ursache ein erhöhtes Blutungsrisiko. Petechien, Schleimhautblutungen oder spontane Hämatome müssen ernst genommen werden.'],
+[2,'Gerinnungshemmende Medikamente erhöhen das Blutungsrisiko. Medikamentenanamnese, Blutungszeichen, Sturz/Trauma und geplante invasive Maßnahmen sind wichtige Informationen für die ärztliche Beurteilung.']
+]});
+TOPICS.find(t=>t.id==='notf').lessons.push(
+{id:'e3',title:'ABCDE-Schema, Schock & strukturierte Notfallbeurteilung',pts:[
+[3,'ABCDE steht für Airway, Breathing, Circulation, Disability und Exposure. Lebensbedrohliche Probleme werden in dieser Reihenfolge erkannt und priorisiert; erkannte Gefahren werden sofort behandelt bzw. Hilfe organisiert.'],
+[3,'A: Atemweg auf Durchgängigkeit prüfen. Stridor, gurgelnde Geräusche, fehlende Sprache oder Bewusstseinsstörung können auf eine Atemwegsgefährdung hinweisen.'],
+[3,'B: Atmung beurteilen – Frequenz, Tiefe, Atemarbeit, Thoraxbewegung, Hautfarbe und Sauerstoffsättigung. Schwere Atemnot, Zyanose und Erschöpfung sind Alarmzeichen.'],
+[3,'C: Kreislauf beurteilen – Puls, Blutdruck, Hauttemperatur, Rekapillarisierung und Blutungszeichen. Kalte feuchte Haut, Tachykardie, Hypotonie und Bewusstseinsstörung können auf Schock hinweisen.'],
+[3,'D: Neurologischen Zustand mit Bewusstsein, Orientierung, Pupillen und Blutzucker (wenn verfügbar und im Rahmen der Kompetenz) einschätzen. Akute neurologische Ausfälle erfordern dringliche Abklärung.'],
+[3,'E: Patient vollständig und respektvoll auf weitere Verletzungen, Hautzeichen und Temperaturprobleme untersuchen; Auskühlung vermeiden und Intimsphäre wahren. Verlauf und Maßnahmen dokumentieren.']
+]});
+TOPICS.find(t=>t.id==='psych').lessons.push(
+{id:'p10',title:'Psychopathologischer Befund, Suizidalität & Krisen',pts:[
+[3,'Der psychopathologische Befund beschreibt unter anderem Bewusstsein, Orientierung, Aufmerksamkeit, Gedächtnis, formales und inhaltliches Denken, Wahrnehmung, Affekt, Antrieb, Psychomotorik und Ich-Erleben.'],
+[3,'Wahn ist eine unkorrigierbare Fehlüberzeugung trotz entgegenstehender Realität. Halluzinationen sind Wahrnehmungen ohne entsprechenden äußeren Reiz. Beides kann bei verschiedenen psychischen oder organischen Erkrankungen auftreten.'],
+[3,'Suizidgedanken müssen direkt, ruhig und wertfrei erfragt werden. Konkrete Pläne, verfügbare Mittel, Absicht, frühere Versuche und Schutzfaktoren sind wichtige Hinweise auf die akute Gefährdung.'],
+[3,'Bei akuter Suizidgefahr die Person nicht allein lassen, sofort professionelle Krisen- bzw. Notfallhilfe organisieren und bei unmittelbarer Gefahr 112 verständigen. Keine Geheimhaltung versprechen.'],
+[3,'Akute Verwirrtheit, erstmalige Psychose, schwere Manie, katatone Symptome oder psychische Veränderungen mit Fieber, neurologischen Ausfällen oder Intoxikationsverdacht benötigen dringende ärztliche Abklärung.'],
+[2,'Bei der Gesprächsführung helfen offene Fragen, aktives Zuhören, klare Grenzen, ruhige Sprache und eine nicht wertende Haltung. Eigene Kompetenzgrenzen und notwendige Weiterleitung müssen beachtet werden.']
+]});
+
 const TM={};TOPICS.forEach(t=>TM[t.id]=t);
 const LES={};TOPICS.forEach(t=>t.lessons.forEach(l=>{l.topic=t.id;LES[l.id]=l}));
 const QM={};QS.forEach(q=>QM[q.id]=q);
