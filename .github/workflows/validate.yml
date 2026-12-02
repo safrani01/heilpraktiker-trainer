@@ -42,7 +42,7 @@ jobs:
             if (!lessons.has(lesson)) errors.push('Unknown lesson: ' + lesson);
           }
           if (topics.size < 15) errors.push('Unexpectedly few topics: ' + topics.size);
-          if (questions.length < 400) errors.push('Question bank unexpectedly small: ' + questions.length);
+          if (questions.length < 430) errors.push('Question bank unexpectedly small: ' + questions.length);
           for (const feature of [
             'function renderQuestionSearch', 'const wrongQs=', 'const CASE_BANK=', 'function rateCase',
             'function renderTopicExplorer', 'function goSimQuestion', 'function startSim(n)',
@@ -54,7 +54,7 @@ jobs:
             if (!html.includes(marker)) errors.push('Missing exam/mobile requirement: ' + marker);
           }
           const caseIds = [...html.matchAll(/[{]id:'([^']+)',title:'[^']+',scenario:/g)].map(m => m[1]);
-          if (caseIds.length < 8) errors.push('Clinical case bank unexpectedly small: ' + caseIds.length);
+          if (caseIds.length < 12) errors.push('Clinical case bank unexpectedly small: ' + caseIds.length);
           if (errors.length) {
             console.error(errors.join(String.fromCharCode(10)));
             process.exit(1);
