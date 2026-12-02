@@ -10,6 +10,8 @@ Diese Liste dokumentiert die amtlichen Grundlagen für die rechtlichen und prüf
 - [Serviceportal Baden-Württemberg: Heilpraktikererlaubnis beantragen](https://www.service-bw.de/zufi/leistungen/6019541) – allgemeine Kenntnisüberprüfung: 60 Multiple-Choice-Fragen, 120 Minuten, 45 richtige Antworten (75 %); schriftlicher Teil als Voraussetzung für den mündlich-praktischen Teil.
 - [Landkreis Tübingen: Heilpraktiker](https://www.kreis-tuebingen.de/%2CLde/gesundheit_%2Blebensmittel/gesundheit/heilpraktiker) – regionale organisatorische Hinweise und aktuelle Termine; örtliche Angaben können sich ändern.
 
+- [Allgemeine Heilpraktikerüberprüfung – Landkreis Heilbronn](https://service.landkreis-heilbronn.de/ihr-anliegen/gesundheit--verbraucherschutz/heilpraktikerueberpruefung) – zuständige Prüfungsstelle für den Regierungsbezirk Stuttgart (ohne Stadt Stuttgart), Prüfungstermine und Anmeldehinweise.
+
 ## Bundesgesetze und Verordnungen
 
 - [Heilpraktikergesetz (HeilprG)](https://www.gesetze-im-internet.de/heilprg/)
