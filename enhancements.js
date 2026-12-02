@@ -68,4 +68,5 @@ if('serviceWorker' in navigator){
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
   }).catch(()=>{});
 }
+A.V.home();
 })();
