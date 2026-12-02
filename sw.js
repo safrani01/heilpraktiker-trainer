@@ -22,11 +22,11 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   const own=url.origin===self.location.origin;
-  const wikimediaImage=/^(commons|upload)\\.wikimedia\\.org$/.test(url.hostname)&&req.destination==='image';
+  const wikimediaImage=/^(commons|upload)\.wikimedia\.org$/.test(url.hostname)&&req.destination==='image';
   if(!own&&!wikimediaImage)return;
 
   const navigation=req.mode==='navigate';
-  const refreshFirst=navigation || (own&&/\\.(?:html|js|css)$/.test(url.pathname));
+  const refreshFirst=navigation || (own&&/\.(?:html|js|css)$/.test(url.pathname));
   if(refreshFirst){
     event.respondWith(
       fetch(req,{cache:'no-store'}).then(response=>{
