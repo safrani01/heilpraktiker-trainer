@@ -1,5 +1,5 @@
-const CACHE='hp-lernademie-v33';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./academy.js'];
+const CACHE='hp-lernademie-v34';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./academy.js','./enhancements.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(

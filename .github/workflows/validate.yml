@@ -27,6 +27,10 @@ jobs:
         run: node --check /tmp/app.js
       - name: Check academy module syntax
         run: node --check academy.js
+      - name: Check enhancement module syntax
+        run: node --check enhancements.js
+      - name: Validate image mapping and daily learning features
+        run: node validate-media.cjs
       - name: Test academy exam sets and learning libraries
         run: node validate-academy.cjs
       - name: Check current medical safety content
