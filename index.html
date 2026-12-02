@@ -1339,6 +1339,25 @@ TOPICS.find(t=>t.id==='sinne').lessons.push(
 [2,'Anhaltende Heiserkeit, einseitige Halsbeschwerden, tastbare Halsknoten, Schluckstörungen oder Blut im Speichel benötigen ärztliche Abklärung, insbesondere bei Risikofaktoren wie Tabak- und Alkoholkonsum.']
 ]});
 
+
+TOPICS.find(t=>t.id==='gefaess').lessons.push(
+{id:'g3',title:'Gefäße: Kreislaufphysiologie & Gefäßuntersuchung',pts:[
+[3,'Arterien führen Blut vom Herzen weg, Venen zum Herzen zurück. Kapillaren ermöglichen den Austausch von Gasen, Nährstoffen und Stoffwechselprodukten.'],
+[3,'Der Blutdruck wird unter anderem durch Herzzeitvolumen und totalen peripheren Widerstand bestimmt. Barorezeptoren, autonomes Nervensystem, Niere und Renin-Angiotensin-Aldosteron-System regulieren ihn.'],
+[3,'Arterielle Pulse werden hinsichtlich Frequenz, Rhythmus, Qualität und Seitengleichheit beurteilt. Periphere Durchblutung lässt sich zusätzlich anhand von Hauttemperatur, Farbe und Rekapillarisierungszeit einschätzen.'],
+[3,'Chronische venöse Insuffizienz zeigt häufig Knöchelödeme, Varizen, Stauungsdermatitis und später Ulcus cruris venosum, typischerweise im Bereich des medialen Knöchels.'],
+[3,'Periphere arterielle Verschlusskrankheit verursacht belastungsabhängige Schmerzen (Claudicatio), später Ruheschmerz und trophische Störungen. Kühle blasse Extremität und abgeschwächte Pulse sind Hinweise.'],
+[2,'Plötzlich einsetzender Extremitätenschmerz mit Blässe, Pulslosigkeit, Sensibilitätsstörung, Lähmung und Kälte ist ein akuter arterieller Gefäßverschluss bis zum Beweis des Gegenteils – Notfall.']
+]},
+{id:'g4',title:'Thrombose, Embolie, Varizen & Gefäßnotfälle',pts:[
+[3,'Eine tiefe Venenthrombose kann einseitige Schwellung, Schmerz, Überwärmung und Spannungsgefühl verursachen; sie kann jedoch auch symptomarm verlaufen. Klinische Zeichen allein sichern die Diagnose nicht.'],
+[3,'Risikofaktoren für venöse Thromboembolien sind unter anderem Immobilisation, Operation, Tumorerkrankung, Schwangerschaft/Wochenbett, Östrogene und frühere Thrombosen.'],
+[3,'Eine Lungenembolie entsteht meist durch verschleppte Thromben aus tiefen Bein- oder Beckenvenen. Plötzliche Atemnot, Thoraxschmerz, Tachykardie, Synkope oder Hämoptyse sind Warnzeichen.'],
+[3,'Varizen entstehen durch insuffiziente Venenklappen und venösen Rückfluss. Komplikationen können Ödeme, Hautveränderungen, Ulzera, oberflächliche Thrombophlebitis und Blutungen sein.'],
+[2,'Bei Verdacht auf TVT keine kräftige Massage oder unnötige Manipulation. Dringliche ärztliche Abklärung organisieren; bei Dyspnoe, Thoraxschmerz oder Synkope sofort 112.'],
+[3,'Aortendissektion kann abrupt einsetzende, sehr starke Brust- oder Rückenschmerzen verursachen, manchmal mit Puls- oder Blutdruckdifferenz, neurologischen Ausfällen oder Schock. Sofort 112.']
+]});
+
 const TM={};TOPICS.forEach(t=>TM[t.id]=t);
 const LES={};TOPICS.forEach(t=>t.lessons.forEach(l=>{l.topic=t.id;LES[l.id]=l}));
 const QM={};QS.forEach(q=>QM[q.id]=q);
