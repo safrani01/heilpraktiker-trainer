@@ -223,6 +223,21 @@ nav button.on{background:var(--pri2);color:var(--pri);font-weight:750}
 .hp-flow-steps{display:grid;gap:8px;padding:0 10px 11px}
 .hp-flow-step{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start;padding:9px 10px;border-radius:10px;background:var(--bg);font-size:13px;line-height:1.45}
 .hp-flow-step>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;font-weight:750}
+
+/* Mobile lesson images: keep the complete illustration visible without zooming */
+.lesson-image-card .fig,.lesson-image-card figure.topic-photo{height:175px!important;max-height:175px!important}
+.lesson-image-card .fig svg,.lesson-image-card figure.topic-photo img{height:135px!important;max-height:135px!important;min-height:0!important;flex:0 1 135px!important;object-fit:contain!important}
+.lesson-image-card figcaption{max-height:32px!important;font-size:9px!important;line-height:1.25!important}
+@media(min-width:700px){
+ .lesson-image-card .fig,.lesson-image-card figure.topic-photo{height:235px!important;max-height:235px!important}
+ .lesson-image-card .fig svg,.lesson-image-card figure.topic-photo img{height:185px!important;max-height:185px!important;flex:0 1 185px!important}
+}
+/* Refined bottom navigation with clearer, more tactile SVG icons */
+nav{gap:5px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;background:color-mix(in srgb,var(--card) 94%,transparent)!important}
+nav button{min-height:56px!important;border-radius:14px!important;padding:5px 3px!important;gap:4px!important;font-size:10px!important}
+nav button .nav-icon{width:24px!important;height:24px!important;padding:3px!important;border-radius:9px!important;background:var(--bg)!important;stroke-width:1.9!important;transition:background .16s ease,color .16s ease,transform .16s ease!important}
+nav button.on .nav-icon{background:var(--pri)!important;color:#fff!important;stroke:#fff!important;transform:translateY(-1px)!important;box-shadow:0 3px 8px color-mix(in srgb,var(--pri) 24%,transparent)!important}
+nav button span{font-size:10px!important;line-height:1.2!important}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
