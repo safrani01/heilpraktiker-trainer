@@ -154,6 +154,35 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
  .lesson-image-card .fig,.lesson-image-card figure.topic-photo{height:245px;max-height:245px}
  .lesson-image-card .fig svg,.lesson-image-card figure.topic-photo img{height:200px;max-height:200px;flex-basis:200px}
 }
+
+/* Mobile-first navigation and compact topic discovery */
+nav{justify-content:space-around;align-items:stretch;gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);box-shadow:0 -8px 24px rgba(20,45,52,.07)}
+nav button{flex:1;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:13px;font-size:10px;font-weight:650;letter-spacing:.01em;color:var(--mut);transition:background .15s ease,color .15s ease}
+nav button span{display:block;font-size:10px;line-height:1.2}
+nav button .nav-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--pri2);color:var(--pri);font-weight:750}
+.topic-search label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.topic-search input{width:100%;padding:13px 14px;border:1px solid var(--bd);border-radius:13px;background:var(--bg);color:var(--tx);font:inherit;outline:none}
+.topic-search input:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 15%,transparent)}
+.topic-search .mut{margin-top:7px;font-size:12px}
+.topic-card-image{height:132px}
+.topic-card-body{padding:12px 14px 14px}
+.topic-lessons{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
+.topic-lessons summary{cursor:pointer;color:var(--pri);font-size:13px;font-weight:700;padding:4px 0;list-style:none}
+.topic-lessons summary::-webkit-details-marker{display:none}
+.topic-lessons summary:after{content:"＋";float:right;font-size:17px}
+.topic-lessons[open] summary:after{content:"−"}
+.topic-lesson-list{padding-top:5px}
+.topic-lesson-list .row{align-items:flex-start}
+.topic-lesson-list .row span{flex:1;min-width:0;font-size:13px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.more-tile{min-height:122px;text-align:left;padding:15px 14px;border:1px solid var(--bd);border-radius:17px;background:var(--card);color:var(--tx);display:flex;flex-direction:column;align-items:flex-start;gap:7px;box-shadow:0 4px 15px rgba(25,60,70,.045)}
+.more-tile span{font-size:23px;color:var(--pri);font-weight:700;line-height:1}
+.more-tile b{font-size:13px;line-height:1.35}
+.more-tile small{font-size:11px;line-height:1.4;color:var(--mut)}
+@media(min-width:700px){.topic-card-image{height:160px}.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){nav button span{font-size:9px}.more-grid{gap:8px}.more-tile{padding:12px 10px}}
+
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1578,8 +1607,9 @@ function plan(){
 }
 // ---- Views ----
 let tab='home';
-const TABS=[['home','🏠','Heute'],['themen','📚','Themen'],['trainer','✏️','Trainer'],['sim','⏱️','Prüfung'],['arch','🗂️','Archiv'],['karten','🃏','Karten'],['stat','📊','Mehr']];
-function nav(){ const act={mund:'karten',lern:'karten',ueb:'karten',fall:'karten',lesson:'themen'}[tab]||tab; $('#nav').innerHTML=TABS.map(t=>`<button class="${act===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+const TABS=[['home','Heute'],['themen','Lernen'],['trainer','Üben'],['sim','Prüfung'],['mehr','Mehr']];
+const NAV_PATH={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',themen:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 11h8"/>',trainer:'<path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="m14.8 6.2 3 3"/>',sim:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mehr:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+function nav(){const act={arch:'mehr',karten:'mehr',stat:'mehr',fall:'mehr',mund:'mehr',lern:'mehr',ueb:'mehr',lesson:'themen'}[tab]||tab;$('#nav').innerHTML=TABS.map(t=>`<button type="button" class="${act===t[0]?'on':''}" aria-label="${t[1]}" onclick="go('${t[0]}')"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">${NAV_PATH[t[0]]}</svg><span>${t[1]}</span></button>`).join('')}
 function go(t,arg){tab=t;nav();window.scrollTo(0,0);V[t](arg)}
 const tg=t=>`<span class="tag ${t.prio}">${t.prio}</span>`;
 const V={};
@@ -1609,14 +1639,23 @@ function topicVisual(t){
  const l=t.lessons[0], image=IMG[l.id]||lessonVisual(l.id,t.id,l.title);
  return '<div class="topic-visual">'+image+'</div>';
 }
-V.themen=()=>{
-  let h='<section class="card hero"><div class="hero-pill">✦ Lerngebiete im Überblick</div><h2>Dein Lernatlas</h2><div class="hero-meta">Alle Prüfungsbereiche mit Abbildungen, Lektionen und passenden Übungsfragen.</div></section><p class="mut">A = sehr häufig geprüft · B = häufig · C = gelegentlich · ★★★ = unbedingt wissen</p>';
-  ['A','B','C','D'].forEach(pr=>{const ts=TOPICS.filter(t=>t.prio===pr);if(!ts.length)return;
-    h+=`<div class="section-head"><h3>Priorität ${pr}</h3></div><div class="topic-grid">`;ts.forEach(t=>{const qs=QS.filter(q=>q.t===t.id);const ss=qs.map(q=>S.st[q.id]).filter(Boolean);const acc=pct(ss.reduce((a,s)=>a+s.right,0),ss.reduce((a,s)=>a+s.seen,0));
-      h+=`<article class="topic-card"><div class="topic-card-image">${topicVisual(t)}</div><div class="topic-card-body"><div class="topic-card-kicker">${tg(t)} · ${qs.length} Fragen</div><h3>${esc(t.icon)} ${esc(t.name)}</h3><div class="mut">Prüfungsanteil: ${esc(t.stat)}${ss.length?' · Trefferquote '+acc+' %':''}</div>
-      <div class="topic-lessons">${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'⬜'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}</div>
-      <button class="b topic-quiz" onclick="quiz(QS.filter(q=>q.t==='${t.id}'),'${esc(t.name)}')">Fragen üben →</button></div></article>`});h+='</div>'});
-  $('#v').innerHTML=h};
+function renderTopicExplorer(term=''){
+  const q=String(term||'').trim().toLocaleLowerCase('de');
+  const filtered=TOPICS.filter(t=>!q||[t.name,...t.lessons.map(l=>l.title)].join(' ').toLocaleLowerCase('de').includes(q));
+  let h='<section class="card hero"><div class="hero-pill">✦ Lerngebiete im Überblick</div><h2>Dein Lernatlas</h2><div class="hero-meta">20 Lerngebiete · Lektionen, Abbildungen und passende Prüfungsfragen.</div></section>';
+  h+='<div class="card topic-search"><label for="topicSearch">Thema oder Lektion suchen</label><input id="topicSearch" type="search" value="'+esc(term)+'" placeholder="z. B. Herz, Infektion, Anatomie …" oninput="renderTopicExplorer(this.value)"><div class="mut">'+filtered.length+' von '+TOPICS.length+' Lerngebieten · A = höchste Prüfungspriorität</div></div>';
+  if(!filtered.length)h+='<div class="card mut">Keine passenden Themen gefunden. Prüfe die Schreibweise oder suche nach einem Krankheitsbild.</div>';
+  ['A','B','C','D'].forEach(pr=>{const ts=filtered.filter(t=>t.prio===pr);if(!ts.length)return;
+    h+='<div class="section-head"><h3>Priorität '+pr+'</h3></div><div class="topic-grid">';
+    ts.forEach(t=>{const qs=QS.filter(x=>x.t===t.id),ss=qs.map(x=>S.st[x.id]).filter(Boolean),seen=ss.reduce((a,x)=>a+x.seen,0),right=ss.reduce((a,x)=>a+x.right,0),acc=pct(right,seen);
+      h+=`<article class="topic-card"><div class="topic-card-image">${topicVisual(t)}</div><div class="topic-card-body"><div class="topic-card-kicker">${tg(t)} · ${qs.length} Fragen</div><h3>${esc(t.icon)} ${esc(t.name)}</h3><div class="mut">Prüfungsanteil: ${esc(t.stat)}${seen?' · Trefferquote '+acc+' %':''}</div>
+      <details class="topic-lessons"><summary>${t.lessons.length} Lernlektionen anzeigen <span class="mut">· ${t.lessons.filter(l=>S.done[l.id]).length} abgeschlossen</span></summary><div class="topic-lesson-list">${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'○'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}</div></details>
+      <button class="b topic-quiz" onclick="quiz(QS.filter(x=>x.t==='${t.id}'),'${esc(t.name)}')">Fragen üben →</button></div></article>`;
+    });h+='</div>'});
+  $('#v').innerHTML=h;
+  const input=$('#topicSearch');if(input&&term){input.focus();input.setSelectionRange(term.length,term.length)}
+}
+V.themen=()=>renderTopicExplorer('');
 V.lesson=id=>{const l=LES[id],t=TM[l.topic];
   const pts=l.pts.slice().sort((a,b)=>b[0]-a[0]);
   $('#v').innerHTML=`<div class="card"><button class="b s" onclick="go('themen')">← Themen</button><h2>${esc(t.icon)} ${esc(l.title)}</h2><div class="mut">${tg(t)}${esc(t.name)} · ${esc(t.stat)}</div></div>
@@ -1844,6 +1883,14 @@ V.mund=()=>{const c=CARDS[ci];const k=S.cards;const known=Object.values(k).filte
   <div class="card flip" onclick="cf=!cf;V.mund()">${cf?esc(c[1]):'<b>'+esc(c[0])+'</b>'}</div><div class="mut" style="text-align:center">${ci+1}/${CARDS.length} · Tippen zum Umdrehen</div>
   <div class="row"><button class="b s" onclick="ci=(ci+CARDS.length-1)%CARDS.length;cf=false;V.mund()">←</button><button class="b r" onclick="S.cards[ci]=false;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Nicht gewusst</button><button class="b" onclick="S.cards[ci]=true;save();ci=(ci+1)%CARDS.length;cf=false;V.mund()">Gewusst</button></div>`};
 // ---- Statistik / Einstellungen ----
+V.mehr=()=>{$('#v').innerHTML=`<section class="card hero"><div class="hero-pill">✦ Deine Lernwerkzeuge</div><h2>Mehr entdecken</h2><div class="hero-meta">Zusätzliche Lern- und Prüfungshilfen an einem Ort.</div></section>
+<div class="more-grid">
+<button class="more-tile" onclick="go('karten')"><span>▤</span><b>Lern- und Übungskarten</b><small>Wissen festigen und wiederholen</small></button>
+<button class="more-tile" onclick="go('fall')"><span>✚</span><b>Klinische Fallbeispiele</b><small>Notfälle erkennen und richtig handeln</small></button>
+<button class="more-tile" onclick="go('mund')"><span>◉</span><b>Mündliche Prüfung</b><small>Antworten frei formulieren und prüfen</small></button>
+<button class="more-tile" onclick="go('arch')"><span>▥</span><b>Prüfungsarchiv</b><small>Prüfungsthemen und Archivfragen</small></button>
+<button class="more-tile" onclick="go('stat')"><span>▦</span><b>Fortschritt & Einstellungen</b><small>Leistung, Prüfungstermin und Sicherung</small></button>
+</div>`};
 V.stat=()=>{const all=Object.values(S.st);const seen=all.reduce((a,s)=>a+s.seen,0),right=all.reduce((a,s)=>a+s.right,0);const caseTotal=CASE_BANK.reduce((a,c)=>a+c.steps.length,0),caseDone=CASE_BANK.reduce((a,c)=>a+caseProgress(c).done,0),caseKnown=CASE_BANK.reduce((a,c)=>a+caseProgress(c).known,0);
   $('#v').innerHTML=`<h2>Statistik</h2><div class="card"><div class="row"><span>Beantwortet: <b>${seen}</b></span><span>Richtig: <b>${pct(right,seen)} %</b></span><span>Gelernt (Box ≥ 3): <b>${all.filter(s=>s.box>=3).length}/${QS.length}</b></span></div></div>
   <div class="card"><h3>Nach Themen</h3>${TOPICS.map(t=>{const ss=QS.filter(q=>q.t===t.id).map(q=>S.st[q.id]).filter(Boolean);const a=pct(ss.reduce((x,s)=>x+s.right,0),ss.reduce((x,s)=>x+s.seen,0));return `<div class="pt">${tg(t)}${esc(t.name)}: ${ss.length?a+' %':'–'}<div class="bar"><i style="width:${a}%"></i></div></div>`}).join('')}</div>
