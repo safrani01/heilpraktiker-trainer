@@ -50,6 +50,14 @@ const context = {
 };
 vm.runInNewContext(academy, context, { timeout: 2000 });
 if (app.CASE_BANK.length !== 50) throw new Error("Expected 50 clinical cases, got " + app.CASE_BANK.length);
+const caseIds = app.CASE_BANK.map(c => c.id);
+if (new Set(caseIds).size !== caseIds.length) throw new Error("Duplicate clinical case IDs found.");
+if (app.CASE_BANK.some(c => !c.title || !c.scenario || !Array.isArray(c.steps) || c.steps.length !== 3 || c.steps.some(s => !s[0] || !s[1]))) throw new Error("A clinical case is incomplete.");
+const lessonBlock = academy.match(/const LESSON_DEEP=\\{([\\s\\S]*?)\\n\\};/);
+if (!lessonBlock) throw new Error("Lesson-specific deepening library is missing.");
+const lessonDeepCount = [...lessonBlock[1].matchAll(/^([a-z][a-z0-9]*):\\[/gm)].length;
+if (lessonDeepCount < 25) throw new Error("Expected at least 25 lesson-specific deep dives, got " + lessonDeepCount);
+
 const glossary = academy.split("const GLOSSARY=[")[1].split("];")[0];
 const glossaryCount = [...glossary.matchAll(/\["[^"]+","[^"]+"\]/g)].length;
 if (glossaryCount < 80) throw new Error("Expected at least 80 German glossary entries, got " + glossaryCount);
@@ -68,4 +76,4 @@ if (allIds.size !== 240) throw new Error("Expected 240 unique exam questions, go
 for (const name of ["glossar", "vergleich", "notfall", "adaptiv", "sim", "mehr", "arch"]) {
   if (typeof app.V[name] !== "function") throw new Error("Missing academy view: " + name);
 }
-console.log("Academy checks passed: 4 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables.");
+console.log("Academy checks passed: 4 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
