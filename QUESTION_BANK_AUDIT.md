@@ -55,4 +55,6 @@ Diese automatische Prüfung kontrolliert Datenstruktur, Zuordnungen, Antwortindi
 
 ## Dauerhafte Qualitätssicherung
 
+Die Prüfungen laufen in GitHub Actions zusammen mit den Syntax-, Bildzuordnungs-, Lehrplan-, medizinischen Sicherheits- und PWA-Prüfungen. Zusätzlich kontrolliert `validate-progress-backup.cjs` die sichere Sicherung und Wiederherstellung des Lernstands.
+
 `validate-question-bank.cjs` prüft diese Kriterien künftig bei jedem Push und Pull Request. Die bestehenden sechs Musterprüfungen und deren Fragenbestand werden durch diese Prüfung nicht verändert.
