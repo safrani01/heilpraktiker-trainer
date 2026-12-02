@@ -17,6 +17,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
+          const academy = fs.readFileSync('academy.js', 'utf8');
           const scripts = html.split('<script>').slice(1).map(part => part.split('</script>')[0]).filter(script => script.trim());
           if (!scripts.length) throw new Error('Inline application scripts not found');
           fs.writeFileSync('/tmp/app.js', scripts.join(String.fromCharCode(10) + ';' + String.fromCharCode(10)));
@@ -57,6 +58,13 @@ jobs:
           }
           const caseIds = [...html.matchAll(/[{]id:'([^']+)',title:'[^']+',scenario:/g)].map(m => m[1]);
           if (caseIds.length < 12) errors.push('Clinical case bank unexpectedly small: ' + caseIds.length);
+          const extraCases = [...academy.matchAll(/[{]id:\"([^\"]+)\",title:\"[^\"]+\",scenario:/g)].map(m => m[1]);
+          const allCases = [...caseIds, ...extraCases];
+          if (allCases.length < 20) errors.push('Expanded clinical case bank unexpectedly small: ' + allCases.length);
+          if (!html.includes('window.HPApp=') || !html.includes('academy.js')) errors.push('Academy integration missing.');
+          for (const feature of ['function makeExamSets()', 'Musterprüfung ', 'const GLOSSARY=', 'const COMPARE=', 'A.V.notfall=', 'A.V.adaptiv=']) {
+            if (!academy.includes(feature)) errors.push('Missing academy module: ' + feature);
+          }
           if (errors.length) {
             console.error(errors.join(String.fromCharCode(10)));
             process.exit(1);
