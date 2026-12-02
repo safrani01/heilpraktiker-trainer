@@ -67,6 +67,18 @@ const allIds = new Set();
 for (let i = 0; i < 4; i++) {
   app.startExam(i);
   if (!app.QZ || app.QZ.list.length !== 60) throw new Error("Musterprüfung " + (i + 1) + " does not contain 60 questions.");
+  const actualByTopic = Object.fromEntries(topics.map(t => [t.id, 0]));
+  app.QZ.list.forEach(item => { actualByTopic[item.q.t] = (actualByTopic[item.q.t] || 0) + 1; });
+  const totalWeight = topics.reduce((sum, t) => sum + t.w, 0);
+  const expected = topics.map(t => {
+    const exact = 60 * t.w / totalWeight;
+    return { id: t.id, count: Math.floor(exact), remainder: exact % 1 };
+  });
+  let remainder = 60 - expected.reduce((sum, t) => sum + t.count, 0);
+  expected.slice().sort((a, b) => b.remainder - a.remainder).slice(0, remainder).forEach(t => t.count++);
+  for (const t of expected) {
+    if (actualByTopic[t.id] !== t.count) throw new Error("Musterprüfung " + (i + 1) + " has an unbalanced quota for " + t.id + ": " + actualByTopic[t.id] + " instead of " + t.count);
+  }
   for (const item of app.QZ.list) {
     if (allIds.has(item.q.id)) throw new Error("Question reused across sample exams: " + item.q.id);
     allIds.add(item.q.id);
