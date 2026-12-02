@@ -33,3 +33,5 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Kniegelenk (Knochen, Knorpel und Bänder) | InjuryMap | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Knee_anatomy.svg |
 | Herzkammern und Herzklappen | Laurens R. Krol | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Heart_chambers_and_valves_schematic.svg |
 | Blutkreislauf | Termininja | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Circulatory_System.svg |
+
+Die Themenübersicht verwendet die fachbezogenen Abbildungen auch als Vorschaubilder; einzelne Lektionen können zusätzlich speziell zugeordnete klinische oder anatomische Motive verwenden.
