@@ -58,7 +58,29 @@ o4:["Rückenschmerzen sind häufig unspezifisch. Anamnese und Untersuchung müss
 gy4:["Unterbauchschmerz bei möglicher Schwangerschaft verlangt immer die Abklärung einer Extrauteringravidität. Blutung, einseitiger Schmerz, Schwindel oder Synkope können auf eine Ruptur hinweisen.","Plötzlich einsetzender einseitiger Unterbauchschmerz mit Übelkeit kann zu einer Ovarialtorsion passen. Die Durchblutung des Ovars ist gefährdet und die Abklärung zeitkritisch.","Starke vaginale Blutung, Kreislaufzeichen, akuter Schmerz oder Schwangerschaftsmöglichkeit mit Beschwerden erfordern unverzügliche gynäkologische Notfallabklärung.","Prüfungsfalle: Eine frühe Schwangerschaft kann trotz unauffälliger oder noch unbekannter Anamnese bestehen. Letzte Menstruation und Schwangerschaftsmöglichkeit aktiv erfragen."]
 };
 
-const deepHTML=function(id,topic){const d=LESSON_DEEP[id]||DEEP[topic];if(!d)return "";const labels=["Klinische Grundlagen","Diagnostisches Denken","Warnzeichen und Prioritäten","Prüfungsfokus"];return '<section class="card hp-deep"><div class="hp-kicker">LERNVERTIEFUNG · '+h(A.TM[id].name)+'</div><h3>Klinische Einordnung und Prüfungslogik</h3>'+d.map(function(x,i){return '<article class="hp-deep-item '+(i===2?'hp-alert':'')+'"><b>'+labels[i]+'</b><p>'+h(x)+'</p></article>'}).join('')+'</section><div class="card hp-sources"><b>Offizielle Grundlagen und aktuelle Empfehlungen</b><p><a href="https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885" target="_blank" rel="noopener noreferrer">HP-VwV Baden-Württemberg ↗</a> · <a href="https://www.gesetze-im-internet.de/ifsg/" target="_blank" rel="noopener noreferrer">Infektionsschutzgesetz ↗</a> · <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen/empfehlungen-node.html" target="_blank" rel="noopener noreferrer">STIKO-Empfehlungen ↗</a></p></div>'};
+const officialSources=function(topic){
+ const hp={label:"HP-VwV Baden-Württemberg · Prüfungsrahmen",url:"https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885"};
+ const awmf={label:"AWMF · Aktuelle medizinische Leitlinien",url:"https://register.awmf.org/de/leitlinien/aktuelle-leitlinien"};
+ const ifsg={label:"Infektionsschutzgesetz (IfSG)",url:"https://www.gesetze-im-internet.de/ifsg/"};
+ const stiko={label:"STIKO-Impfempfehlungen (RKI)",url:"https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen/empfehlungen-node.html"};
+ const heilprg={label:"Heilpraktikergesetz (HeilprG)",url:"https://www.gesetze-im-internet.de/heilprg/"};
+ const byTopic={
+  recht:[heilprg,hp,ifsg],
+  infekt:[ifsg,stiko,hp],
+  anam:[hp,awmf],
+  notf:[hp,awmf],
+  gyn:[hp,awmf],
+  psych:[hp,awmf],
+  herz:[hp,awmf],
+  gefaess:[hp,awmf],
+  patho:[hp,awmf],
+  verd:[hp,awmf],
+  ortho:[hp,awmf],
+  nerv:[hp,awmf]
+ };
+ return byTopic[topic]||[hp,awmf];
+};
+const deepHTML=function(id,topic){const d=LESSON_DEEP[id]||DEEP[topic];if(!d)return "";const labels=["Klinische Grundlagen","Diagnostisches Denken","Warnzeichen und Prioritäten","Prüfungsfokus"];const links=officialSources(topic).map(function(x){return '<a href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+h(x.label)+' ↗</a>'}).join(" · ");return '<section class="card hp-deep"><div class="hp-kicker">LERNVERTIEFUNG · '+h(A.TM[id].name)+'</div><h3>Klinische Einordnung und Prüfungslogik</h3>'+d.map(function(x,i){return '<article class="hp-deep-item '+(i===2?'hp-alert':'')+'"><b>'+labels[i]+'</b><p>'+h(x)+'</p></article>'}).join('')+'</section><div class="card hp-sources"><b>Offizielle Grundlagen und passende Leitlinien</b><p>'+links+'</p><p class="mut">Die Links sind themenbezogene Ausgangspunkte. Maßgeblich sind jeweils die aktuelle Gesetzes- und Leitlinienfassung sowie die Vorgaben des zuständigen Gesundheitsamts.</p></div>'};
 const oldLesson=A.V.lesson;
 A.V.lesson=function(id){oldLesson(id);const l=A.LES[id];if(!l)return;const v=document.querySelector("#v");if(v)v.insertAdjacentHTML("beforeend",deepHTML(id,l.topic));};
 const GLOSSARY=[
