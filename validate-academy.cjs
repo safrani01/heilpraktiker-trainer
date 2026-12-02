@@ -14,7 +14,7 @@ const app = {
   LES: {},
   TM: Object.fromEntries(topics.map(t => [t.id, t])),
   V: { lesson: function() {} },
-  CASE_BANK: Array.from({ length: 12 }, (_, i) => ({ id: "base" + i, title: "Base case " + i, steps: [] })),
+  CASE_BANK: Array.from({ length: 12 }, (_, i) => ({ id: "base" + i, title: "Base case " + i, scenario: "Test scenario " + i, steps: [["Question 1", "Answer 1"], ["Question 2", "Answer 2"], ["Question 3", "Answer 3"]] })),
   state: { st: {}, sims: [] },
   save: function() {},
   quiz: function(list, title, opts) {
