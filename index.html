@@ -1250,6 +1250,42 @@ Q('recht','r5','s',"Was verlangt die Heilpraktikerüberprüfungsleitlinie bei ei
 Q('recht','r5','m',"Welche Informationen gehören zur Aufklärung vor einem alternativen Therapieverfahren? (zwei Antworten)",["Ziel, Grenzen, Risiken und Kontraindikationen","Mögliche Alternativen und Kosten","Garantierte Heilungserfolge","Verschweigen möglicher Nebenwirkungen"],[0,1],"Aufklärung muss verständlich und vollständig sein. Dazu gehören Ziel, Nutzen und Grenzen, Risiken, Gegenanzeigen, Alternativen und Kosten.");
 Q('recht','r5','s',"Was gilt, wenn eine alternative Behandlung eine notwendige Notfallversorgung verzögern würde?",["Die alternative Behandlung zuerst durchführen","Notfallversorgung bzw. ärztliche Abklärung hat Vorrang","Den Patienten ohne Hinweis nach Hause schicken","Nur eine Einwilligung unterschreiben lassen"],[1],"Alternative Verfahren dürfen notwendige Diagnostik und Notfallversorgung nicht verzögern oder ersetzen.");
 Q('recht','r5','s',"Welche Behandlung darf ein Heilpraktiker durchführen?",["Jede Methode, die im Internet beschrieben wird","Nur Methoden innerhalb der rechtlichen und persönlichen fachlichen Kompetenz, die sicher beherrscht werden","Jede Methode mit mündlicher Zustimmung","Auch Verfahren mit bekannten Kontraindikationen"],[1],"Die Leitlinien betonen die Kenntnis der eigenen Grenzen. Eine Methode darf nicht angewendet werden, wenn sie nicht sicher beherrscht wird oder kontraindiziert ist.");
+
+TOPICS.find(t=>t.id==='verd').lessons.push(
+{id:'v2',title:'Verdauungssystem: Anatomie, Physiologie & Leitsymptome',pts:[
+[3,'Der Verdauungstrakt reicht von Mundhöhle und Ösophagus über Magen, Dünn- und Dickdarm bis zum Rektum. Leber, Gallenwege und Pankreas sind wichtige akzessorische Organe.'],
+[3,'Im Magen sorgen Salzsäure und Pepsin für Eiweißdenaturierung und -spaltung; der Intrinsic Factor ist für die Vitamin-B12-Aufnahme im terminalen Ileum erforderlich.'],
+[3,'Im Dünndarm erfolgen der größte Teil der enzymatischen Verdauung und Nährstoffresorption. Das Duodenum erhält Galle und Pankreassekret; das Ileum resorbiert unter anderem Vitamin B12 und Gallensäuren.'],
+[3,'Der Dickdarm resorbiert Wasser und Elektrolyte und beherbergt eine vielfältige Mikrobiota. Stuhlveränderungen können durch Ernährung, Medikamente, Infektionen, Entzündungen oder Tumoren entstehen.'],
+[2,'Wichtige Leitsymptome sind Dysphagie, Odynophagie, Übelkeit, Erbrechen, Hämatemesis, Meläna, Hämatochezie, Diarrhö, Obstipation, Meteorismus und ungewollter Gewichtsverlust.'],
+[3,'Akutes Abdomen, Abwehrspannung, Kreislaufinstabilität, stärkster plötzlich einsetzender Schmerz, Blut im Erbrochenen oder Stuhl und anhaltendes Erbrechen sind Warnzeichen und erfordern dringliche Abklärung.']
+]},
+{id:'v3',title:'Magen-Darm-Erkrankungen & Differenzialdiagnostik',pts:[
+[3,'Gastroösophagealer Reflux verursacht typischerweise Sodbrennen und saures Aufstoßen. Dysphagie, Blutung, Anämie, Gewichtsverlust oder neu auftretende Beschwerden im höheren Alter sind Alarmzeichen.'],
+[3,'Ulkuskrankheit kann epigastrische Schmerzen und Blutungen verursachen. Plötzlicher stärkster Schmerz mit Abwehrspannung kann auf eine Perforation hinweisen und ist ein Notfall.'],
+[3,'Akute Gastroenteritis führt häufig zu Durchfall, Erbrechen und Bauchkrämpfen. Gefährlich sind Exsikkose, Kreislaufstörung, Blut im Stuhl, hohes Fieber, starke Schmerzen und besonders vulnerable Patientengruppen.'],
+[3,'Morbus Crohn kann den gesamten Gastrointestinaltrakt und alle Wandschichten betreffen; Colitis ulcerosa betrifft kontinuierlich den Dickdarm, beginnend am Rektum, überwiegend die Mukosa.'],
+[2,'Appendizitis kann mit zunächst periumbilikalem und später rechtsunterbauchbetontem Schmerz, Appetitlosigkeit, Übelkeit und Fieber einhergehen. Die Symptomatik kann atypisch sein; dringliche ärztliche Abklärung ist erforderlich.'],
+[3,'Differenzialdiagnosen akuter Bauchschmerzen umfassen unter anderem Ileus, Cholezystitis, Pankreatitis, Divertikulitis, Nierenkolik, gynäkologische Notfälle und vaskuläre Ursachen.']
+]});
+TOPICS.find(t=>t.id==='niere').lessons.push(
+{id:'ni2',title:'Niere: Anatomie, Filtration & Regulation',pts:[
+[3,'Die Nieren liegen retroperitoneal. Funktionelle Grundeinheit ist das Nephron mit Glomerulus, Bowman-Kapsel, proximalem Tubulus, Henle-Schleife, distalem Tubulus und Sammelrohr.'],
+[3,'Im Glomerulus wird Plasma filtriert. Tubuläre Rückresorption und Sekretion verändern das Filtrat; so regulieren die Nieren Wasser, Elektrolyte, Säure-Basen-Haushalt und die Ausscheidung harnpflichtiger Substanzen.'],
+[3,'Die Nieren bilden Renin zur Regulation des Blutdrucks, Erythropoetin zur Unterstützung der Erythropoese und aktivieren Vitamin D zu Calcitriol für den Calcium- und Knochenstoffwechsel.'],
+[3,'Kreatinin und geschätzte glomeruläre Filtrationsrate (eGFR) dienen der Beurteilung der Nierenfunktion. Kreatinin hängt unter anderem von Muskelmasse ab; Werte müssen im Verlauf und klinischen Kontext interpretiert werden.'],
+[2,'Proteinurie/Albuminurie und Hämaturie können Hinweise auf glomeruläre oder urologische Erkrankungen geben. Urinstatus und Sediment ergänzen die Beurteilung, ersetzen aber keine klinische Abklärung.'],
+[3,'Oligurie, Anurie, rasch zunehmende Ödeme, Atemnot, Flankenschmerz mit Fieber oder sichtbares Blut im Urin sind Warnzeichen und benötigen zeitnahe bis notfallmäßige Abklärung.']
+]},
+{id:'ni3',title:'Harnwegs- und Nierenerkrankungen',pts:[
+[3,'Eine unkomplizierte Zystitis verursacht typischerweise Dysurie, Pollakisurie und imperativen Harndrang. Fieber, Flankenschmerz, Schüttelfrost oder deutlich reduzierter Allgemeinzustand sprechen für eine mögliche aufsteigende Infektion.'],
+[3,'Pyelonephritis ist eine Infektion des Nierenbeckens und Nierengewebes. Fieber, Flankenschmerz und Klopfschmerz im Nierenlager können auftreten; bei Sepsiszeichen ist es ein Notfall.'],
+[3,'Nieren- oder Uretersteine können kolikartige Flankenschmerzen mit Ausstrahlung in Leiste oder Genitalregion und Hämaturie verursachen. Fieber bei möglichem Harnstau ist ein urologischer Notfall.'],
+[3,'Akute Nierenschädigung kann prärenal (Minderdurchblutung), renal (Parenchymschaden) oder postrenal (Abflussstörung) entstehen. Ursachen und Flüssigkeitsstatus müssen ärztlich abgeklärt werden.'],
+[2,'Chronische Nierenkrankheit entwickelt sich über mindestens drei Monate mit strukturellen oder funktionellen Auffälligkeiten. Häufige Ursachen sind Diabetes mellitus und arterielle Hypertonie.'],
+[2,'Bei älteren Männern kann eine benigne Prostatahyperplasie zu abgeschwächtem Harnstrahl, Startschwierigkeiten, Restharn und Nykturie führen. Akuter Harnverhalt mit schmerzhaft gefüllter Blase erfordert sofortige medizinische Versorgung.']
+]});
+
 const TM={};TOPICS.forEach(t=>TM[t.id]=t);
 const LES={};TOPICS.forEach(t=>t.lessons.forEach(l=>{l.topic=t.id;LES[l.id]=l}));
 const QM={};QS.forEach(q=>QM[q.id]=q);
