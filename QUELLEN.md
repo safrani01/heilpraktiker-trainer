@@ -8,7 +8,7 @@ Diese Liste dokumentiert die amtlichen Grundlagen für die rechtlichen und prüf
 
 ## Baden-Württemberg: Heilpraktiker-Kenntnisüberprüfung
 
-- [HP-VwV Baden-Württemberg vom 21.03.2025](https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885) – insbesondere Nummer 5.2 (ergänzende Prüfungsinhalte), Nummer 5.3 (Ablauf der Kenntnisüberprüfung) und Nummer 5.4 (Wiederholungsmöglichkeiten).
+- [HP-VwV Baden-Württemberg vom 21.03.2025](https://www.landesrecht-bw.de/perma?j=VVBW-SM-20250321-SF) – gültig vom 21.03.2025 bis 21.03.2032; insbesondere Nummer 5.2 (ergänzende Prüfungsinhalte), Nummer 5.3 (Ablauf der Kenntnisüberprüfung) und Nummer 5.4 (Wiederholungsmöglichkeiten).
 - [Serviceportal Baden-Württemberg: Heilpraktikererlaubnis beantragen](https://www.service-bw.de/zufi/leistungen/6019541) – allgemeine Kenntnisüberprüfung: 60 Multiple-Choice-Fragen, 120 Minuten, 45 richtige Antworten (75 %); schriftlicher Teil als Voraussetzung für den mündlich-praktischen Teil.
 - [Landkreis Tübingen: Heilpraktiker](https://www.kreis-tuebingen.de/%2CLde/gesundheit_%2Blebensmittel/gesundheit/heilpraktiker) – regionale organisatorische Hinweise und aktuelle Termine; örtliche Angaben können sich ändern.
 
@@ -29,7 +29,7 @@ Diese Liste dokumentiert die amtlichen Grundlagen für die rechtlichen und prüf
 
 ## Baden-Württemberg: Hygiene und Arbeitsschutz
 
-- [HP-VwV Baden-Württemberg](https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885), Nummer 5.2 Buchstabe e – Infektionshygiene, KRINKO-Empfehlungen, Hygieneverordnung Baden-Württemberg und Arbeitshygiene.
+- [HP-VwV Baden-Württemberg](https://www.landesrecht-bw.de/perma?j=VVBW-SM-20250321-SF), Nummer 5.2 Buchstabe e – Infektionshygiene, KRINKO-Empfehlungen, Hygieneverordnung Baden-Württemberg und Arbeitshygiene.
 - [Biostoffverordnung (BioStoffV)](https://www.gesetze-im-internet.de/biostoffv_2013/)
 - [BAuA: TRBA 250 – Biologische Arbeitsstoffe im Gesundheitswesen und in der Wohlfahrtspflege](https://www.baua.de/DE/Angebote/Regelwerk/TRBA/TRBA-250)
 
