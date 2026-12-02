@@ -25,3 +25,11 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Krampfadern und Venenklappeninsuffizienz | National Heart, Lung, and Blood Institute | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Varicose_veins.jpg |
 | Atherosklerose: gesunde und verengte Arterie | National Heart, Lung, and Blood Institute | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Atherosclerosis_diagram.png |
 | Menschliche Niere (BioArt 229) | NIAID / Ryan Kissinger | Public Domain (US federal government work) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).png |
+| Nervensystem (Übersicht) | Benevolent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Human_Nervous_System_diagram_(no_text).svg |
+| Niere (anatomischer Querschnitt) | NIAID / Ryan Kissinger | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).svg |
+| Lunge und Bronchialbaum | Patrick J. Lynch | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Lungs_diagram_detailed.svg |
+| Verdauungssystem | BruceBlaus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Adult_Digestive_System.png |
+| Leber, Gallenblase und Pankreas | BruceBlaus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Location_of_the_Gallbladder,_Liver,_and_Pancreas.png |
+| Kniegelenk (Knochen, Knorpel und Bänder) | InjuryMap | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Knee_anatomy.svg |
+| Herzkammern und Herzklappen | Laurens R. Krol | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Heart_chambers_and_valves_schematic.svg |
+| Blutkreislauf | Termininja | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Circulatory_System.svg |
