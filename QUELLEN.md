@@ -50,3 +50,9 @@ Medizinische Lerninhalte (Diagnostik, Differenzialdiagnosen, Notfälle, Infektio
 - [Robert Koch-Institut: Falldefinitionen zur Übermittlungspflicht](https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Falldefinitionen/Falldefinitionen_des_RKI_2023.pdf) – klinische Kriterien u. a. für invasive Meningokokken-Erkrankungen.
 
 Die Fallvignetten sind didaktische Prüfungssimulationen, keine Diagnose- oder Therapieanleitungen. In realen Notfällen gelten die aktuelle Leitstellenanweisung, die geltenden Leitlinien und die gesetzlichen Kompetenzgrenzen.
+
+## Pädiatrie, Geriatrie und Arzneimittelsicherheit
+
+- [gesund.bund.de: Notruf und Notaufnahme bei Kindern](https://gesund.bund.de/wege-im-gesundheitswesen/kindheit/notfaelle/notruf-und-notaufnahme) – Warnzeichen schwerer kindlicher Erkrankungen und Notruf 112.
+- [AWMF: S3-Leitlinie Delir im höheren Lebensalter](https://register.awmf.org/assets/guidelines/109-001l_S3_Delir-im-hoeheren-Lebensalter_2025-03.pdf) – akuter Beginn, Ursachen, Diagnostik und Notfallcharakter eines neu aufgetretenen Delirs.
+- [BfArM: Pharmakovigilanz](https://www.bfarm.de/DE/Arzneimittel/Pharmakovigilanz/_node.html) – Arzneimittelsicherheit, Nebenwirkungen, Wechselwirkungen und Risikoinformationen.
