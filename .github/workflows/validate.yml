@@ -32,9 +32,11 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const topics = new Set([...html.matchAll(/addTopic.{0,2}id:'([^']+)'/g)].map(m => m[1]));
-          const lessons = new Set([...html.matchAll(/id:'([^']+)',title:'/g)].map(m => m[1]));
+          const lessonMatches = [...html.matchAll(/id:'([^']+)',title:'/g)];
+          const lessons = new Set(lessonMatches.map(m => m[1]));
           const questions = [...html.matchAll(/Q[(]'([^']+)','([^']+)'/g)];
           const errors = [];
+          if (lessons.size !== lessonMatches.length) errors.push('Duplicate lesson IDs detected.');
           for (const [, topic, lesson] of questions) {
             if (!topics.has(topic)) errors.push('Unknown topic: ' + topic);
             if (!lessons.has(lesson)) errors.push('Unknown lesson: ' + lesson);
