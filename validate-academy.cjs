@@ -1,0 +1,71 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const html = fs.readFileSync("index.html", "utf8");
+const academy = fs.readFileSync("academy.js", "utf8");
+const topics = [...html.matchAll(/addTopic\(\{id:'([^']+)',name:'[^']+',icon:'[^']+',prio:'[^']+',w:(\d+)/g)]
+  .map(m => ({ id: m[1], w: Number(m[2]), name: m[1], icon: "•", prio: "A", lessons: [] }));
+const questionMatches = [...html.matchAll(/\nQ\('([^']+)','([^']+)'/g)];
+const questions = questionMatches.map((m, i) => ({
+  id: m[2] + "_" + i, t: m[1], q: "Question " + i, o: ["A", "B", "C", "D"], c: [0], e: "Explanation"
+}));
+const app = {
+  TOPICS: topics,
+  QS: questions,
+  LES: {},
+  TM: Object.fromEntries(topics.map(t => [t.id, t])),
+  V: { lesson: function() {} },
+  CASE_BANK: Array.from({ length: 12 }, (_, i) => ({ id: "base" + i, title: "Base case " + i, steps: [] })),
+  state: { st: {}, sims: [] },
+  save: function() {},
+  quiz: function(list, title, opts) {
+    this.QZ = { list: list.map(q => ({ q: q })), title: title, sim: !!(opts && opts.sim) };
+  },
+  dueQs: function() { return []; },
+  wrongQs: function() { return []; },
+  shuffle: function(a) { return a.slice(); },
+  pct: function(a, b) { return b ? Math.round(100 * a / b) : 0; },
+  esc: function(s) { return String(s); },
+  go: function() {},
+  startCase: function() {},
+  finishSim: function() {},
+  startSim: function() {}
+};
+Object.defineProperty(app, "QZ", {
+  get: function() { return this._qz; },
+  set: function(v) { this._qz = v; }
+});
+const context = {
+  window: { HPApp: app },
+  document: { querySelector: function() { return null; } },
+  setInterval: function() { return 1; },
+  clearInterval: function() {},
+  alert: function() {},
+  Date: Date,
+  Math: Math,
+  Set: Set,
+  String: String,
+  Number: Number,
+  Object: Object,
+  Array: Array
+};
+vm.runInNewContext(academy, context, { timeout: 2000 });
+if (app.CASE_BANK.length !== 50) throw new Error("Expected 50 clinical cases, got " + app.CASE_BANK.length);
+const glossary = academy.split("const GLOSSARY=[")[1].split("];")[0];
+const glossaryCount = [...glossary.matchAll(/\["[^"]+","[^"]+"\]/g)].length;
+if (glossaryCount < 80) throw new Error("Expected at least 80 German glossary entries, got " + glossaryCount);
+const comparisonCount = [...academy.matchAll(/^\["[^"]+ und [^"]+",\[\[/gm)].length;
+if (comparisonCount < 20) throw new Error("Expected at least 20 comparison tables, got " + comparisonCount);
+const allIds = new Set();
+for (let i = 0; i < 4; i++) {
+  app.startExam(i);
+  if (!app.QZ || app.QZ.list.length !== 60) throw new Error("Musterprüfung " + (i + 1) + " does not contain 60 questions.");
+  for (const item of app.QZ.list) {
+    if (allIds.has(item.q.id)) throw new Error("Question reused across sample exams: " + item.q.id);
+    allIds.add(item.q.id);
+  }
+}
+if (allIds.size !== 240) throw new Error("Expected 240 unique exam questions, got " + allIds.size);
+for (const name of ["glossar", "vergleich", "notfall", "adaptiv", "sim", "mehr", "arch"]) {
+  if (typeof app.V[name] !== "function") throw new Error("Missing academy view: " + name);
+}
+console.log("Academy checks passed: 4 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables.");
