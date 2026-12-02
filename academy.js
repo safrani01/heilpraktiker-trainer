@@ -92,6 +92,85 @@ A.CASE_BANK.push(
 ]}
 );
 
+
+A.CASE_BANK.push(
+{id:"pulmonary_embolism",title:"Plötzliche Atemnot nach längerer Immobilität",scenario:"Eine 54-jährige Patientin berichtet über plötzlich einsetzende Atemnot und atemabhängige Thoraxschmerzen. Vor zehn Tagen wurde sie am Knie operiert.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Diagnose ist dringend zu bedenken?","Eine Lungenembolie muss aufgrund der plötzlichen Dyspnoe, des pleuritischen Schmerzes und des Thromboserisikoprofils erwogen werden."],
+["Was hat Vorrang?","Sofort 112 bei Verdacht auf Lungenembolie. Keine Verzögerung durch eigene Tests oder vermeintlich beruhigende Einzelbefunde."],
+["Welche Informationen sind wichtig?","Operationsdatum, Immobilisation, frühere Thrombosen, Antikoagulation, Beginn der Atemnot, Puls, Blutdruck und Sauerstoffsättigung übergeben."]
+]},
+{id:"aortic_dissection",title:"Vernichtungsschmerz im Brustkorb",scenario:"Ein 66-jähriger Patient mit langjähriger Hypertonie beschreibt einen schlagartig einsetzenden, sehr starken Brustschmerz mit Ausstrahlung in den Rücken.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche lebensbedrohliche Differenzialdiagnose müssen Sie erkennen?","Eine akute Aortendissektion ist möglich. Plötzlicher maximaler Schmerz mit Rückenausstrahlung und vaskulären Risikofaktoren ist hochverdächtig."],
+["Was tun Sie zuerst?","Sofort 112 alarmieren und den Verdacht ausdrücklich nennen. Keine eigenständige Behandlung und keine Verzögerung durch weitere Untersuchungen."],
+["Welche weiteren Befunde können auftreten?","Puls- oder Blutdruckdifferenzen, Synkope, neurologische Ausfälle, neue Aortenklappeninsuffizienz oder Schockzeichen. Ein fehlender Einzelbefund schließt sie nicht aus."]
+]},
+{id:"hypertensive_emergency",title:"Sehr hoher Blutdruck mit neurologischen Symptomen",scenario:"Ein 61-jähriger Patient misst wiederholt sehr hohe Blutdruckwerte. Zusätzlich klagt er über starke Kopfschmerzen, Sehstörungen und zunehmende Verwirrtheit.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Was unterscheidet einen hypertensiven Notfall von einem isoliert hohen Messwert?","Entscheidend ist eine akute blutdruckassoziierte Organschädigung, nicht allein die Höhe des Messwertes. Neurologische Symptome sind ein Warnsignal."],
+["Wie handeln Sie?","Bei akuten neurologischen Symptomen sofort 112. Keine eigenständige abrupte Blutdrucksenkung und keine Verzögerung der Notfallversorgung."],
+["Welche Ursachen und Organschäden sind zu bedenken?","Unter anderem Schlaganfall oder intrakranielle Blutung, hypertensive Enzephalopathie, akutes Koronarsyndrom und akutes Lungenödem."]
+]},
+{id:"neutropenic_fever",title:"Fieber nach Chemotherapie",scenario:"Eine 59-jährige Patientin befindet sich nach einer Chemotherapie zu Hause. Sie entwickelt Fieber, Schüttelfrost und fühlt sich plötzlich sehr krank.",source:"https://www.rki.de/",steps:[
+["Welche gefährliche Konstellation müssen Sie bedenken?","Bei möglicher Neutropenie ist Fieber ein onkologischer Notfall. Eine schwere Infektion oder Sepsis kann rasch fortschreiten."],
+["Was hat Priorität?","Unverzügliche Kontaktaufnahme mit dem onkologischen Notfallteam beziehungsweise sofortige Notfallversorgung; bei schwerem Zustand oder Kreislaufzeichen 112."],
+["Welche Angaben sind entscheidend?","Art und Zeitpunkt der Chemotherapie, letzter Blutbildbefund, Temperatur, Schüttelfrost, Medikamente, Portsystem und Beginn der Beschwerden mitteilen."]
+]},
+{id:"copd_exacerbation",title:"Zunehmende Atemnot bei COPD",scenario:"Ein 72-jähriger Patient mit COPD berichtet über deutlich zunehmende Atemnot und mehr Auswurf. Er ist erschöpft und kann nur kurze Sätze sprechen.",source:"https://www.awmf.org/leitlinien",steps:[
+["Welche Situation liegt nahe?","Eine akute COPD-Exazerbation ist möglich. Die Sprechdyspnoe und Erschöpfung weisen auf einen potenziell schweren Verlauf hin."],
+["Was ist die Priorität?","Bei schwerer Atemnot, Erschöpfung, Zyanose oder Bewusstseinsveränderung sofort 112. Atemarbeit und Bewusstsein überwachen."],
+["Welche Differenzialdiagnosen dürfen nicht übersehen werden?","Pneumonie, Lungenembolie, Pneumothorax und akutes Koronarsyndrom können ähnliche Beschwerden verursachen."]
+]},
+{id:"acute_pancreatitis",title:"Starker gürtelförmiger Oberbauchschmerz",scenario:"Ein 48-jähriger Patient entwickelt starke Oberbauchschmerzen mit Ausstrahlung in den Rücken und wiederholtem Erbrechen. Er wirkt deutlich krank.",source:"https://www.awmf.org/leitlinien",steps:[
+["Welche Diagnose ist naheliegend?","Eine akute Pankreatitis ist eine wichtige Verdachtsdiagnose. Typisch sind starke Oberbauchschmerzen mit möglicher Rückenausstrahlung und Übelkeit."],
+["Wie gehen Sie vor?","Dringliche ärztliche Abklärung veranlassen. Bei Kreislaufstörung, schwerem Allgemeinzustand oder rascher Verschlechterung 112."],
+["Welche Ursachen und Komplikationen sind relevant?","Häufige Ursachen sind Gallensteine und Alkohol. Schwere Verläufe können zu Organversagen und Kreislaufproblemen führen."]
+]},
+{id:"pyelonephritis",title:"Fieber und Flankenschmerz",scenario:"Eine 43-jährige Patientin hat Fieber, Schüttelfrost, Flankenschmerzen und Brennen beim Wasserlassen. Sie wirkt krank und kann kaum trinken.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Erkrankung ist wahrscheinlich?","Eine akute Pyelonephritis muss erwogen werden. Fieber und Flankenschmerz sprechen für eine Beteiligung des oberen Harntrakts."],
+["Welche gefährliche Komplikation muss bedacht werden?","Eine Urosepsis oder ein infizierter Harnstau. Bei Kreislaufzeichen, Verwirrtheit oder schwerem Allgemeinzustand sofort 112."],
+["Welche Informationen sind wichtig?","Beginn, Fieberverlauf, Urinbeschwerden, mögliche Schwangerschaft, Nierensteine, frühere Harnwegsinfekte und Medikamente erfragen."]
+]},
+{id:"iron_deficiency",title:"Müdigkeit und Belastungsdyspnoe",scenario:"Eine 36-jährige Patientin berichtet über zunehmende Müdigkeit, Konzentrationsprobleme und Belastungsdyspnoe. Sie hat seit Monaten sehr starke Menstruationsblutungen.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Ursache ist möglich?","Eine Eisenmangelanämie ist aufgrund der chronischen Blutverluste eine wichtige Möglichkeit."],
+["Welche Laborwerte helfen bei der Einordnung?","Blutbild mit Hämoglobin und MCV, Ferritin, Transferrinsättigung und gegebenenfalls Retikulozyten. Ferritin kann bei Entzündung falsch hoch sein."],
+["Was darf nicht übersehen werden?","Die Ursache des Eisenmangels muss geklärt werden. Bei ausgeprägter Dyspnoe, Synkope, Brustschmerz oder Kreislaufzeichen dringliche ärztliche Abklärung."]
+]},
+{id:"hypothyroidism",title:"Müdigkeit, Kälteempfindlichkeit und Gewichtszunahme",scenario:"Eine 52-jährige Patientin berichtet über Müdigkeit, Kälteempfindlichkeit, Verstopfung und Gewichtszunahme. Die Beschwerden haben sich über Monate entwickelt.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Diagnose ist möglich?","Eine Hypothyreose ist aufgrund der schleichenden Beschwerden eine mögliche Erklärung."],
+["Welche Laborwerte sind für die Erstbeurteilung wichtig?","TSH und freies T4; die Befunde müssen im klinischen Kontext interpretiert werden."],
+["Welche Differenzialdiagnosen sollten Sie berücksichtigen?","Anämie, Depression, Schlafstörungen, Medikamentennebenwirkungen und andere endokrine oder internistische Erkrankungen."]
+]},
+{id:"gout",title:"Akut gerötetes und schmerzhaftes Großzehengrundgelenk",scenario:"Ein 57-jähriger Patient entwickelt nachts plötzlich stärkste Schmerzen, Rötung und Schwellung am Großzehengrundgelenk. Schon die Berührung der Bettdecke ist schmerzhaft.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Verdachtsdiagnose liegt nahe?","Ein akuter Gichtanfall ist möglich. Typisch ist ein abrupt einsetzender, stark schmerzhafter Monoarthritis-Anfall, häufig am Großzehengrundgelenk."],
+["Welche wichtige Differenzialdiagnose darf nicht übersehen werden?","Eine septische Arthritis. Bei Fieber, schwerem Allgemeinzustand oder unklarer Erstmanifestation ist eine dringliche ärztliche Abklärung erforderlich."],
+["Warum reicht ein Harnsäurewert allein nicht zur Diagnose?","Die Serumharnsäure kann während eines akuten Anfalls normal sein und beweist isoliert weder einen Gichtanfall noch schließt sie ihn aus."]
+]},
+{id:"rheumatoid_arthritis",title:"Morgensteife und symmetrische Gelenkschwellung",scenario:"Eine 44-jährige Patientin berichtet über seit mehreren Wochen bestehende Schmerzen und Schwellungen an beiden Händen. Morgens sind die Gelenke lange steif.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Erkrankung muss erwogen werden?","Eine rheumatoide Arthritis ist bei anhaltender symmetrischer entzündlicher Polyarthritis und Morgensteifigkeit möglich."],
+["Welche Untersuchungen sind für die Abklärung relevant?","Klinische Gelenkuntersuchung, Entzündungsparameter, Rheumafaktor und Anti-CCP-Antikörper sowie je nach Situation Bildgebung durch ärztliche Fachstellen."],
+["Warum ist eine frühe Abklärung wichtig?","Eine frühzeitige fachärztliche Diagnose und Therapie kann Gelenkschäden begrenzen. Eine heilpraktische Behandlung darf die Überweisung nicht verzögern."]
+]},
+{id:"opioid_overdose",title:"Bewusstseinsstörung und verlangsamte Atmung",scenario:"Ein 34-jähriger Mann wird kaum ansprechbar aufgefunden. Seine Atmung ist auffällig langsam und flach; neben ihm liegen unbekannte Tabletten.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche lebensbedrohliche Ursache müssen Sie vermuten?","Eine Intoxikation mit Atemdepression, unter anderem durch Opioide, ist möglich. Die verlangsamte Atmung ist unmittelbar lebensbedrohlich."],
+["Was hat Vorrang?","Sofort 112, Atmung und Bewusstsein überwachen. Bei fehlender normaler Atmung nach Notruf mit Reanimation beginnen und AED einsetzen."],
+["Was ist zu vermeiden?","Keine Getränke oder Nahrung geben, kein Erbrechen auslösen und die Person nicht allein lassen. Verpackungen oder Substanzen für den Rettungsdienst sichern, ohne sich selbst zu gefährden."]
+]},
+{id:"alcohol_withdrawal",title:"Tremor und Verwirrtheit nach Alkoholstopp",scenario:"Ein 49-jähriger Mann mit langjährigem hohem Alkoholkonsum hat vor zwei Tagen abrupt aufgehört zu trinken. Nun bestehen Tremor, starkes Schwitzen, Unruhe und optische Halluzinationen.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche gefährliche Komplikation müssen Sie bedenken?","Ein schweres Alkoholentzugssyndrom bis zum Delirium tremens ist möglich. Halluzinationen und Verwirrtheit sind Warnzeichen."],
+["Wie handeln Sie?","Unverzügliche ärztliche Notfallversorgung organisieren; bei Verwirrtheit, Krampfanfällen, Kreislaufproblemen oder schwerem Verlauf 112."],
+["Welche Differenzialdiagnosen müssen bedacht werden?","Hypoglykämie, Infektion, Schädel-Hirn-Trauma, andere Intoxikationen und metabolische Störungen können ähnliche Symptome verursachen."]
+]},
+{id:"heatstroke",title:"Kollaps nach starker Hitzeexposition",scenario:"Ein 28-jähriger Läufer bricht an einem heißen Tag zusammen. Er ist verwirrt, sehr heiß und kann Fragen nicht sinnvoll beantworten.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche lebensbedrohliche Situation ist möglich?","Ein Hitzschlag muss bei Hitzeexposition und zentralnervöser Funktionsstörung dringend vermutet werden."],
+["Was ist sofort zu tun?","112 alarmieren und unverzüglich mit aktiver Kühlung beginnen, soweit sicher möglich. Bewusstsein und Atmung überwachen."],
+["Wodurch unterscheidet sich Hitzschlag von einfacher Hitzeerschöpfung?","Die Störung des zentralen Nervensystems, etwa Verwirrtheit, Krampfanfall oder Bewusstseinsstörung, ist ein entscheidendes Warnzeichen."]
+]},
+{id:"child_dehydration",title:"Kind mit Durchfall und Zeichen der Austrocknung",scenario:"Ein dreijähriges Kind hat seit zwei Tagen Durchfall und Erbrechen. Es trinkt kaum, hat nur selten uriniert und wirkt ungewöhnlich schläfrig.",source:"https://www.rki.de/",steps:[
+["Welche Komplikation müssen Sie erkennen?","Eine relevante Dehydratation ist möglich. Geringe Urinmenge und ungewöhnliche Schläfrigkeit sind Warnzeichen."],
+["Wie schätzen Sie die Dringlichkeit ein?","Bei Schläfrigkeit, Trinkunfähigkeit, Kreislaufzeichen oder deutlich verminderter Urinausscheidung unverzügliche ärztliche Abklärung; bei schwerem Zustand 112."],
+["Welche Angaben sind für die Beurteilung wichtig?","Dauer und Häufigkeit von Durchfall und Erbrechen, Trinkmenge, Urinmenge, Fieber, Blut im Stuhl und Allgemeinzustand erfragen."]
+]}
+);
+
 function hash(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
 function makeExamSets(){const total=A.TOPICS.reduce(function(a,t){return a+(Number(t.w)||1)},0);const quotas=A.TOPICS.map(function(t){const n=60*(Number(t.w)||1)/total;return{t:t,n:Math.floor(n),r:n%1}});let left=60-quotas.reduce(function(a,x){return a+x.n},0);quotas.slice().sort(function(a,b){return b.r-a.r}).slice(0,left).forEach(function(x){x.n++});const sets=[[],[],[],[]],used=new Set();quotas.forEach(function(q){const pool=A.QS.filter(function(x){return x.t===q.t.id}).sort(function(a,b){return hash(a.id)-hash(b.id)});for(let k=0;k<4;k++){const batch=pool.filter(function(x){return !used.has(x.id)}).slice(0,q.n);batch.forEach(function(x){sets[k].push(x);used.add(x.id)})}});for(let k=0;k<4;k++){if(sets[k].length<60){const rest=A.QS.filter(function(x){return !used.has(x.id)}).sort(function(a,b){return hash(a.id+"|exam"+k)-hash(b.id+"|exam"+k)});rest.slice(0,60-sets[k].length).forEach(function(x){sets[k].push(x);used.add(x.id)})}sets[k]=sets[k].slice(0,60)}return sets}
 const EXAMS=makeExamSets();
