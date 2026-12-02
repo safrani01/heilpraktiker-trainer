@@ -18,3 +18,27 @@ jobs:
         run: node --check /tmp/app.js
       - name: Validate PWA manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'));console.log('Manifest JSON valid')"
+      - name: Validate curriculum references and learning features
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const topics = new Set([...html.matchAll(/addTopic\\(\\{id:'([^']+)'/g)].map(m => m[1]));
+          const lessons = new Set([...html.matchAll(/\\{id:'([^']+)',title:'/g)].map(m => m[1]));
+          const questions = [...html.matchAll(/\\bQ\\('([^']+)','([^']+)'/g)];
+          const errors = [];
+          for (const [, topic, lesson] of questions) {
+            if (!topics.has(topic)) errors.push('Unknown topic: ' + topic);
+            if (!lessons.has(lesson)) errors.push('Unknown lesson: ' + lesson);
+          }
+          if (topics.size < 15) errors.push('Unexpectedly few topics: ' + topics.size);
+          if (questions.length < 300) errors.push('Question bank unexpectedly small: ' + questions.length);
+          for (const feature of ['function renderQuestionSearch', 'const wrongQs=', 'const CASE_BANK=', 'function rateCase']) {
+            if (!html.includes(feature)) errors.push('Missing learning feature: ' + feature);
+          }
+          if (errors.length) {
+            console.error(errors.join('\\n'));
+            process.exit(1);
+          }
+          console.log('Validated ' + topics.size + ' topics, ' + lessons.size + ' lesson identifiers and ' + questions.length + ' questions.');
+          NODE
