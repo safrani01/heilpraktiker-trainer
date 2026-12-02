@@ -53,9 +53,9 @@ if (app.CASE_BANK.length !== 50) throw new Error("Expected 50 clinical cases, go
 const caseIds = app.CASE_BANK.map(c => c.id);
 if (new Set(caseIds).size !== caseIds.length) throw new Error("Duplicate clinical case IDs found.");
 if (app.CASE_BANK.some(c => !c.title || !c.scenario || !Array.isArray(c.steps) || c.steps.length !== 3 || c.steps.some(s => !s[0] || !s[1]))) throw new Error("A clinical case is incomplete.");
-const lessonBlock = academy.match(/const LESSON_DEEP=\\{([\\s\\S]*?)\\n\\};/);
+const lessonBlock = academy.match(/const LESSON_DEEP=\{([\s\S]*?)\n\};/);
 if (!lessonBlock) throw new Error("Lesson-specific deepening library is missing.");
-const lessonDeepCount = [...lessonBlock[1].matchAll(/^([a-z][a-z0-9]*):\\[/gm)].length;
+const lessonDeepCount = [...lessonBlock[1].matchAll(/^([a-z][a-z0-9]*):\[/gm)].length;
 if (lessonDeepCount < 25) throw new Error("Expected at least 25 lesson-specific deep dives, got " + lessonDeepCount);
 
 const glossary = academy.split("const GLOSSARY=[")[1].split("];")[0];
