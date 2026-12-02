@@ -33,6 +33,8 @@ jobs:
         run: node validate-media.cjs
       - name: Test academy exam sets and learning libraries
         run: node validate-academy.cjs
+      - name: Validate mock exam result and review flow
+        run: node validate-exam-results.cjs
       - name: Audit question bank quality and coverage
         run: node validate-question-bank.cjs
       - name: Validate progress backup and restore safety
