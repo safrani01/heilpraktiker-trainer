@@ -1178,9 +1178,17 @@ const TOPIC_MEDIA={
  eye:{file:'Eye_model.png',page:'https://commons.wikimedia.org/wiki/File:Eye_model.png',alt:'Anatomisches Augenmodell mit den Einzelteilen',credit:'RWhitwam · CC BY-SA 4.0'},
  anatomy:{file:'Human_Anatomy_(NIH_BioArt_519_-_657946).png',page:'https://commons.wikimedia.org/wiki/File:Human_Anatomy_(NIH_BioArt_519_-_657946).png',alt:'Übersicht menschlicher Organe und Körpersysteme',credit:'NIAID / Ryan Kissinger · Public Domain'}
 };
+const TOPIC_MEDIA_BY_ID={
+ i2:{file:'Photo_of_childhood_rash_obtained_from_measles.jpg',page:'https://commons.wikimedia.org/wiki/File:Photo_of_childhood_rash_obtained_from_measles.jpg',alt:'Typischer Hautausschlag bei Masern',credit:'CDC / National Center for Immunization and Respiratory Diseases · Public Domain'},
+ i5:{file:'Tuberculosis-x-ray.jpg',page:'https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray.jpg',alt:'Thorax-Röntgenaufnahme bei fortgeschrittener Lungentuberkulose',credit:'CDC Public Health Image Library · Public Domain'},
+ i6:{file:'Tick_in_my_skin.png',page:'https://commons.wikimedia.org/wiki/File:Tick_in_my_skin.png',alt:'Zecke in der Haut',credit:'Prowler9009 · CC0 1.0'},
+ i7:{file:'1403_Tinea_Corporis.jpg',page:'https://commons.wikimedia.org/wiki/File:1403_Tinea_Corporis.jpg',alt:'Tinea corporis – Pilzinfektion der Haut',credit:'Dr. Gandikota Raghurama Rao · CC BY-SA 4.0'}
+};
+IMG.i3=IMG.v1;
+IMG.i4=IMG.l1;
 function lessonVisual(id,topicId,title){
  const k=id.startsWith('r')?'legal':id.startsWith('i')?'infection':id.startsWith('p')||id.startsWith('n')?'brain':id.startsWith('o')?'skeleton':id.startsWith('a')?'exam':id==='e2'?'exam':id==='g2'?'anatomy':id.startsWith('pa')?'histology':id==='gy2'?'reproductive':id==='b1'?'blood':id==='b2'?'anatomy':id==='en1'?'endocrine':id.startsWith('si')?'eye':id.startsWith('la')?'infection':'anatomy';
- const m=TOPIC_MEDIA[k];
+ const m=TOPIC_MEDIA_BY_ID[id]||TOPIC_MEDIA[k];
  return '<figure class="fig topic-photo"><img loading="lazy" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/'+m.file+'?width=900" alt="'+esc(m.alt)+'"><figcaption>'+esc(title)+' · <a href="'+m.page+'" target="_blank" rel="noopener noreferrer">Bildquelle</a> · '+esc(m.credit)+'</figcaption></figure>';
 }
 // ---- Lern- & Übungskarten ----
