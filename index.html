@@ -168,9 +168,13 @@ body.dark nav button.on{background:rgba(66,199,182,.13);box-shadow:inset 0 0 0 1
 body.dark #nav{background:rgba(15,29,34,.97);border-color:var(--bd)}
 body.dark #nav button.on{background:rgba(66,199,182,.14);box-shadow:inset 0 0 0 1px rgba(66,199,182,.17)}
 @media(max-width:370px){#nav{gap:2px;padding-left:4px;padding-right:4px}#nav button{font-size:8px}#nav button .nav-ico,#nav button .nav-ico svg{width:21px;height:21px}}
-/* Fix: the older generic nav button span rule was also sizing the text label like an icon. */
-#nav button .nav-label{display:block;width:100%;height:auto;min-width:0;margin:0;padding:0;font-size:clamp(7px,2.15vw,9px);font-weight:650;line-height:1.15;letter-spacing:-.025em;text-align:center;white-space:nowrap;overflow:visible}
-@media(max-width:370px){#nav button .nav-label{font-size:7.5px;letter-spacing:-.035em}}
+/* Bottom navigation: isolate icon and caption so legacy span rules cannot affect labels. */
+#nav button{box-sizing:border-box;min-width:0;overflow:hidden}
+#nav button > .nav-ico{box-sizing:border-box;display:grid;flex:0 0 25px;width:25px;height:25px;margin:0;padding:0}
+#nav button > .nav-label{box-sizing:border-box;display:block;flex:0 1 auto;width:auto;max-width:100%;height:auto;min-width:0;margin:0;padding:0;font-size:8px;font-weight:650;line-height:1.2;letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip;transform:none!important}
+#nav button.on > .nav-ico{transform:translateY(-1px) scale(1.06)}
+#nav button.on > .nav-label{transform:none!important}
+@media(max-width:370px){#nav{gap:1px;padding-left:3px;padding-right:3px}#nav button{padding-left:0;padding-right:0}#nav button > .nav-ico{flex-basis:22px;width:22px;height:22px}#nav button > .nav-label{font-size:7.5px;letter-spacing:-.02em}}
 
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
