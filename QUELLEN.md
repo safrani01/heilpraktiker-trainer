@@ -51,6 +51,15 @@ Medizinische Lerninhalte (Diagnostik, Differenzialdiagnosen, Notfälle, Infektio
 
 Die Fallvignetten sind didaktische Prüfungssimulationen, keine Diagnose- oder Therapieanleitungen. In realen Notfällen gelten die aktuelle Leitstellenanweisung, die geltenden Leitlinien und die gesetzlichen Kompetenzgrenzen.
 
+## Aktualisierte Notfall- und Impfempfehlungen (02.12.2026)
+
+- [RKI: Impfkalender 2026](https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Impfkalender/impfkalender-node.html) – aktuelle Standardimpfungen nach STIKO.
+- [RKI: Meningokokken-Impfempfehlungen und FAQ](https://www.rki.de/meningokokken-impfung-faq) – MenB-Standardimpfung ab dem Säuglingsalter und MenACWY-Standardimpfung für 12- bis 14-Jährige; die frühere MenC-Standardimpfung im zweiten Lebensjahr wurde abgelöst.
+- [ERC Guidelines 2025 – First Aid](https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf) – aktuelle Erste-Hilfe-Empfehlungen zu Anaphylaxie, Fremdkörperverlegung, Schocklagerung, Hypoglykämie und Hitzschlag.
+- [ERC Guidelines 2025 – Paediatric Life Support](https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf) – pädiatrische Reanimation und Fremdkörperverlegung bei Säuglingen und Kindern.
+- [American Diabetes Association: Standards of Care in Diabetes—2026, Abschnitt 6](https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic) – Hypoglykämie-Stufen: <70 mg/dl (<3,9 mmol/l), <54 mg/dl (<3,0 mmol/l) und schwere Hypoglykämie als Ereignis mit Hilfebedarf.
+- [British Thoracic Society: Guideline for oxygen use in adults in healthcare and emergency settings](https://thorax.bmj.com/content/72/1/ii1) – organische Ursachen bei Hyperventilation ausschließen; Rückatmung in Papiertüten wird nicht empfohlen.
+
 ## Pädiatrie, Geriatrie und Arzneimittelsicherheit
 
 - [gesund.bund.de: Notruf und Notaufnahme bei Kindern](https://gesund.bund.de/wege-im-gesundheitswesen/kindheit/notfaelle/notruf-und-notaufnahme) – Warnzeichen schwerer kindlicher Erkrankungen und Notruf 112.
