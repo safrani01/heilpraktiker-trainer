@@ -33,3 +33,7 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 | Menschliche Niere | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).svg |
 | Atmungssystem | U.S. National Heart, Lung, and Blood Institute | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Human_respiratory_system-NIH.PNG |
 | Histopathologie des Lungenemphysems | Mikael Häggström, M.D. | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Histopathology_of_emphysema.jpg |
+
+| Arteriosklerose einer Arterie | U.S. National Heart, Lung, and Blood Institute | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Atherosclerosis_diagram.png |
+| Menschliche Bauchspeicheldrüse | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Pancreas_(NIH_BioArt_239).png |
+| Schilddrüsensystem und Hormonregulation | Mikael Häggström | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Thyroid_system.svg |
