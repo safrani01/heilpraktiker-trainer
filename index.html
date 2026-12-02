@@ -123,7 +123,9 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
 .topic-lessons .pt{gap:8px;align-items:center}
 .topic-lessons .pt span{font-size:12px;line-height:1.4}
 .topic-lessons .pt button{white-space:nowrap;flex-shrink:0}
-.topic-quiz{margin-top:12px;width:100%}
+.topic-quiz{margin-top:10px;width:100%}
+.topic-lesson-toggle{width:100%;margin-top:12px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topic-lesson-toggle .lesson-count{font-size:11px;font-weight:600;opacity:.82;white-space:nowrap}
 @media(min-width:700px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card-image{height:205px}}
 
 /* Lesson media sizing and refined mobile navigation */
@@ -168,9 +170,9 @@ nav button.on{background:var(--pri2);color:var(--pri);font-weight:750}
 .topic-card-image{height:132px}
 .topic-card-body{padding:12px 14px 14px}
 .topic-lessons{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
-.topic-lessons summary{cursor:pointer;color:var(--pri);font-size:13px;font-weight:700;padding:4px 0;list-style:none}
+.topic-lessons summary{cursor:pointer;list-style:none}
 .topic-lessons summary::-webkit-details-marker{display:none}
-.topic-lessons summary:after{content:"＋";float:right;font-size:17px}
+.topic-lessons summary:after{content:"＋";font-size:17px;flex-shrink:0}
 .topic-lessons[open] summary:after{content:"−"}
 .topic-lesson-list{padding-top:5px}
 .topic-lesson-list .row{align-items:flex-start}
@@ -1701,7 +1703,7 @@ function renderTopicExplorer(term=''){
     h+='<div class="section-head"><h3>Priorität '+pr+'</h3></div><div class="topic-grid">';
     ts.forEach(t=>{const qs=QS.filter(x=>x.t===t.id),ss=qs.map(x=>S.st[x.id]).filter(Boolean),seen=ss.reduce((a,x)=>a+x.seen,0),right=ss.reduce((a,x)=>a+x.right,0),acc=pct(right,seen);
       h+=`<article class="topic-card"><div class="topic-card-image">${topicVisual(t)}</div><div class="topic-card-body"><div class="topic-card-kicker">${tg(t)} · ${qs.length} Fragen</div><h3>${esc(t.icon)} ${esc(t.name)}</h3><div class="mut">Prüfungsanteil: ${esc(t.stat)}${seen?' · Trefferquote '+acc+' %':''}</div>
-      <details class="topic-lessons"><summary>${t.lessons.length} Lernlektionen anzeigen <span class="mut">· ${t.lessons.filter(l=>S.done[l.id]).length} abgeschlossen</span></summary><div class="topic-lesson-list">${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'○'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}</div></details>
+      <details class="topic-lessons"><summary class="b topic-lesson-toggle"><span>${t.lessons.length} Lernlektionen anzeigen</span><span class="lesson-count">${t.lessons.filter(l=>S.done[l.id]).length}/${t.lessons.length} abgeschlossen</span></summary><div class="topic-lesson-list">${t.lessons.map(l=>`<div class="row pt"><span>${S.done[l.id]?'✅':'○'} ${esc(l.title)}</span><button class="b s" onclick="go('lesson','${l.id}')">Lernen</button></div>`).join('')}</div></details>
       <button class="b topic-quiz" onclick="quiz(QS.filter(x=>x.t==='${t.id}'),'${esc(t.name)}')">Fragen üben →</button></div></article>`;
     });h+='</div>'});
   $('#v').innerHTML=h;
