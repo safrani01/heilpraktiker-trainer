@@ -171,6 +171,85 @@ A.CASE_BANK.push(
 ]}
 );
 
+
+A.CASE_BANK.push(
+{id:"deep_vein_thrombosis",title:"Einseitige Beinschwellung nach Langstreckenflug",scenario:"Eine 63-jährige Patientin bemerkt nach einem langen Flug eine neue Schwellung und Spannung im linken Unterschenkel. Die Wade ist druckempfindlich.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Diagnose ist möglich?","Eine tiefe Venenthrombose muss erwogen werden. Einseitige Schwellung und Schmerz zusammen mit einem Risikofaktor sind verdächtig, aber nicht beweisend."],
+["Welche gefährliche Komplikation muss bedacht werden?","Eine Lungenembolie. Bei plötzlicher Atemnot, Thoraxschmerz, Synkope oder Kreislaufzeichen sofort 112."],
+["Warum ist ein klinisches Zeichen allein nicht ausreichend?","Klinische Zeichen wie Wadendruckschmerz sind unspezifisch. Die Diagnose erfordert eine strukturierte ärztliche Risikoeinschätzung und geeignete Diagnostik."]
+]},
+{id:"tia",title:"Vorübergehende Sprachstörung",scenario:"Ein 70-jähriger Patient konnte vor 20 Minuten plötzlich nicht mehr richtig sprechen und hatte eine Schwäche im rechten Arm. Nach wenigen Minuten verschwanden die Symptome vollständig.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Diagnose muss trotz Symptomrückgang dringend abgeklärt werden?","Eine transitorische ischämische Attacke (TIA) ist möglich. Vorübergehende fokale neurologische Ausfälle können eine Warnung vor einem Schlaganfall sein."],
+["Was ist die richtige Handlung?","Sofortige notfallmäßige Abklärung veranlassen, bei akuten oder wiederkehrenden Symptomen 112. Nicht auf erneute Beschwerden warten."],
+["Welche Information ist besonders wichtig?","Exakter Beginn, Dauer, Art der Ausfälle und Zeitpunkt der vollständigen Rückbildung sowie vaskuläre Risikofaktoren und Medikamente dokumentieren."]
+]},
+{id:"retinal_detachment",title:"Lichtblitze und Schatten im Gesichtsfeld",scenario:"Eine 58-jährige Patientin sieht plötzlich Lichtblitze und viele neue schwarze Punkte. Anschließend beschreibt sie einen dunklen Vorhang, der sich seitlich über das Gesichtsfeld schiebt.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Erkrankung müssen Sie vermuten?","Eine Netzhautablösung ist möglich. Lichtblitze, neue Glaskörpertrübungen und ein schattenartiger Gesichtsfeldausfall sind Warnzeichen."],
+["Was ist zu veranlassen?","Unverzügliche augenärztliche Notfallabklärung am selben Tag. Nicht auf spontane Besserung warten."],
+["Welche Differenzialdiagnosen gibt es?","Glaskörperabhebung oder Glaskörperblutung können ähnliche Symptome verursachen. Die Abgrenzung erfordert eine augenärztliche Untersuchung."]
+]},
+{id:"carbon_monoxide",title:"Kopfschmerz und Übelkeit in einer Wohnung",scenario:"Zwei Personen einer Familie entwickeln gleichzeitig Kopfschmerzen, Übelkeit und Schwindel. In der Wohnung läuft eine ältere Gastherme.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Vergiftung müssen Sie dringend bedenken?","Eine Kohlenmonoxidvergiftung ist möglich. Mehrere gleichzeitig betroffene Personen und eine mögliche Verbrennungsquelle sind wichtige Hinweise."],
+["Was hat absolute Priorität?","Alle Personen sofort ins Freie bringen, Eigenschutz beachten und von draußen 112 alarmieren. Das Gebäude nicht erneut betreten."],
+["Warum kann die Pulsoxymetrie irreführend sein?","Ein herkömmliches Pulsoximeter kann Carboxyhämoglobin nicht zuverlässig von Oxyhämoglobin unterscheiden und scheinbar normale Werte anzeigen."]
+]},
+{id:"burns",title:"Ausgedehnte Verbrennung nach Küchenunfall",scenario:"Ein 42-jähriger Patient hat sich mit heißem Wasser großflächig am Oberkörper verbrüht. Er hat starke Schmerzen und beginnt zu zittern.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Aspekte bestimmen die Schwere?","Ausdehnung, Tiefe, betroffene Körperregion, Alter, Begleitverletzungen und Hinweise auf Inhalationstrauma sind entscheidend."],
+["Was ist die richtige Priorität?","Bei ausgedehnter Verbrennung sofort 112. Verbrennungsquelle beenden, Eigenschutz beachten und den Patienten vor Auskühlung schützen."],
+["Welche Maßnahmen sind zu vermeiden?","Keine Hausmittel, Salben oder Eis auftragen und keine festhaftende Kleidung entfernen. Große Verbrennungen nicht großflächig kühlen, da Unterkühlung droht."]
+]},
+{id:"febrile_seizure",title:"Krampfanfall bei einem fiebernden Kleinkind",scenario:"Ein 18 Monate altes Kind entwickelt bei Fieber einen generalisierten Krampfanfall. Die Eltern sind panisch; der Anfall dauert zunächst an.",source:"https://www.rki.de/",steps:[
+["Welche unmittelbaren Maßnahmen sind wichtig?","Kind vor Verletzungen schützen, nichts in den Mund stecken, nicht festhalten und die Dauer des Anfalls messen. Atmung und Bewusstsein beobachten."],
+["Wann ist sofortige Notfallhilfe erforderlich?","Bei anhaltendem oder wiederholtem Anfall, Atemproblemen, fehlender Erholung, erstem Anfall oder schwerem Allgemeinzustand 112."],
+["Welche Ursachen müssen ärztlich abgeklärt werden?","Neben einem Fieberkrampf müssen unter anderem Meningitis, Enzephalitis, Stoffwechselstörungen und andere Ursachen eines erstmaligen Krampfanfalls bedacht werden."]
+]},
+{id:"thyroid_storm",title:"Fieber, Tachykardie und Unruhe bei Hyperthyreose",scenario:"Eine 39-jährige Patientin mit bekannter Hyperthyreose hat hohes Fieber, ausgeprägte Tachykardie, Erbrechen und ist zunehmend verwirrt.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche lebensbedrohliche Komplikation ist möglich?","Eine thyreotoxische Krise muss dringend vermutet werden. Fieber, Tachykardie, gastrointestinale Symptome und Bewusstseinsveränderung sind Warnzeichen."],
+["Was hat Vorrang?","Sofort 112 und notfallmedizinische Behandlung. Die Erkrankung kann rasch zu Herz-Kreislauf-Versagen führen."],
+["Welche Auslöser kommen infrage?","Infektion, Operation, Trauma, Absetzen thyreostatischer Medikamente oder andere akute Belastungen können eine Krise auslösen."]
+]},
+{id:"adrenal_crisis",title:"Kreislaufkollaps bei bekannter Nebenniereninsuffizienz",scenario:"Ein 46-jähriger Patient mit bekannter Nebenniereninsuffizienz entwickelt nach einem fieberhaften Infekt Erbrechen, starke Schwäche und einen niedrigen Blutdruck.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Notfallsituation müssen Sie erkennen?","Eine Addison-Krise beziehungsweise akute Nebennierenkrise ist möglich. Hypotonie, Erbrechen und schwere Schwäche bei bekannter Nebenniereninsuffizienz sind alarmierend."],
+["Was ist sofort zu tun?","112 alarmieren und notfallmedizinische Versorgung veranlassen. Bewusstsein und Kreislauf überwachen; keine orale Gabe bei Bewusstseinsstörung."],
+["Welche Auslöser sind typisch?","Infektionen, Operationen, Verletzungen oder fehlende beziehungsweise unzureichende Glukokortikoid-Stressdosis können eine Krise auslösen."]
+]},
+{id:"hepatic_encephalopathy",title:"Verwirrtheit bei bekannter Leberzirrhose",scenario:"Ein 67-jähriger Patient mit Leberzirrhose ist seit dem Morgen ungewöhnlich schläfrig und verwirrt. Angehörige berichten über eine deutliche Wesensänderung.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Komplikation ist möglich?","Eine hepatische Enzephalopathie muss erwogen werden. Bewusstseins- und Verhaltensänderungen können bei fortgeschrittener Lebererkrankung auftreten."],
+["Welche Auslöser müssen gesucht werden?","Infektion, gastrointestinale Blutung, Obstipation, Dehydratation, Elektrolytstörung und sedierende Medikamente können eine Verschlechterung auslösen."],
+["Wie handeln Sie?","Akute Verwirrtheit erfordert dringliche ärztliche Abklärung. Bei deutlicher Bewusstseinsstörung, Blutung oder Kreislaufzeichen 112."]
+]},
+{id:"acute_glomerulonephritis",title:"Dunkler Urin und Ödeme nach Infekt",scenario:"Ein 12-jähriges Kind entwickelt etwa zwei Wochen nach einer Halsentzündung dunklen, cola-farbenen Urin, geschwollene Augenlider und Kopfschmerzen.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Erkrankung ist möglich?","Eine akute Glomerulonephritis, beispielsweise eine postinfektiöse Form, muss erwogen werden. Hämaturie und Ödeme sind wichtige Hinweise."],
+["Welche Befunde sind besonders wichtig?","Blutdruck, Urinstatus, Nierenfunktion, Flüssigkeitsbilanz und Hinweise auf eine vorausgegangene Streptokokkeninfektion ärztlich beurteilen lassen."],
+["Welche Komplikationen sind zu beachten?","Hypertonie, akute Nierenfunktionsstörung und Volumenüberlastung. Bei Atemnot, schwerer Hypertonie oder neurologischen Symptomen dringliche Notfallversorgung."]
+]},
+{id:"acute_kidney_injury",title:"Wenig Urin nach mehreren Tagen Erbrechen",scenario:"Ein 74-jähriger Patient hat nach mehreren Tagen Durchfall und Erbrechen kaum noch Urin ausgeschieden. Er ist schwach und beim Aufstehen schwindelig.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Störung ist möglich?","Ein akutes Nierenversagen durch Volumenmangel ist möglich. Die verminderte Urinausscheidung und Kreislaufbeschwerden sind Warnzeichen."],
+["Welche Laborwerte sind relevant?","Kreatinin, Harnstoff, Elektrolyte insbesondere Kalium sowie Säure-Basen-Status und Urinbefund. Verlauf und Ausgangswerte berücksichtigen."],
+["Was ist die richtige Priorität?","Dringliche ärztliche Beurteilung, bei Kreislaufinstabilität, Verwirrtheit oder schwerer Schwäche 112. Elektrolytstörungen können lebensbedrohlich sein."]
+]},
+{id:"acute_psychosis",title:"Akute psychotische Symptome",scenario:"Ein 27-jähriger Mann berichtet, Stimmen würden ihm Befehle geben. Er ist stark verängstigt, schläft seit Tagen kaum und wirkt zunehmend unruhig.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Aspekte müssen Sie zuerst beurteilen?","Akute Eigen- oder Fremdgefährdung, Befehlscharakter der Stimmen, Realitätsprüfung, Orientierung und Fähigkeit zur Selbstversorgung."],
+["Welche körperlichen Ursachen müssen mitbedacht werden?","Intoxikation, Entzug, Delir, neurologische Erkrankung, Infektion und metabolische Störungen können psychotische Symptome verursachen."],
+["Wie handeln Sie bei akuter Gefährdung?","Person nicht allein lassen, ruhig und nicht konfrontativ kommunizieren und sofort professionelle psychiatrische Notfallhilfe organisieren; bei unmittelbarer Gefahr 112."]
+]},
+{id:"mania",title:"Mehrere Nächte ohne Schlaf und Größenideen",scenario:"Eine 32-jährige Patientin schläft seit fünf Nächten kaum, spricht ununterbrochen, wirkt übermäßig energiegeladen und tätigt riskante Käufe. Sie hält sich für außergewöhnlich mächtig.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche affektive Episode ist möglich?","Eine manische Episode muss erwogen werden. Gesteigerter Antrieb, vermindertes Schlafbedürfnis, Rededrang, Größenideen und riskantes Verhalten sind typische Hinweise."],
+["Welche Differenzialdiagnosen sind wichtig?","Substanz- oder medikamenteninduzierte Symptome, Hyperthyreose, neurologische Erkrankungen und andere organische Ursachen müssen berücksichtigt werden."],
+["Welche Risiken bestimmen die Dringlichkeit?","Eigengefährdung, finanzielle oder soziale Entgleisung, psychotische Symptome, fehlende Krankheitseinsicht und Schlafentzug. Bei akuter Gefährdung sofortige psychiatrische Hilfe."]
+]},
+{id:"carbon_burn_smoke",title:"Husten und Heiserkeit nach Brand in geschlossenen Räumen",scenario:"Ein 38-jähriger Mann wurde aus einer verrauchten Wohnung gerettet. Er hustet, ist heiser und hat Rußspuren im Gesicht.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche zusätzliche Verletzung müssen Sie vermuten?","Ein Inhalationstrauma mit möglicher Atemwegsschwellung oder Kohlenmonoxid-/Zyanidexposition muss bedacht werden."],
+["Was hat Priorität?","Sofortige notfallmedizinische Versorgung und 112. Atemwegssymptome können sich verschlechtern; Heiserkeit und Rußspuren sind Warnzeichen."],
+["Warum darf ein zunächst stabiler Eindruck nicht beruhigen?","Schwellungen der Atemwege können verzögert zunehmen. Eine frühe fachärztliche Einschätzung ist entscheidend."]
+]},
+{id:"epistaxis_anticoag",title:"Starkes Nasenbluten unter Antikoagulation",scenario:"Ein 79-jähriger Patient nimmt ein orales Antikoagulans. Seit 30 Minuten blutet seine Nase stark; er schluckt Blut und wird zunehmend schwach.",source:"https://www.gesundheitsinformation.de/",steps:[
+["Welche Risiken müssen Sie erkennen?","Eine relevante Blutung mit möglichem Blutverlust und Aspiration. Antikoagulation erhöht die Bedeutung der Blutung."],
+["Welche Erste-Hilfe-Maßnahmen sind sinnvoll?","Aufrecht hinsetzen, Kopf nach vorn neigen und den weichen Nasenanteil kontinuierlich komprimieren. Blut nicht nach hinten laufen lassen."],
+["Wann ist medizinische Notfallhilfe erforderlich?","Bei starker oder nicht sistierender Blutung, Kreislaufbeschwerden, Schwäche, Bewusstseinsstörung oder relevanter Antikoagulation dringliche Hilfe, bei schwerem Zustand 112."]
+]}
+);
+
 function hash(s){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0}
 function makeExamSets(){const total=A.TOPICS.reduce(function(a,t){return a+(Number(t.w)||1)},0);const quotas=A.TOPICS.map(function(t){const n=60*(Number(t.w)||1)/total;return{t:t,n:Math.floor(n),r:n%1}});let left=60-quotas.reduce(function(a,x){return a+x.n},0);quotas.slice().sort(function(a,b){return b.r-a.r}).slice(0,left).forEach(function(x){x.n++});const sets=[[],[],[],[]],used=new Set();quotas.forEach(function(q){const pool=A.QS.filter(function(x){return x.t===q.t.id}).sort(function(a,b){return hash(a.id)-hash(b.id)});for(let k=0;k<4;k++){const batch=pool.filter(function(x){return !used.has(x.id)}).slice(0,q.n);batch.forEach(function(x){sets[k].push(x);used.add(x.id)})}});for(let k=0;k<4;k++){if(sets[k].length<60){const rest=A.QS.filter(function(x){return !used.has(x.id)}).sort(function(a,b){return hash(a.id+"|exam"+k)-hash(b.id+"|exam"+k)});rest.slice(0,60-sets[k].length).forEach(function(x){sets[k].push(x);used.add(x.id)})}sets[k]=sets[k].slice(0,60)}return sets}
 const EXAMS=makeExamSets();
