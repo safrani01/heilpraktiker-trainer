@@ -1184,7 +1184,7 @@ function openDeck(mode,id){let list;
 function renderDeck(){const d=CK,c=d.list[d.i],n=d.list.length;let h='';
   const top=`<div class="row"><button class="b s" onclick="go('karten')">← Karten</button><span class="mut">${d.i+1} / ${n}</span></div><div class="bar"><i style="width:${pct(d.i+1,n)}%"></i></div>`;
   if(d.mode==='lern'){
-    h=top+`<div class="kc lerncard" id="kc" onclick="CK.flip=!CK.flip;renderDeck()"><div class="kh">${esc(c.t.icon)} ${esc(c.t.name)}<small>${esc(c.l.title)}</small></div>${!d.flip?`<div class="ki">${c.img}</div><div class="kb"><div class="ks">${'★'.repeat(c.st)}</div><h3>${esc(c.title)}</h3><p class="cardhint">Karte antippen oder ziehen</p></div>`:`<div class="kb flipback"><div class="ks">Lernpunkte</div><h3>${esc(c.title)}</h3><ul>${c.bl.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p class="cardhint">Antippen zum Zurückdrehen</p></div>`}</div>`;
+    h=top+`<div class="kc lerncard" id="kc" onclick="if(this.dataset.swiped==='1'){this.dataset.swiped='0';return}CK.flip=!CK.flip;renderDeck()"><div class="kh">${esc(c.t.icon)} ${esc(c.t.name)}<small>${esc(c.l.title)}</small></div>${!d.flip?`<div class="ki">${c.img}</div><div class="kb"><div class="ks">${'★'.repeat(c.st)}</div><h3>${esc(c.title)}</h3><p class="cardhint">Karte antippen oder ziehen</p></div>`:`<div class="kb flipback"><div class="ks">Lernpunkte</div><h3>${esc(c.title)}</h3><ul>${c.bl.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p class="cardhint">Antippen zum Zurückdrehen</p></div>`}</div>`;
   }else{
     const q=c;h=top+`<div class="kc flipc" id="kc" onclick="CK.flip=!CK.flip;renderDeck()"><div class="kh">${esc(TM[q.t].icon)} ${esc(TM[q.t].name)}<small>${CK.flip?'Antwort':'Frage – tippen zum Umdrehen'}</small></div><div class="kb">${CK.flip?`<div class="ks">✓</div><ul>${q.c.map(i=>`<li><b>${esc(q.o[i])}</b></li>`).join('')}</ul><div class="exp">${esc(q.e)}</div>`:`<h3>${esc(q.q)}</h3><ul class="opts">${q.o.map((o,k)=>`<li>${String.fromCharCode(65+k)}) ${esc(o)}</li>`).join('')}</ul><p class="mut">${q.c.length===1?'1 richtige Antwort':'2 richtige Antworten'}</p>`}</div></div>`;
   }
@@ -1192,7 +1192,7 @@ function renderDeck(){const d=CK,c=d.list[d.i],n=d.list.length;let h='';
   if(d.mode==='ueb'&&d.flip)h+=`<button class="b r" onclick="rate(false)">Nicht gewusst</button><button class="b" onclick="rate(true)">Gewusst</button>`;
   else h+=`<button class="b" onclick="deckMove(1)">Weiter →</button>`;
   h+='</div>';$('#v').innerHTML=h;
-  const el=$('#kc');let x0=null,y0=null;el.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}};el.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;y0=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();deckMove(dx<0?1:-1)}}}
+  const el=$('#kc');let x0=null,y0=null;el.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}};el.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;y0=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();el.dataset.swiped='1';deckMove(dx<0?1:-1)}}}
 function deckMove(k){const d=CK;const j=d.i+k;if(j<0)return;if(j>=d.list.length){alert('Geschafft! Alle Karten durch.');go('karten');return}d.i=j;d.flip=false;renderDeck();window.scrollTo(0,0)}
 function rate(ok){record(CK.list[CK.i],ok);deckMove(1)}
 // ---- Mündlich ----
