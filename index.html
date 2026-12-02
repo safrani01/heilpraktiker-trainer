@@ -102,7 +102,7 @@ input[type=date]{border-radius:11px;padding:10px 12px}
 #v .hero .hero-meta{font-size:12px;color:rgba(255,255,255,.88);position:relative;z-index:1}
 #v .hero .hero-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);padding:5px 9px;border-radius:99px;font-size:11px;margin-bottom:14px;position:relative;z-index:1}
 #v .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
-#v .quick-tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;min-height:82px;box-shadow:0 4px 13px rgba(31,67,76,.035)}
+#v .quick-tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;min-height:82px;box-shadow:0 4px 13px rgba(31,67,76,.035);text-align:left;color:var(--tx);font:inherit;cursor:pointer;width:100%;transition:transform .16s ease,box-shadow .16s ease}#v .quick-tile:active{transform:scale(.98)}
 #v .quick-tile strong{display:block;font-size:13px;margin-top:5px}
 #v .quick-tile small{font-size:11px;color:var(--mut)}
 #v .quick-tile .qi{font-size:20px}
@@ -110,7 +110,7 @@ input[type=date]{border-radius:11px;padding:10px 12px}
 #v .section-head h3{margin:0;font-size:16px}
 #v .today-card{border-left:3px solid var(--pri)}
 @media(min-width:650px){main{padding:22px 24px 30px}#v .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.kc .ki{padding:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid #f0b44d;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1150,10 +1150,10 @@ V.home=()=>{const p=plan();const dueN=dueQs().length;
   const doneN=Object.keys(S.done).length;
   let h=`<section class="card hero"><div class="hero-pill">✦ Dein persönlicher Lernplan</div><h2>Noch ${p.days} Tage bis zur Prüfung</h2><div class="mut">Schriftlich: ${S.exam.split('-').reverse().join('.')} · 60 Fragen · 120 Min. · 75 % zum Bestehen</div><div class="bar"><i style="width:${pct(doneN,p.ls.length)}%"></i></div><div class="hero-meta">${doneN} von ${p.ls.length} Lektionen abgeschlossen · ${p.avail} Lerntage + ${p.reserve} Tage Wiederholung</div></section>
   <div class="quick-grid">
-    <div class="quick-tile" onclick="go('themen')"><span class="qi">📚</span><strong>Themen lernen</strong><small>Alle Lerngebiete</small></div>
-    <div class="quick-tile" onclick="go('karten')"><span class="qi">🗂️</span><strong>Lernkarten</strong><small>Wissen festigen</small></div>
-    <div class="quick-tile" onclick="dailyQuiz()"><span class="qi">🎯</span><strong>Tages-Quiz</strong><small>${dueN} Wiederholungen fällig</small></div>
-    <div class="quick-tile" onclick="go('stat')"><span class="qi">📈</span><strong>Lernfortschritt</strong><small>Deine Statistik</small></div>
+    <button type="button" class="quick-tile" onclick="go('themen')"><span class="qi">📚</span><strong>Themen lernen</strong><small>Alle Lerngebiete</small></button>
+    <button type="button" class="quick-tile" onclick="go('karten')"><span class="qi">🗂️</span><strong>Lernkarten</strong><small>Wissen festigen</small></button>
+    <button type="button" class="quick-tile" onclick="dailyQuiz()"><span class="qi">🎯</span><strong>Tages-Quiz</strong><small>${dueN} Wiederholungen fällig</small></button>
+    <button type="button" class="quick-tile" onclick="go('stat')"><span class="qi">📈</span><strong>Lernfortschritt</strong><small>Deine Statistik</small></button>
   </div>`;
   if(p.off>=p.avail) h+=`<div class="card"><div class="section-head"><h3>🔁 Wiederholungsphase</h3></div><p class="mut">Jetzt nur noch wiederholen: fällige Fragen, schwache Themen und Probeprüfungen.</p></div>`;
   else{
