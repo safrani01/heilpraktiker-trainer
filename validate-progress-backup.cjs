@@ -13,7 +13,7 @@ if (exportFn) {
 }
 if (importFn) {
   const body = importFn[1];
-  for (const token of ["JSON.parse", "parsed.app==='heilpraktiker-trainer'", "parsed.formatVersion!==1", "known.some", "confirm(", "localStorage.setItem(KEY,JSON.stringify(data))", "Dein bisheriger Lernstand blieb unverändert"]) {
+  for (const token of ["JSON.parse", "parsed.app==='heilpraktiker-trainer'", "parsed.formatVersion!==1", "known.some", "file.size>5*1024*1024", "Array.isArray(data.sims)", "Number(data.dailyGoal)>50", "Ungültiges Prüfungsdatum", "confirm(", "localStorage.setItem(KEY,JSON.stringify(data))", "Dein bisheriger Lernstand blieb unverändert"]) {
     if (!body.includes(token)) errors.push("Backup import is missing safety check: " + token);
   }
   if (body.indexOf("localStorage.setItem(KEY,JSON.stringify(data))") < body.indexOf("confirm(")) errors.push("Backup import writes data before user confirmation.");
@@ -24,4 +24,4 @@ for (const asset of ["./index.html", "./manifest.webmanifest", "./academy.js", "
 }
 if (!html.includes('onclick="expo()"') || !html.includes('onclick="impo()"')) errors.push("Backup controls are not connected in the settings screen.");
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log("Progress backup checks passed: versioned export, legacy import, input validation, explicit confirmation and PWA cache coverage.");
+console.log("Progress backup checks passed: versioned export, legacy import, file-size limit, schema validation, explicit confirmation and PWA cache coverage.");
