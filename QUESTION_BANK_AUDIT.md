@@ -1,6 +1,6 @@
 # Fragenbank – Qualitätsprüfung
 
-**Prüfstand: 02.12.2026 · Branch: `feat/content-quality-backup-readiness`**
+**Prüfstand: 02.12.2026 · Stand des Hauptzweigs `main`**
 
 ## Umfang
 
@@ -55,4 +55,4 @@ Diese automatische Prüfung kontrolliert Datenstruktur, Zuordnungen, Antwortindi
 
 ## Dauerhafte Qualitätssicherung
 
-`validate-question-bank.cjs` prüft diese Kriterien künftig bei jedem Push und Pull Request. Die bestehende sechsfachen Musterprüfungen und deren Fragenbestand werden durch diese Prüfung nicht verändert.
+`validate-question-bank.cjs` prüft diese Kriterien künftig bei jedem Push und Pull Request. Die bestehenden sechs Musterprüfungen und deren Fragenbestand werden durch diese Prüfung nicht verändert.
