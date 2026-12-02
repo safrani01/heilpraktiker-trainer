@@ -24,6 +24,8 @@ jobs:
           NODE
       - name: Check JavaScript syntax
         run: node --check /tmp/app.js
+      - name: Check academy module syntax
+        run: node --check academy.js
       - name: Validate PWA manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'));console.log('Manifest JSON valid')"
       - name: Validate curriculum references and learning features
