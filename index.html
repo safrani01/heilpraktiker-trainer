@@ -131,6 +131,24 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
 .topic-lessons .pt button{white-space:nowrap;flex-shrink:0}
 .topic-quiz{margin-top:12px;width:100%}
 @media(min-width:700px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card-image{height:205px}}
+
+/* Lesson media sizing and refined mobile navigation */
+.lesson-image-card{padding:12px 12px 8px;overflow:hidden}
+.lesson-image-card .fig,.lesson-image-card .topic-photo{width:100%;max-width:100%;margin:0 auto}
+.lesson-image-card .fig{display:flex;flex-direction:column;align-items:center}
+.lesson-image-card .fig svg{display:block;width:100%;height:auto;max-height:250px;object-fit:contain}
+.lesson-image-card .topic-photo img{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;border-radius:12px;background:#f7fafb}
+.lesson-image-card figcaption{font-size:11px;line-height:1.35;color:var(--mut);text-align:center;padding:7px 5px 2px}
+.lesson-image-card .topic-photo figcaption{max-width:100%;overflow-wrap:anywhere}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(207,222,225,.78);background:rgba(250,253,253,.92);box-shadow:0 -10px 30px rgba(20,54,64,.10)}
+nav button{min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:13px;background:transparent;color:var(--mut);padding:5px 1px 4px;font-size:9px;font-weight:650;letter-spacing:-.015em;white-space:nowrap;transition:background .18s ease,color .18s ease,transform .18s ease}
+nav button span{display:grid;place-items:center;width:27px;height:25px;margin:0;font-size:19px;line-height:1;filter:none;transition:transform .18s ease}
+nav button.on{color:var(--pri);background:linear-gradient(145deg,rgba(8,127,120,.12),rgba(13,148,136,.055));box-shadow:inset 0 0 0 1px rgba(8,127,120,.08)}
+nav button.on span{transform:translateY(-1px) scale(1.06)}
+body.dark nav{background:rgba(15,29,34,.96);border-color:var(--bd)}
+body.dark nav button.on{background:rgba(66,199,182,.13);box-shadow:inset 0 0 0 1px rgba(66,199,182,.15)}
+@media(max-width:370px){nav{gap:2px;padding-left:4px;padding-right:4px}nav button{font-size:8px}nav button span{font-size:17px}}
+@media(min-width:700px){.lesson-image-card .fig svg,.lesson-image-card .topic-photo img{max-height:300px}nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,820px);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0}}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -1204,7 +1222,7 @@ V.themen=()=>{
 V.lesson=id=>{const l=LES[id],t=TM[l.topic];
   const pts=l.pts.slice().sort((a,b)=>b[0]-a[0]);
   $('#v').innerHTML=`<div class="card"><button class="b s" onclick="go('themen')">← Themen</button><h2>${esc(t.icon)} ${esc(l.title)}</h2><div class="mut">${tg(t)}${esc(t.name)} · ${esc(t.stat)}</div></div>
-  ${IMG[id]?`<div class="card">${IMG[id]}</div>`:`<div class="card">${lessonVisual(id,t.id,l.title)}</div>`}<div class="card">${pts.map(p=>`<div class="pt s${p[0]}"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
+  <div class="card lesson-image-card">${IMG[id]||lessonVisual(id,t.id,l.title)}</div><div class="card">${pts.map(p=>`<div class="pt s${p[0]}"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
   <div class="card"><button class="b" onclick="quiz(QS.filter(q=>q.l==='${id}'),'${esc(l.title)}')">Fragen zur Lektion</button>
   <button class="b s" onclick="S.done['${id}']=!S.done['${id}'];save();go('lesson','${id}')">${S.done[id]?'✅ Erledigt (rückgängig)':'Als erledigt markieren'}</button></div>`};
 V.trainer=()=>{const dueN=dueQs().length;const weak=weakTopics();
