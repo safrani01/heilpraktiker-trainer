@@ -28,12 +28,7 @@ Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildu
 - Die in der App vorhandenen, selbst erstellten SVG-Schemata sind keine externen Commons-Dateien und werden daher hier nicht einzeln aufgeführt.
 - Die Abbildungen sind Lernhilfen. Sie ersetzen weder eine fachliche Prüfung der Inhalte noch klinische Diagnostik.
 
-| Herzanatomie und Klappen | Wapcaplet / Yaddah | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart.svg |
 | Variköse Venen und Klappeninsuffizienz | National Heart, Lung, and Blood Institute | Public Domain | https://commons.wikimedia.org/wiki/File:Varicose_veins.jpg |
-| Menschliche Niere | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Kidney_(NIH_BioArt_229).svg |
-| Atmungssystem | U.S. National Heart, Lung, and Blood Institute | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Human_respiratory_system-NIH.PNG |
 | Histopathologie des Lungenemphysems | Mikael Häggström, M.D. | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Histopathology_of_emphysema.jpg |
 
-| Arteriosklerose einer Arterie | U.S. National Heart, Lung, and Blood Institute | Public Domain (US Government work) | https://commons.wikimedia.org/wiki/File:Atherosclerosis_diagram.png |
 | Menschliche Bauchspeicheldrüse | Courtesy of NIAID / Ryan Kissinger | Public Domain (US Government work; specific file page) | https://commons.wikimedia.org/wiki/File:Human_Pancreas_(NIH_BioArt_239).png |
-| Schilddrüsensystem und Hormonregulation | Mikael Häggström | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Thyroid_system.svg |
