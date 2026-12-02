@@ -29,6 +29,8 @@ jobs:
         run: node --check academy.js
       - name: Test academy exam sets and learning libraries
         run: node validate-academy.cjs
+      - name: Check current medical safety content
+        run: node validate-medical.cjs
       - name: Validate PWA manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'));console.log('Manifest JSON valid')"
       - name: Validate curriculum references and learning features
