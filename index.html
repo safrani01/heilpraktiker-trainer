@@ -1396,6 +1396,76 @@ Q('gefaess','g4','s',"Welche Symptomkombination kann auf eine tiefe Venenthrombo
 Q('gefaess','g4','s',"Welche Situation ist bei möglicher TVT ein unmittelbarer Notfall?",["Zusätzlich plötzlich auftretende Atemnot oder Synkope","Seit Jahren sichtbare Varizen ohne Beschwerden","Leichte Müdigkeit am Abend","Juckreiz nach dem Duschen"],[0],"Dyspnoe oder Synkope kann auf eine Lungenembolie hinweisen; sofort 112.");
 Q('gefaess','g4','m',"Welche Befunde gehören zu den klassischen Warnzeichen eines akuten arteriellen Verschlusses? (zwei Antworten)",["Pulslosigkeit und Blässe","Schmerz und Kälte der Extremität","Symmetrische warme Füße","Chronische Varizen ohne neue Beschwerden"],[0,1],"Ein akuter arterieller Verschluss kann Schmerz, Blässe, Pulslosigkeit, Parästhesien, Lähmung und Kälte verursachen.");
 
+
+TOPICS.find(t=>t.id==='herz').lessons.push(
+{id:'h4',title:'Herz: Erregungsbildung, Herzzyklus & Hämodynamik',pts:[
+[3,'Das Herz besitzt rechten und linken Vorhof sowie rechte und linke Kammer. Die rechte Herzhälfte pumpt Blut in den Lungenkreislauf, die linke in den Körperkreislauf.'],
+[3,'Der Sinusknoten ist der physiologische Schrittmacher. Die Erregung läuft über AV-Knoten, His-Bündel, Tawara-Schenkel und Purkinje-Fasern zu den Kammern.'],
+[3,'Systole bezeichnet die Kontraktion und Auswurfphase der Ventrikel, Diastole die Entspannungs- und Füllungsphase. Herzklappen verhindern den Rückstrom des Blutes.'],
+[3,'Das Herzzeitvolumen ist das Produkt aus Herzfrequenz und Schlagvolumen. Es wird unter anderem durch Vorlast, Nachlast und Kontraktilität beeinflusst.'],
+[2,'Die Koronararterien versorgen den Herzmuskel. Die Durchblutung des linken Ventrikels erfolgt überwiegend während der Diastole.'],
+[3,'Puls, Blutdruck, Hautdurchblutung, Atemnot, Bewusstsein und Belastbarkeit sind gemeinsam zu bewerten. Eine einzelne Messung kann den klinischen Zustand nicht vollständig abbilden.']
+]},
+{id:'h5',title:'Herzerkrankungen: Ischämie, Klappenfehler & Herzinsuffizienz',pts:[
+[3,'Eine koronare Herzkrankheit entsteht meist durch atherosklerotische Verengungen der Koronararterien. Belastungsabhängige retrosternale Enge kann als Angina pectoris auftreten.'],
+[3,'Ein akutes Koronarsyndrom kann sich durch anhaltenden Brustdruck, Ausstrahlung, Dyspnoe, Übelkeit, Kaltschweißigkeit oder atypische Beschwerden äußern. Bei Verdacht sofort 112.'],
+[3,'Linksherzinsuffizienz führt häufig zu pulmonaler Stauung mit Belastungsdyspnoe, Orthopnoe und Rasselgeräuschen. Rechtsherzinsuffizienz zeigt eher periphere Ödeme, Halsvenenstauung und Leberstauung.'],
+[3,'Vorhofflimmern ist eine häufige Arrhythmie mit unregelmäßig unregelmäßigem Puls. Es erhöht das Risiko für thromboembolische Ereignisse, insbesondere Schlaganfall.'],
+[2,'Herzgeräusche können auf Klappenstenosen oder -insuffizienzen hinweisen. Die sichere Einordnung erfordert Auskultation und weiterführende ärztliche Diagnostik, meist Echokardiographie.'],
+[3,'Synkope bei Belastung, akute Ruhedyspnoe, neue starke Thoraxschmerzen, Zyanose oder Zeichen eines Schocks sind Notfallwarnzeichen.']
+]});
+TOPICS.find(t=>t.id==='endo').lessons.push(
+{id:'en3',title:'Endokrines System: Hormone & Regelkreise',pts:[
+[3,'Endokrine Drüsen geben Hormone ins Blut ab. Hormonwirkungen werden häufig über negative Rückkopplung reguliert, beispielsweise Hypothalamus-Hypophyse-Schilddrüse.'],
+[3,'Die Schilddrüsenhormone T3 und T4 beeinflussen Grundumsatz, Wärmeproduktion, Herzfrequenz und Entwicklung. TSH aus der Hypophyse stimuliert die Schilddrüse.'],
+[3,'Insulin aus den Betazellen des Pankreas senkt den Blutzucker, unter anderem durch Förderung der Glukoseaufnahme. Glukagon aus Alphazellen erhöht den Blutzucker.'],
+[3,'Cortisol aus der Nebennierenrinde unterstützt die Stressantwort und beeinflusst Stoffwechsel und Immunsystem. Aldosteron reguliert Natrium- und Kaliumhaushalt sowie Blutvolumen.'],
+[2,'Parathormon erhöht den Calciumspiegel im Blut; Calcitonin wirkt dem entgegen. Vitamin D unterstützt die Calcium- und Phosphatresorption im Darm.'],
+[3,'Hormonelle Beschwerden sind häufig unspezifisch. Gewichtsveränderungen, Temperaturintoleranz, Durst, Polyurie, Blutdruckveränderungen und Haut-/Haarveränderungen müssen im Zusammenhang beurteilt werden.']
+]},
+{id:'en4',title:'Diabetes, Schilddrüse & endokrine Notfälle',pts:[
+[3,'Diabetes mellitus beruht auf Insulinmangel, Insulinresistenz oder beidem. Typ 1 ist meist autoimmun bedingt; Typ 2 ist durch Insulinresistenz und im Verlauf relativen Insulinmangel gekennzeichnet.'],
+[3,'Hypoglykämie kann Schwitzen, Zittern, Heißhunger, Herzklopfen, Verwirrtheit, Krampfanfälle und Bewusstlosigkeit verursachen. Bei Bewusstseinsstörung nichts oral geben und Notfallhilfe veranlassen.'],
+[3,'Diabetische Ketoazidose kann mit Polyurie, Polydipsie, Übelkeit, Erbrechen, Bauchschmerz, tiefer Kussmaul-Atmung und Acetongeruch einhergehen. Sie ist ein medizinischer Notfall.'],
+[3,'Hyperthyreose kann Gewichtsverlust, Wärmeintoleranz, Tremor, Tachykardie und Unruhe verursachen. Hypothyreose zeigt eher Müdigkeit, Kälteintoleranz, Gewichtszunahme und verlangsamte Funktionen.'],
+[3,'Eine thyreotoxische Krise kann hohes Fieber, ausgeprägte Tachykardie, Erregung/Delir und Kreislaufversagen verursachen. Sie ist lebensbedrohlich und erfordert sofortige Notfallversorgung.'],
+[2,'Bei Diabetes sind Füße, Sensibilität, Haut, Durchblutung und Wundheilung wichtig. Neue Ulzera, Infektionszeichen oder Durchblutungsstörungen benötigen ärztliche Abklärung.']
+]});
+TOPICS.find(t=>t.id==='gyn').lessons.push(
+{id:'gy3',title:'Gynäkologie: Zyklus, Schwangerschaft & Vorsorge',pts:[
+[3,'Der Menstruationszyklus wird durch Hypothalamus, Hypophyse und Ovarien gesteuert. FSH fördert die Follikelreifung; der LH-Anstieg löst typischerweise die Ovulation aus.'],
+[3,'Östrogene fördern unter anderem den Aufbau des Endometriums. Progesteron bereitet das Endometrium auf eine mögliche Schwangerschaft vor und wird nach der Ovulation vom Corpus luteum gebildet.'],
+[3,'Eine Schwangerschaft kann sich durch Amenorrhö, Übelkeit, Brustspannen und Müdigkeit zeigen. Schwangerschaftstests weisen hCG nach; Beschwerden und Testergebnisse müssen klinisch eingeordnet werden.'],
+[3,'Vaginale Blutungen in der Schwangerschaft, starke Unterbauchschmerzen, Synkope oder Kreislaufprobleme können auf Fehlgeburt, Extrauteringravidität oder andere Notfälle hinweisen.'],
+[2,'Regelmäßige gynäkologische Vorsorge dient unter anderem der Früherkennung von Gebärmutterhals- und Brustveränderungen. Auffällige Blutungen, insbesondere nach der Menopause, müssen abgeklärt werden.'],
+[2,'Eine Extrauteringravidität kann mit einseitigen Unterbauchschmerzen, Schmierblutung und bei Ruptur mit Schulterspitzenschmerz, Synkope und Schock einhergehen – sofortige Notfallversorgung.']
+]},
+{id:'gy4',title:'Häufige gynäkologische Erkrankungen & Warnzeichen',pts:[
+[3,'Endometriose ist das Vorkommen endometriumähnlichen Gewebes außerhalb der Gebärmutter. Typisch sind zyklusabhängige Schmerzen, Dysmenorrhö, Dyspareunie und mögliche Fertilitätsprobleme.'],
+[3,'Uterusmyome sind gutartige Muskelknoten der Gebärmutter. Sie können symptomlos sein oder starke/verlängerte Blutungen, Druckgefühl und Fertilitätsprobleme verursachen.'],
+[3,'Das polyzystische Ovarialsyndrom (PCOS) kann mit Oligo-/Anovulation, Hyperandrogenismus und polyzystischer Ovarmorphologie einhergehen. Die Diagnose erfolgt nach ärztlicher Abklärung und Ausschluss anderer Ursachen.'],
+[3,'Vaginale Infektionen können Ausfluss, Geruch, Juckreiz oder Brennen verursachen. Differenzialdiagnostisch kommen bakterielle Vaginose, Candidose und sexuell übertragbare Infektionen infrage.'],
+[3,'Plötzliche starke Unterbauchschmerzen mit Erbrechen können auf Adnextorsion oder Zystenruptur hinweisen. Das erfordert eine dringliche gynäkologische Abklärung.'],
+[2,'Fieber, Unterbauchschmerz, übelriechender Ausfluss und Druckschmerz können auf eine aufsteigende Infektion des inneren Genitaltrakts hinweisen; eine zeitnahe ärztliche Behandlung ist wichtig.']
+]});
+TOPICS.find(t=>t.id==='patho').lessons.push(
+{id:'pa3',title:'Allgemeine Pathologie: Zellschaden, Entzündung & Heilung',pts:[
+[3,'Zellschäden können reversibel sein oder bei anhaltender bzw. schwerer Belastung zum Zelltod führen. Ursachen sind unter anderem Hypoxie, Toxine, Infektionen, Immunreaktionen und physikalische Einwirkungen.'],
+[3,'Nekrose ist ein pathologischer Zell-/Gewebetod mit Membranschädigung und häufig Entzündungsreaktion. Apoptose ist ein regulierter programmierter Zelltod, der meist ohne ausgeprägte Entzündung abläuft.'],
+[3,'Akute Entzündung zeigt klassisch Rubor, Calor, Tumor, Dolor und Functio laesa. Sie dient der Abwehr und Gewebereparatur, kann aber auch gesundes Gewebe schädigen.'],
+[3,'Wundheilung verläuft vereinfacht über Hämostase, Entzündungsphase, Proliferation/Granulation und Remodellierung. Durchblutung, Infektion, Diabetes, Ernährung und Medikamente beeinflussen den Verlauf.'],
+[2,'Ödeme entstehen durch veränderte hydrostatische oder onkotische Kräfte, erhöhte Gefäßpermeabilität oder gestörten Lymphabfluss. Die Ursache kann lokal oder systemisch sein.'],
+[3,'Sepsis ist eine lebensbedrohliche Organdysfunktion infolge einer fehlregulierten Wirtsantwort auf eine Infektion. Verdacht bei Infektionszeichen plus akuter Verschlechterung oder Organfunktionsstörung ist ein Notfall.']
+]},
+{id:'pa4',title:'Tumoren, Metastasen & Krebswarnzeichen',pts:[
+[3,'Benigne Tumoren wachsen meist lokal begrenzt und metastasieren nicht. Maligne Tumoren können invasiv wachsen, umliegendes Gewebe zerstören und über Blut oder Lymphe metastasieren.'],
+[3,'Karzinome entstehen aus Epithelgewebe, Sarkome aus mesenchymalem Gewebe. Leukämien betreffen blutbildende Zellen; Lymphome entstehen aus Zellen des lymphatischen Systems.'],
+[3,'Metastasen sind Absiedlungen eines malignen Primärtumors. Häufige Zielorgane sind je nach Tumor unter anderem Leber, Lunge, Knochen und Gehirn.'],
+[3,'Allgemeine Warnzeichen können ungewollter Gewichtsverlust, Nachtschweiß, anhaltendes Fieber, ungeklärte Anämie, neue Knoten, persistierende Schmerzen oder nicht heilende Wunden sein.'],
+[2,'Krebsscreening und Früherkennung richten sich nach Alter, Geschlecht, Risikoprofil und den jeweils geltenden Programmen. Symptome ersetzen keine gezielte Diagnostik.'],
+[3,'Bei Verdacht auf Malignität sind keine ungesicherten Diagnosen oder Heilversprechen zu geben. Eine zeitnahe ärztliche Diagnostik und klare Kommunikation sind erforderlich.']
+]});
+
 const TM={};TOPICS.forEach(t=>TM[t.id]=t);
 const LES={};TOPICS.forEach(t=>t.lessons.forEach(l=>{l.topic=t.id;LES[l.id]=l}));
 const QM={};QS.forEach(q=>QM[q.id]=q);
