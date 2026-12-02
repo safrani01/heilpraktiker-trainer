@@ -1873,12 +1873,24 @@ V.sim=()=>{const last=S.sims.slice(-5).reverse();
   <div class="card"><h3>Bisherige Versuche</h3>${last.map(s=>`<div class="pt">${s.date} · ${s.ok}/${s.n} (${pct(s.ok,s.n)} %) ${pct(s.ok,s.n)>=75?'✅ bestanden':'❌'}</div>`).join('')||'<p class="mut">Noch keine.</p>'}</div>`};
 function startSim(n){const l=simList().slice(0,n);const mins=n===60?120:40;quiz(l,'Probeprüfung',{sim:true});QZ.end=Date.now()+mins*6e4;QZ.n=n;
   clearInterval(simT);simT=setInterval(()=>{if(!QZ||!QZ.sim){clearInterval(simT);return}const r=Math.max(0,QZ.end-Date.now());const e=$('#tm');if(e)e.textContent=(QZ.i+1)+'/'+QZ.list.length+' · ⏱ '+Math.floor(r/6e4)+':'+String(Math.floor(r/1e3)%60).padStart(2,'0');if(r<=0){clearInterval(simT);finishSim()}},1000)}
-function finishSim(){clearInterval(simT);const z=QZ;const ok=z.list.filter(isOK).length;z.list.forEach(x=>record(x.q,isOK(x)));
-  S.sims.push({date:iso(today()),title:z.title,ok,n:z.list.length});save();
-  const need=Math.ceil(z.list.length*.75);const byT={};z.list.forEach(x=>{const b=byT[x.q.t]||(byT[x.q.t]={n:0,ok:0});b.n++;if(isOK(x))b.ok++});
-  $('#v').innerHTML=`<div class="card"><h2>${ok>=need?'✅ Bestanden':'❌ Nicht bestanden'}: ${ok} / ${z.list.length}</h2><p class="mut">Zum Bestehen: ${need} richtige Antworten.</p></div>
-  <div class="card"><h3>Nach Themen</h3>${Object.keys(byT).map(k=>`<div class="pt">${esc(TM[k].name)}: ${byT[k].ok}/${byT[k].n}</div>`).join('')}</div>
-  ${z.list.filter(x=>!isOK(x)).map(x=>`<div class="card"><b>${esc(x.q.q)}</b><div class="mut">Richtig: ${x.q.c.map(c=>esc(x.q.o[c])).join(' · ')}</div><div class="exp">${esc(x.q.e)}</div></div>`).join('')}`;QZ=null}
+function finishSim(){
+  clearInterval(simT);const z=QZ;if(!z)return;
+  const ok=z.list.filter(isOK).length;
+  const unanswered=z.list.filter(x=>x.sel.length!==x.q.c.length).length;
+  const wrong=z.list.filter(x=>!isOK(x));
+  z.list.forEach(x=>record(x.q,isOK(x)));
+  S.sims.push({date:iso(today()),title:z.title,ok,n:z.list.length,unanswered});save();
+  const need=Math.ceil(z.list.length*.75),percent=pct(ok,z.list.length),byT={};
+  z.list.forEach(x=>{const b=byT[x.q.t]||(byT[x.q.t]={n:0,ok:0});b.n++;if(isOK(x))b.ok++});
+  window.__lastSimReview=wrong.map(x=>x.q);
+  const topics=Object.keys(byT).sort((a,b)=>pct(byT[a].ok,byT[a].n)-pct(byT[b].ok,byT[b].n));
+  $('#v').innerHTML=`<div class="card"><h2>${ok>=need?'✅ Bestanden':'❌ Nicht bestanden'}: ${ok} / ${z.list.length} (${percent} %)</h2><p class="mut">Zum Bestehen: ${need} richtige Antworten (75 %). ${unanswered} unbeantwortet · ${wrong.length-unanswered} falsch beantwortet.</p><div class="bar"><i style="width:${percent}%"></i></div></div>
+  <div class="card"><h3>Auswertung nach Themen</h3>${topics.map(k=>`<div class="pt"><div class="row"><b>${esc(TM[k].name)}</b><span>${byT[k].ok}/${byT[k].n} · ${pct(byT[k].ok,byT[k].n)} %</span></div><div class="bar"><i style="width:${pct(byT[k].ok,byT[k].n)}%"></i></div></div>`).join('')}</div>
+  ${wrong.length?`<div class="card"><h3>Fehlerfragen und offene Antworten</h3><p class="mut">Du kannst diese Fragen direkt noch einmal üben.</p><button class="b" onclick="HPApp.quiz(window.__lastSimReview,'Fehlerwiederholung')">Diese ${wrong.length} Fragen erneut üben</button></div>`:''}
+  ${wrong.map(x=>`<div class="card"><div class="mut">${x.sel.length===0?'Nicht beantwortet':'Falsch beantwortet'} · Frage ${z.list.indexOf(x)+1}</div><b>${esc(x.q.q)}</b><p class="mut">Deine Auswahl: ${x.sel.length?x.sel.map(c=>esc(x.q.o[c])).join(' · '):'Keine Antwort ausgewählt'}</p><p class="mut"><b>Richtige Antwort:</b> ${x.q.c.map(c=>esc(x.q.o[c])).join(' · ')}</p><div class="exp">${esc(x.q.e)}</div></div>`).join('')}
+  <button class="b s" onclick="go('sim')">Zur Prüfungsauswahl</button>`;
+  QZ=null;
+}
 // ---- Archiv ----
 V.arch=()=>{const a=QS.filter(q=>q.tag);const by={};a.forEach(q=>{(by[q.t]=by[q.t]||[]).push(q)});
   let h=`<h2>Prüfungsarchiv</h2><div class="card"><p>Fragen zu den Themen, die in den Prüfungen der letzten Jahre (u. a. Oktober 2024) vorkamen. <b>Hinweis:</b> Die Originalfragen sind nicht öffentlich – alle Fragen hier sind selbst verfasst „im Stil der Prüfung“ und nach den dokumentierten Themenhäufigkeiten ausgewählt.</p><button class="b" onclick="quiz(shuffle(QS.filter(q=>q.tag)),'Archiv-Quiz')">Archiv-Quiz (${a.length} Fragen)</button></div>
