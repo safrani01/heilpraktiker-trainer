@@ -59,7 +59,7 @@ gy4:["Unterbauchschmerz bei möglicher Schwangerschaft verlangt immer die Abklä
 };
 
 const officialSources=function(topic){
- const hp={label:"HP-VwV Baden-Württemberg · Prüfungsrahmen",url:"https://www.landesrecht-bw.de/bsbw/document/VVBW-VVBW000043885"};
+ const hp={label:"HP-VwV Baden-Württemberg · Prüfungsrahmen",url:"https://www.landesrecht-bw.de/perma?j=VVBW-SM-20250321-SF"};
  const awmf={label:"AWMF · Aktuelle medizinische Leitlinien",url:"https://register.awmf.org/de/leitlinien/aktuelle-leitlinien"};
  const ifsg={label:"Infektionsschutzgesetz (IfSG)",url:"https://www.gesetze-im-internet.de/ifsg/"};
  const stiko={label:"STIKO-Impfempfehlungen (RKI)",url:"https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Staendige-Impfkommission/Empfehlungen/empfehlungen-node.html"};
