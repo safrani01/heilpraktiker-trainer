@@ -184,7 +184,7 @@ nav button.on{background:var(--pri2);color:var(--pri);font-weight:750}
 @media(max-width:370px){nav button span{font-size:9px}.more-grid{gap:8px}.more-tile{padding:12px 10px}}
 
 
-.sim-overview{margin-top:16px;padding-top:13px;border-top:1px solid var(--bd)}
+.sim-overview{margin-top:16px;padding-top:13px;border-top:1px solid var(--bd)}.sim-overview summary{cursor:pointer;color:var(--pri);font-size:13px;font-weight:700;padding:5px 0;list-style:none}.sim-overview summary::-webkit-details-marker{display:none}.sim-overview summary:after{content:'＋';float:right}.sim-overview[open] summary:after{content:'−'}
 .sim-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
 .sim-grid button{min-width:0;aspect-ratio:1;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:12px;font-weight:700;padding:0}
 .sim-grid button.answered{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
@@ -1697,7 +1697,7 @@ function renderQ(){const z=QZ,it=z.list[z.i],q=it.q;const need=q.c.length;
   h+=`<p class="mut">${need===1?'Eine Antwort wählen':'Zwei Antworten wählen'}</p>`;
   if(z.sim){
     const answered=z.list.filter(x=>x.sel.length===x.q.c.length).length;
-    h+=`<div class="sim-overview"><div class="row"><b>Fragenübersicht</b><span class="mut">${answered}/${z.list.length} beantwortet</span></div><div class="sim-grid">${z.list.map((x,i)=>`<button type="button" class="${i===z.i?'current ':''}${x.sel.length===x.q.c.length?'answered':''}" onclick="goSimQuestion(${i})" aria-label="Frage ${i+1}${x.sel.length===x.q.c.length?', beantwortet':', offen'}">${i+1}</button>`).join('')}</div><p class="mut">Grün markiert = beantwortet · Tippe auf eine Nummer, um direkt zur Frage zu springen.</p></div>
+    h+=`<details class="sim-overview"><summary>Fragenübersicht · ${answered}/${z.list.length} beantwortet</summary><div class="sim-grid">${z.list.map((x,i)=>`<button type="button" class="${i===z.i?'current ':''}${x.sel.length===x.q.c.length?'answered':''}" onclick="goSimQuestion(${i})" aria-label="Frage ${i+1}${x.sel.length===x.q.c.length?', beantwortet':', offen'}">${i+1}</button>`).join('')}</div><p class="mut">Grün markiert = beantwortet · Tippe auf eine Nummer, um direkt zur Frage zu springen.</p></details>
     <div class="row sim-actions"><button class="b s" onclick="nextQ(-1)" ${z.i?'':'disabled'}>← Zurück</button><button class="b" onclick="nextQ(1)">${z.i===z.list.length-1?'Prüfung abgeben':'Weiter →'}</button></div>`}
   else h+=it.done?`<button class="b" onclick="nextQ(1)">${z.i===z.list.length-1?'Ergebnis':'Weiter →'}</button>`:`<button class="b" onclick="check()" ${it.sel.length===need?'':'disabled'}>Prüfen</button>`;
   h+='</div>';$('#v').innerHTML=h}
@@ -1708,7 +1708,7 @@ function check(){const it=QZ.list[QZ.i];it.done=true;record(it.q,isOK(it));rende
 function goSimQuestion(i){if(!QZ||!QZ.sim)return;QZ.i=Math.max(0,Math.min(QZ.list.length-1,i));renderQ();window.scrollTo(0,0)}
 function nextQ(d){const z=QZ;if(d<0){z.i=Math.max(0,z.i-1);return renderQ()}
   if(z.i<z.list.length-1){z.i++;return renderQ()}
-  if(z.sim){if(!confirm('Prüfung wirklich abgeben?'))return;return finishSim()}
+  if(z.sim){const open=z.list.filter(x=>x.sel.length!==x.q.c.length).length;const msg=open?'Es sind noch '+open+' Fragen unbeantwortet. Möchtest du die Prüfung trotzdem abgeben?':'Prüfung wirklich abgeben?';if(!confirm(msg))return;return finishSim()}
   finishQuiz()}
 function finishQuiz(){const z=QZ;const ok=z.list.filter(isOK).length;
   $('#v').innerHTML=`<div class="card"><h2>Ergebnis: ${ok} / ${z.list.length} (${pct(ok,z.list.length)} %)</h2><div class="bar"><i style="width:${pct(ok,z.list.length)}%"></i></div>
