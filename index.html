@@ -1720,7 +1720,20 @@ function record(q,ok){const s=S.st[q.id]||(S.st[q.id]={box:0,seen:0,right:0,due:
   s.seen++;if(ok){s.right++;s.box=Math.min(5,s.box+1)}else s.box=0;s.due=today()+INT[s.box];
   S.daily=S.daily||{};const d=S.daily[today()]||(S.daily[today()]={questions:0,correct:0,lessons:0,cases:0});d.questions=(d.questions||0)+1;if(ok)d.correct=(d.correct||0)+1;save()}
 const dueQs=()=>QS.filter(q=>{const s=S.st[q.id];return s&&s.due<=today()&&s.box<6});
-function toggleLessonDone(id){S.doneAt=S.doneAt||{};S.daily=S.daily||{};if(S.done[id]){delete S.done[id];delete S.doneAt[id]}else{S.done[id]=true;S.doneAt[id]=today();const d=S.daily[today()]||(S.daily[today()]={questions:0,correct:0,lessons:0,cases:0});d.lessons=(d.lessons||0)+1}save();go('lesson',id)}
+function toggleLessonDone(id){
+  S.doneAt=S.doneAt||{};S.daily=S.daily||{};
+  if(S.done[id]){
+    if(S.doneAt[id]===today()){
+      const d=S.daily[today()];if(d)d.lessons=Math.max(0,(d.lessons||0)-1);
+    }
+    delete S.done[id];delete S.doneAt[id];
+  }else{
+    S.done[id]=true;S.doneAt[id]=today();
+    const d=S.daily[today()]||(S.daily[today()]={questions:0,correct:0,lessons:0,cases:0});
+    d.lessons=(d.lessons||0)+1;
+  }
+  save();go('lesson',id);
+}
 // ---- Lernplan ----
 function plan(){
   const ls=[];TOPICS.forEach(t=>t.lessons.forEach(l=>ls.push({l,t,star:l.pts.filter(p=>p[0]===3).length})));
