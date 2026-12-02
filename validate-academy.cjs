@@ -34,9 +34,10 @@ Object.defineProperty(app, "QZ", {
   get: function() { return this._qz; },
   set: function(v) { this._qz = v; }
 });
+const view = { innerHTML: "" };
 const context = {
   window: { HPApp: app },
-  document: { querySelector: function() { return null; } },
+  document: { querySelector: function() { return view; } },
   setInterval: function() { return 1; },
   clearInterval: function() {},
   alert: function() {},
@@ -88,5 +89,11 @@ for (let i = 0; i < 6; i++) {
 if (allIds.size !== 360) throw new Error("Expected 360 unique exam questions, got " + allIds.size);
 for (const name of ["glossar", "vergleich", "notfall", "adaptiv", "sim", "mehr", "arch"]) {
   if (typeof app.V[name] !== "function") throw new Error("Missing academy view: " + name);
+}
+app.V.notfall();
+const flowCount = [...view.innerHTML.matchAll(/class="hp-flow"/g)].length;
+if (flowCount !== 8) throw new Error("Expected 8 visual emergency algorithms, got " + flowCount);
+for (const label of ["ABCDE-Ersteinschätzung", "Säugling", "Anaphylaxie", "Hitzschlag"]) {
+  if (!view.innerHTML.includes(label)) throw new Error("Missing emergency algorithm: " + label);
 }
 console.log("Academy checks passed: 6 x 60 unique exam questions, 50 cases, " + glossaryCount + " glossary entries and " + comparisonCount + " comparison tables and " + lessonDeepCount + " lesson-specific deep dives.");
