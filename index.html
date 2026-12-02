@@ -75,10 +75,10 @@ button.b.r{background:#c64e56;box-shadow:0 4px 10px rgba(198,78,86,.12)}
 .kc{border:1px solid rgba(199,218,220,.9);border-radius:22px;box-shadow:0 14px 36px rgba(22,58,66,.10);background:var(--card);min-height:360px}
 .kh{background:linear-gradient(112deg,#075e63,#0b8b80);padding:15px 17px;font-size:14px;letter-spacing:-.01em}
 .kh small{margin-top:3px;font-size:12px;opacity:.82}
-.kc .ki{padding:14px;background:linear-gradient(180deg,#f7fbfa,#eef6f5)}
+.kc .ki{padding:14px;background:linear-gradient(180deg,#f7fbfa,#eef6f5);max-height:none;overflow:visible}.kc .ki .topic-photo img{max-height:300px;object-fit:contain}
 body.dark .kc .ki{background:#1b3035}
 .kc .ki .fig svg{max-height:245px}
-.kc .topic-photo img{max-height:310px;border-radius:14px;background:#fff}
+.kc .topic-photo img{max-height:310px;border-radius:14px;background:#fff}.topic-photo{padding:4px 0}
 .kc .topic-photo figcaption{font-size:10px;line-height:1.4;padding:8px 5px 2px}
 .kb{padding:17px 19px}
 .kb h3{font-size:20px;line-height:1.3}
@@ -1180,7 +1180,7 @@ V.themen=()=>{
 V.lesson=id=>{const l=LES[id],t=TM[l.topic];
   const pts=l.pts.slice().sort((a,b)=>b[0]-a[0]);
   $('#v').innerHTML=`<div class="card"><button class="b s" onclick="go('themen')">← Themen</button><h2>${esc(t.icon)} ${esc(l.title)}</h2><div class="mut">${tg(t)}${esc(t.name)} · ${esc(t.stat)}</div></div>
-  ${IMG[id]?`<div class="card">${IMG[id]}</div>`:''}<div class="card">${pts.map(p=>`<div class="pt s${p[0]}"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
+  ${IMG[id]?`<div class="card">${IMG[id]}</div>`:`<div class="card">${lessonVisual(id,t.id,l.title)}</div>`}<div class="card">${pts.map(p=>`<div class="pt s${p[0]}"><span class="st">${'★'.repeat(p[0])}</span>${esc(p[1])}</div>`).join('')}</div>
   <div class="card"><button class="b" onclick="quiz(QS.filter(q=>q.l==='${id}'),'${esc(l.title)}')">Fragen zur Lektion</button>
   <button class="b s" onclick="S.done['${id}']=!S.done['${id}'];save();go('lesson','${id}')">${S.done[id]?'✅ Erledigt (rückgängig)':'Als erledigt markieren'}</button></div>`};
 V.trainer=()=>{const dueN=dueQs().length;const weak=weakTopics();
