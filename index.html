@@ -213,6 +213,16 @@ nav button.on{background:var(--pri2);color:var(--pri);font-weight:750}
 .hp-emergency-banner b{color:var(--bad);font-size:18px}.hp-emergency-banner p{margin:5px 0 0;font-size:13px}
 .hp-exam-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}.hp-exam-row:last-child{border:0}.hp-exam-row .b{flex-shrink:0}
 .hp-sources a{color:var(--pri);font-weight:650;font-size:13px}
+
+.hp-flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.hp-flow{border:1px solid var(--bd);border-radius:13px;margin:0;overflow:hidden;background:var(--card)}
+.hp-flow summary{padding:13px 14px;cursor:pointer;font-weight:700;color:var(--pri);list-style:none}
+.hp-flow summary::-webkit-details-marker{display:none}
+.hp-flow summary:after{content:"＋";float:right}
+.hp-flow[open] summary:after{content:"−"}
+.hp-flow-steps{display:grid;gap:8px;padding:0 10px 11px}
+.hp-flow-step{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start;padding:9px 10px;border-radius:10px;background:var(--bg);font-size:13px;line-height:1.45}
+.hp-flow-step>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;font-weight:750}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
