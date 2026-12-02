@@ -1982,5 +1982,21 @@ V.stat=()=>{const all=Object.values(S.st);const seen=all.reduce((a,s)=>a+s.seen,
 function expo(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hp-fortschritt-'+fmtISO(new Date())+'.json';a.click()}
 function impo(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{localStorage.setItem(KEY,r.result);load();go('home')}catch(e){alert('Datei ungültig')}};r.readAsText(i.files[0])};i.click()}
 window.HPApp={get state(){return S},save:save,TOPICS:TOPICS,QS:QS,LES:LES,TM:TM,V:V,CASE_BANK:CASE_BANK,quiz:quiz,dueQs:dueQs,wrongQs:wrongQs,shuffle:shuffle,pct:pct,esc:esc,go:go,startCase:startCase,finishSim:finishSim,get QZ(){return QZ},set QZ(v){QZ=v},get simTimer(){return simT},set simTimer(v){simT=v},startSim:startSim};
-load();go('home');if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline-Modus nicht verfügbar',e)))}
+load();go('home');if('serviceWorker' in navigator){
+window.addEventListener('load',async()=>{
+  const hadController=!!navigator.serviceWorker.controller;
+  if(hadController){
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!sessionStorage.getItem('hp-sw-reloaded')){
+        sessionStorage.setItem('hp-sw-reloaded','1');
+        window.location.reload();
+      }
+    });
+  }
+  try{
+    const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+    await registration.update();
+  }catch(e){console.warn('Aktualisierung nicht verfügbar',e)}
+});
+}
 </script><script src="./academy.js"></script></body></html>
