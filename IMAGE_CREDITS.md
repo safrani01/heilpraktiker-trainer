@@ -1,3 +1,5 @@
+**Stand der fachbezogenen Bildzuordnungen und Quellenprüfung: 02.12.2026.**
+
 # Bildnachweise – Heilpraktiker Lernakademie
 
 Die folgenden externen Abbildungen werden in den Lernkarten verwendet. Die Bildunterschrift in der App verlinkt jeweils direkt auf die Commons-Dateiseite. Dort stehen die vollständigen Lizenzbedingungen und gegebenenfalls weitere Metadaten.
