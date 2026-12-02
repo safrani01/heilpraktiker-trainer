@@ -25,7 +25,7 @@ if (!html.includes("S.dailyGoal=Math.min(50") || !html.includes("function toggle
 if (!html.includes("s.box<6")) errors.push("Long-term spaced repetition does not include mastered questions.");
 if (!html.includes("max-height:140px") || !html.includes("max-height:180px")) errors.push("Mobile lesson image constraints are missing.");
 if (!html.includes('<script src="./enhancements.js"></script>')) errors.push("Enhancement script is not loaded.");
-if (!sw.includes("'./enhancements.js'") || !/const CACHE=\'hp-lernademie-v\\d+\'/.test(sw)) errors.push("Service worker cache was not updated for the enhancement script.");
+if (!sw.includes("'./enhancements.js'") || !/const CACHE='hp-lernademie-v[0-9]+'/.test(sw)) errors.push("Service worker cache was not updated for the enhancement script.");
 if (topicIds.length !== 20) errors.push("Expected 20 topic image assignments, found " + topicIds.length);
 if (errors.length) {
   console.error(errors.join("\n"));
