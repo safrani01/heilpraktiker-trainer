@@ -67,6 +67,7 @@ const allIds = new Set();
 for (let i = 0; i < 6; i++) {
   app.startExam(i);
   if (!app.QZ || app.QZ.list.length !== 60) throw new Error("Musterprüfung " + (i + 1) + " does not contain 60 questions.");
+  if (app.QZ.examSet !== i || app.QZ.title !== "Musterprüfung " + (i + 1)) throw new Error("Musterprüfung " + (i + 1) + " did not start correctly.");
   const actualByTopic = Object.fromEntries(topics.map(t => [t.id, 0]));
   app.QZ.list.forEach(item => { actualByTopic[item.q.t] = (actualByTopic[item.q.t] || 0) + 1; });
   const totalWeight = topics.reduce((sum, t) => sum + t.w, 0);
