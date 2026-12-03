@@ -2194,12 +2194,36 @@ function readerStep(delta){if(!readerPdf)return;readerPage=Math.max(1,Math.min(r
 function readerGoPage(){if(!readerPdf)return;const n=Number($('#readerPageNo').value);if(Number.isInteger(n)&&n>=1&&n<=readerPdf.numPages){readerPage=n;readerRender()}else $('#readerPageNo').value=readerPage}
 function readerZoom(delta){readerScale=Math.max(.65,Math.min(3.2,readerScale+delta));readerRender()}
 function readerResetZoom(){readerScale=1.15;readerRender()}
-let readerPinchDistance=0,readerPinchScale=1;
+let readerPinchDistance=0,readerPinchScale=1,readerPinchPreview=1;
 function readerBindPinch(){
   const el=$('#readerCanvasWrap');if(!el||el.dataset.pinchBound)return;el.dataset.pinchBound='1';
-  el.addEventListener('touchstart',e=>{if(e.touches.length===2){readerPinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);readerPinchScale=readerScale;}},{passive:true});
-  el.addEventListener('touchmove',e=>{if(e.touches.length===2&&readerPinchDistance>0){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);readerScale=Math.max(.65,Math.min(3.2,readerPinchScale*d/readerPinchDistance));}},{passive:false});
-  el.addEventListener('touchend',e=>{if(e.touches.length<2&&readerPinchDistance>0){readerPinchDistance=0;readerRender();}},{passive:true});
+  el.style.touchAction='none';
+  el.addEventListener('touchstart',e=>{
+    if(e.touches.length===2){
+      e.preventDefault();
+      readerPinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      readerPinchScale=readerScale;readerPinchPreview=1;
+    }
+  },{passive:false});
+  el.addEventListener('touchmove',e=>{
+    if(e.touches.length===2&&readerPinchDistance>0){
+      e.preventDefault();
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      const next=Math.max(.65,Math.min(3.2,readerPinchScale*d/readerPinchDistance));
+      readerPinchPreview=next/readerPinchScale;
+      const canvas=$('#readerCanvas');if(canvas)canvas.style.transform='scale('+readerPinchPreview+')';
+    }
+  },{passive:false});
+  const finish=()=>{
+    if(readerPinchDistance>0){
+      readerPinchDistance=0;
+      const canvas=$('#readerCanvas');if(canvas)canvas.style.transform='';
+      readerScale=Math.max(.65,Math.min(3.2,readerPinchScale*readerPinchPreview));
+      readerPinchPreview=1;readerRender();
+    }
+  };
+  el.addEventListener('touchend',e=>{if(e.touches.length<2)finish();},{passive:true});
+  el.addEventListener('touchcancel',finish,{passive:true});
 }
 window.addEventListener('resize',()=>{if(readerPdf){clearTimeout(window.readerResizeTimer);window.readerResizeTimer=setTimeout(()=>readerRender(),180)}});
 async function readerChoose(input){
@@ -2222,7 +2246,7 @@ V.book=async()=>{
   '<section class="card"><label for="readerFile"><b>PDF-Dateien hinzufügen</b></label><input id="readerFile" type="file" accept="application/pdf,.pdf" multiple style="display:block;width:100%;margin:12px 0" onchange="readerChoose(this)"><p class="mut">Du kannst mehrere PDFs gleichzeitig auswählen. Es gibt keine feste App-Begrenzung; die tatsächliche Anzahl hängt nur vom freien Speicherplatz und den Browsergrenzen des Geräts ab. Auf anderen Geräten müssen die Dateien dort erneut hinzugefügt werden.</p><div id="readerStatus" class="mut" aria-live="polite">Deine lokal gespeicherten Bücher werden geladen …</div></section>'+
   '<section class="card"><div id="readerLibrary"></div></section>'+
   '<section class="card" id="readerControls" hidden><div class="row"><button id="readerPrev" class="b s" onclick="readerStep(-1)">← Zurück</button><div class="row" style="gap:5px"><input id="readerPageNo" type="number" min="1" value="1" aria-label="Seitenzahl" style="width:76px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="readerGoPage()"><span id="readerPageTotal" class="mut"></span></div><button id="readerNext" class="b" onclick="readerStep(1)">Weiter →</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="b s" onclick="readerZoom(-.15)">A−</button><button class="b s" onclick="readerResetZoom()">Anpassen</button><button class="b s" onclick="readerZoom(.15)">A+</button><button id="readerLandscapeBtn" class="b s" onclick="readerToggleFullscreen()">⛶ Vollbild</button></div></section>'+
-  '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0;touch-action:pan-x pan-y"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
+  '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0;touch-action:none"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
   await readerRenderLibrary();
   const saved=(await readerGetAll())[0];
   if(saved)await readerOpenStored(saved.id);
