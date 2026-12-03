@@ -2070,16 +2070,55 @@ V.mehr=()=>{$('#v').innerHTML=`<section class="card hero"><div class="hero-pill"
 let readerPdf=null, readerPage=1, readerScale=1.15, readerBusy=false;
 const READER_DB='hp-private-reader', READER_STORE='pdf';
 function readerDb(){return new Promise((resolve,reject)=>{const q=indexedDB.open(READER_DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(READER_STORE);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
-async function readerStore(bytes){try{const db=await readerDb();await new Promise((res,rej)=>{const tx=db.transaction(READER_STORE,'readwrite');tx.objectStore(READER_STORE).put(bytes,'book');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close();return true}catch(e){console.warn('Lokale PDF-Speicherung nicht möglich',e);return false}}
-async function readerGet(){try{const db=await readerDb();const value=await new Promise((res,rej)=>{const q=db.transaction(READER_STORE).objectStore(READER_STORE).get('book');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});db.close();return value||null}catch(e){return null}}
-function readerProgressKey(){return 'hp_private_book_page_v1'}
+let readerCurrentId=null,readerCurrentName='';
+function readerProgressKey(){return 'hp_private_book_page_v1_'+(readerCurrentId||'legacy')}
+async function readerStoreFile(file,bytes){
+  const id='pdf_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);
+  const record={id,name:file.name,size:file.size,addedAt:Date.now(),bytes};
+  const db=await readerDb();
+  await new Promise((res,rej)=>{const tx=db.transaction(READER_STORE,'readwrite');tx.objectStore(READER_STORE).put(record,id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+  db.close();return record;
+}
+async function readerGetAll(){
+  try{
+    const db=await readerDb();
+    const store=db.transaction(READER_STORE).objectStore(READER_STORE);
+    const records=await new Promise((res,rej)=>{const q=store.getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});
+    const legacy=await new Promise((res,rej)=>{const q=db.transaction(READER_STORE).objectStore(READER_STORE).get('book');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+    db.close();
+    const list=records.filter(x=>x&&x.id&&x.bytes);
+    if(legacy instanceof ArrayBuffer || legacy instanceof Uint8Array){
+      if(!list.some(x=>x.id==='legacy-book'))list.unshift({id:'legacy-book',name:'Bisher gespeichertes Buch.pdf',size:legacy.byteLength||legacy.length,addedAt:0,bytes:legacy});
+    }
+    return list;
+  }catch(e){console.warn('PDF-Bibliothek konnte nicht gelesen werden',e);return []}
+}
+async function readerDelete(id){
+  if(!confirm('Dieses PDF wirklich aus der Bibliothek auf diesem Gerät löschen?'))return;
+  try{const db=await readerDb();await new Promise((res,rej)=>{const tx=db.transaction(READER_STORE,'readwrite');tx.objectStore(READER_STORE).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});db.close();
+    localStorage.removeItem('hp_private_book_page_v1_'+id);
+    if(readerCurrentId===id){readerPdf=null;readerCurrentId=null;readerCurrentName='';$('#readerControls').hidden=true;$('#readerCanvasWrap').hidden=true;$('#readerStatus').textContent='Bitte ein Buch auswählen.'}
+    await readerRenderLibrary();
+  }catch(e){alert('PDF konnte nicht gelöscht werden: '+e.message)}
+}
+async function readerRenderLibrary(){
+  const host=$('#readerLibrary');if(!host)return;
+  const list=await readerGetAll();
+  host.innerHTML=list.length?'<h3>Deine PDF-Bibliothek ('+list.length+')</h3>'+list.map(x=>'<div class="row" style="border-top:1px solid var(--bd);padding:10px 0;gap:8px"><div style="min-width:0;flex:1"><b style="overflow-wrap:anywhere">'+esc(x.name||'PDF-Dokument')+'</b><div class="mut">'+(x.size?((x.size/1048576).toFixed(1)+' MB · '):'')+'Auf diesem Gerät</div></div><button class="b s" onclick="readerOpenStored(\''+x.id+'\')">Öffnen</button><button class="b r" onclick="readerDelete(\''+x.id+'\')">Löschen</button></div>').join(''):'<p class="mut">Noch keine PDF-Dateien hinzugefügt.</p>';
+}
+async function readerOpenStored(id){
+  const list=await readerGetAll(),record=list.find(x=>x.id===id);if(!record)return;
+  readerCurrentId=record.id;readerCurrentName=record.name||'PDF';
+  readerPage=Math.max(1,Number(localStorage.getItem(readerProgressKey()))||1);
+  try{await readerOpenBytes(record.bytes)}catch(e){$('#readerStatus').textContent='PDF konnte nicht geöffnet werden: '+e.message}
+}
 async function readerOpenBytes(bytes){
   if(!window.pdfjsLib){$('#readerStatus').textContent='PDF-Leser wird geladen. Bitte kurz warten …';await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('PDF-Leser konnte nicht geladen werden'));document.head.appendChild(sc)});}
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   $('#readerStatus').textContent='Buch wird geöffnet …';
   readerPdf=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
   readerPage=Math.min(readerPdf.numPages,Math.max(1,Number(localStorage.getItem(readerProgressKey()))||1));
-  $('#readerStatus').textContent=readerPdf.numPages+' Seiten · Nur auf diesem Gerät gespeichert';
+  $('#readerStatus').textContent=(readerCurrentName?readerCurrentName+' · ':'')+readerPdf.numPages+' Seiten · Nur auf diesem Gerät gespeichert';
   $('#readerControls').hidden=false;$('#readerCanvasWrap').hidden=false;
   readerBindSwipe();
   await readerRender();
@@ -2121,19 +2160,29 @@ function readerStep(delta){if(!readerPdf)return;readerPage=Math.max(1,Math.min(r
 function readerGoPage(){if(!readerPdf)return;const n=Number($('#readerPageNo').value);if(Number.isInteger(n)&&n>=1&&n<=readerPdf.numPages){readerPage=n;readerRender()}else $('#readerPageNo').value=readerPage}
 function readerZoom(delta){readerScale=Math.max(.75,Math.min(1.8,readerScale+delta));readerRender()}
 async function readerChoose(input){
-  const file=input.files&&input.files[0];if(!file)return;
-  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Bitte eine PDF-Datei auswählen.');return}
-  const bytes=await file.arrayBuffer();await readerStore(bytes);
-  readerPage=Number(localStorage.getItem(readerProgressKey()))||1;
-  try{await readerOpenBytes(bytes)}catch(e){$('#readerStatus').textContent='PDF konnte nicht geöffnet werden: '+e.message}
+  const files=Array.from(input.files||[]);if(!files.length)return;
+  const valid=files.filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+  if(!valid.length){alert('Bitte PDF-Dateien auswählen.');return}
+  const status=$('#readerStatus');status.textContent=valid.length+' PDF-Datei(en) werden lokal gespeichert …';
+  let first=null,added=0;
+  for(const file of valid){
+    try{const bytes=await file.arrayBuffer();const record=await readerStoreFile(file,bytes);if(!first)first=record;added++}
+    catch(e){console.warn('PDF konnte nicht gespeichert werden: '+file.name,e)}
+  }
+  await readerRenderLibrary();
+  if(first){readerCurrentId=first.id;readerCurrentName=first.name;readerPage=1;try{await readerOpenBytes(first.bytes)}catch(e){status.textContent='PDF konnte nicht geöffnet werden: '+e.message}}
+  status.textContent=added+' PDF-Datei(en) zur Bibliothek hinzugefügt. Speicherplatz des Geräts beachten.';
+  input.value='';
 }
 V.book=async()=>{
-  $('#v').innerHTML='<section class="card hero"><div class="hero-pill">✦ Persönlicher Lesebereich</div><h2>Dein eigenes Prüfungsskript</h2><div class="hero-meta">Öffne die gekaufte PDF-Datei direkt auf diesem Gerät. Die Datei wird nicht an die App oder einen Server übertragen.</div></section>'+
-  '<section class="card"><label for="readerFile"><b>PDF-Buch auswählen</b></label><input id="readerFile" type="file" accept="application/pdf,.pdf" style="display:block;width:100%;margin:12px 0" onchange="readerChoose(this)"><p class="mut">Beim ersten Öffnen die PDF auswählen. Sie wird – sofern der Gerätespeicher es erlaubt – privat im Browser dieses Geräts hinterlegt. Auf einem anderen Gerät muss die Datei dort ebenfalls ausgewählt werden.</p><div id="readerStatus" class="mut" aria-live="polite">Suche nach einem lokal gespeicherten Buch …</div></section>'+
+  $('#v').innerHTML='<section class="card hero"><div class="hero-pill">✦ Persönlicher Lesebereich</div><h2>Deine PDF-Bibliothek</h2><div class="hero-meta">Füge beliebig viele PDF-Bücher hinzu. Die Dateien bleiben ausschließlich im Browser dieses Geräts und werden nicht an einen Server übertragen.</div></section>'+
+  '<section class="card"><label for="readerFile"><b>PDF-Dateien hinzufügen</b></label><input id="readerFile" type="file" accept="application/pdf,.pdf" multiple style="display:block;width:100%;margin:12px 0" onchange="readerChoose(this)"><p class="mut">Du kannst mehrere PDFs gleichzeitig auswählen. Es gibt keine feste App-Begrenzung; die tatsächliche Anzahl hängt nur vom freien Speicherplatz und den Browsergrenzen des Geräts ab. Auf anderen Geräten müssen die Dateien dort yeniden hinzugefügt werden.</p><div id="readerStatus" class="mut" aria-live="polite">Deine lokal gespeicherten Bücher werden geladen …</div></section>'+
+  '<section class="card"><div id="readerLibrary"></div></section>'+
   '<section class="card" id="readerControls" hidden><div class="row"><button id="readerPrev" class="b s" onclick="readerStep(-1)">← Zurück</button><div class="row" style="gap:5px"><input id="readerPageNo" type="number" min="1" value="1" aria-label="Seitenzahl" style="width:76px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="readerGoPage()"><span id="readerPageTotal" class="mut"></span></div><button id="readerNext" class="b" onclick="readerStep(1)">Weiter →</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="b s" onclick="readerZoom(-.15)">A−</button><span class="mut">Zoom</span><button class="b s" onclick="readerZoom(.15)">A+</button></div></section>'+
   '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
-  const saved=await readerGet();
-  if(saved){try{await readerOpenBytes(saved)}catch(e){$('#readerStatus').textContent='Gespeicherte PDF konnte nicht geöffnet werden. Bitte erneut auswählen.'}}
+  await readerRenderLibrary();
+  const saved=(await readerGetAll())[0];
+  if(saved)await readerOpenStored(saved.id);
 };
 V.stat=()=>{const all=Object.values(S.st);const seen=all.reduce((a,s)=>a+s.seen,0),right=all.reduce((a,s)=>a+s.right,0);const caseTotal=CASE_BANK.reduce((a,c)=>a+c.steps.length,0),caseDone=CASE_BANK.reduce((a,c)=>a+caseProgress(c).done,0),caseKnown=CASE_BANK.reduce((a,c)=>a+caseProgress(c).known,0);
   $('#v').innerHTML=`<h2>Statistik</h2><div class="card"><div class="row"><span>Beantwortet: <b>${seen}</b></span><span>Richtig: <b>${pct(right,seen)} %</b></span><span>Gelernt (Box ≥ 3): <b>${all.filter(s=>s.box>=3).length}/${QS.length}</b></span></div></div>
