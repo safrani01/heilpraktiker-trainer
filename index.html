@@ -246,6 +246,9 @@ nav button span{font-size:10px!important;line-height:1.2!important}
 .daily-dashboard .dash-weak button{border:1px solid var(--bd);background:var(--pri2);color:var(--pri);border-radius:9px;padding:7px 10px;font-weight:700}
 .week-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;height:76px;margin:12px 0 4px}.week-bars span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:10px;color:var(--mut)}.week-bars i{display:block;width:100%;max-width:22px;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#42c7b6,var(--pri))}
 #networkStatus{display:block;margin:4px 0 0 34px;font-size:10px;opacity:.82}
+
+#readerCanvasWrap:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:12px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow:auto!important;background:#e9eff0!important;text-align:center!important;display:block!important;z-index:2147483000!important}
+#readerCanvasWrap:fullscreen #readerCanvas{display:block!important;margin:0 auto!important;max-width:none!important;flex:none!important}
 </style></head><body><header><h1><svg class="heart" viewBox="0 0 32 32"><path d="M16 29C5 21 2 12 7 7c4-4 8-2 9 2 1-4 5-6 9-2 5 5 2 14-9 22z" fill="#fff"/><path d="M8 17h5l2-5 3 9 2-4h4" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Heilpraktiker Lernakademie</h1><small id="sub"></small></header><main id="v"></main>
 <nav id="nav"></nav><script>const TOPICS=[],QS=[],_cnt={};
 function addTopic(t){TOPICS.push(t);}
@@ -2124,12 +2127,19 @@ async function readerOpenBytes(bytes){
   await readerRender();
 }
 async function readerRender(){
-  if(!readerPdf||readerBusy)return;readerBusy=true;
+  if(!readerPdf)return;
+  if(readerBusy){readerRenderPending=true;return}
+  readerBusy=true;
   try{
     const page=await readerPdf.getPage(readerPage),canvas=$('#readerCanvas'),ctx=canvas.getContext('2d');
     const base=page.getViewport({scale:1}),wrap=$('#readerCanvasWrap');
-    const available=Math.max(280,wrap.clientWidth-20),fit=available/base.width;
-    const viewport=page.getViewport({scale:Math.min(3.6,Math.max(.5,fit*readerScale))});
+    const fullscreen=!!document.fullscreenElement;
+    const availableW=Math.max(240,(fullscreen?window.innerWidth:wrap.clientWidth)-24);
+    const availableH=Math.max(240,(fullscreen?window.innerHeight:window.innerHeight)-24);
+    const fitW=availableW/base.width;
+    const fit=fullscreen?Math.min(fitW,availableH/base.height):fitW;
+    const viewport=page.getViewport({scale:Math.min(3.6,Math.max(.25,fit*readerScale))});
+    canvas.style.transform='';
     canvas.width=Math.floor(viewport.width*devicePixelRatio);canvas.height=Math.floor(viewport.height*devicePixelRatio);
     canvas.style.width=Math.floor(viewport.width)+'px';canvas.style.height=Math.floor(viewport.height)+'px';canvas.style.maxWidth='none';
     await page.render({canvasContext:ctx,viewport,transform:devicePixelRatio!==1?[devicePixelRatio,0,0,devicePixelRatio,0,0]:null}).promise;
@@ -2137,12 +2147,15 @@ async function readerRender(){
     $('#readerPrev').disabled=readerPage<=1;$('#readerNext').disabled=readerPage>=readerPdf.numPages;
     localStorage.setItem(readerProgressKey(),String(readerPage));
   }catch(e){$('#readerStatus').textContent='Seite konnte nicht dargestellt werden: '+e.message}
-  finally{readerBusy=false}
+  finally{
+    readerBusy=false;
+    if(readerRenderPending){readerRenderPending=false;setTimeout(()=>readerRender(),60)}
+  }
 }
 let readerSwipeBoundEl=null;
 function readerBindSwipe(){
   const el=$('#readerCanvasWrap');if(!el||readerSwipeBoundEl===el)return;
-  readerSwipeBoundEl=el;el.style.touchAction='pan-y';el.style.userSelect='none';
+  readerSwipeBoundEl=el;el.style.touchAction='pan-x pan-y';el.style.userSelect='none';
   let startX=0,startY=0,tracking=false;
   el.addEventListener('pointerdown',e=>{
     if(e.pointerType!=='touch')return;
@@ -2151,7 +2164,7 @@ function readerBindSwipe(){
   el.addEventListener('pointerup',e=>{
     if(!tracking)return;tracking=false;
     const dx=e.clientX-startX,dy=e.clientY-startY;
-    if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3||readerBusy)return;
+    const canvas=$('#readerCanvas');const zoomed=canvas&&(canvas.scrollWidth>el.clientWidth+8||canvas.scrollHeight>el.clientHeight+8);if(zoomed||Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3||readerBusy)return;
     readerStep(dx<0?1:-1);
   },{passive:true});
   el.addEventListener('pointercancel',()=>{tracking=false},{passive:true});
@@ -2197,29 +2210,27 @@ function readerResetZoom(){readerScale=1.15;readerRender()}
 let readerPinchDistance=0,readerPinchScale=1,readerPinchPreview=1;
 function readerBindPinch(){
   const el=$('#readerCanvasWrap');if(!el||el.dataset.pinchBound)return;el.dataset.pinchBound='1';
-  el.style.touchAction='none';
+  el.style.touchAction='pan-x pan-y';
   el.addEventListener('touchstart',e=>{
     if(e.touches.length===2){
-      e.preventDefault();
       readerPinchDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
       readerPinchScale=readerScale;readerPinchPreview=1;
     }
-  },{passive:false});
+  },{passive:true});
   el.addEventListener('touchmove',e=>{
     if(e.touches.length===2&&readerPinchDistance>0){
       e.preventDefault();
       const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      const next=Math.max(.65,Math.min(3.2,readerPinchScale*d/readerPinchDistance));
-      readerPinchPreview=next/readerPinchScale;
-      const canvas=$('#readerCanvas');if(canvas)canvas.style.transform='scale('+readerPinchPreview+')';
+      readerPinchPreview=d/readerPinchDistance;
+      readerScale=Math.max(.65,Math.min(3.2,readerPinchScale*readerPinchPreview));
     }
   },{passive:false});
   const finish=()=>{
     if(readerPinchDistance>0){
       readerPinchDistance=0;
-      const canvas=$('#readerCanvas');if(canvas)canvas.style.transform='';
       readerScale=Math.max(.65,Math.min(3.2,readerPinchScale*readerPinchPreview));
-      readerPinchPreview=1;readerRender();
+      readerPinchPreview=1;
+      setTimeout(()=>readerRender(),80);
     }
   };
   el.addEventListener('touchend',e=>{if(e.touches.length<2)finish();},{passive:true});
@@ -2246,7 +2257,7 @@ V.book=async()=>{
   '<section class="card"><label for="readerFile"><b>PDF-Dateien hinzufügen</b></label><input id="readerFile" type="file" accept="application/pdf,.pdf" multiple style="display:block;width:100%;margin:12px 0" onchange="readerChoose(this)"><p class="mut">Du kannst mehrere PDFs gleichzeitig auswählen. Es gibt keine feste App-Begrenzung; die tatsächliche Anzahl hängt nur vom freien Speicherplatz und den Browsergrenzen des Geräts ab. Auf anderen Geräten müssen die Dateien dort erneut hinzugefügt werden.</p><div id="readerStatus" class="mut" aria-live="polite">Deine lokal gespeicherten Bücher werden geladen …</div></section>'+
   '<section class="card"><div id="readerLibrary"></div></section>'+
   '<section class="card" id="readerControls" hidden><div class="row"><button id="readerPrev" class="b s" onclick="readerStep(-1)">← Zurück</button><div class="row" style="gap:5px"><input id="readerPageNo" type="number" min="1" value="1" aria-label="Seitenzahl" style="width:76px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="readerGoPage()"><span id="readerPageTotal" class="mut"></span></div><button id="readerNext" class="b" onclick="readerStep(1)">Weiter →</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="b s" onclick="readerZoom(-.15)">A−</button><button class="b s" onclick="readerResetZoom()">Anpassen</button><button class="b s" onclick="readerZoom(.15)">A+</button><button id="readerLandscapeBtn" class="b s" onclick="readerToggleFullscreen()">⛶ Vollbild</button></div></section>'+
-  '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0;touch-action:none"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
+  '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0;touch-action:pan-x pan-y"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
   await readerRenderLibrary();
   const saved=(await readerGetAll())[0];
   if(saved)await readerOpenStored(saved.id);
