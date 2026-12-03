@@ -2120,7 +2120,7 @@ async function readerOpenBytes(bytes){
   readerPage=Math.min(readerPdf.numPages,Math.max(1,Number(localStorage.getItem(readerProgressKey()))||1));
   $('#readerStatus').textContent=(readerCurrentName?readerCurrentName+' · ':'')+readerPdf.numPages+' Seiten · Nur auf diesem Gerät gespeichert';
   $('#readerControls').hidden=false;$('#readerCanvasWrap').hidden=false;
-  readerBindSwipe();readerBindPinch();
+  readerBindSwipe();readerBindPinch();readerBindDoubleTap();
   await readerRender();
 }
 async function readerRender(){
@@ -2156,6 +2156,44 @@ function readerBindSwipe(){
   },{passive:true});
   el.addEventListener('pointercancel',()=>{tracking=false},{passive:true});
 }
+let readerLandscape=false,readerLastTap=0;
+async function readerToggleLandscape(){
+  const el=$('#readerCanvasWrap');if(!el)return;
+  try{
+    if(readerLandscape){
+      if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+      if(document.fullscreenElement)await document.exitFullscreen();
+      readerLandscape=false;
+      $('#readerLandscapeBtn').textContent='↔ Querformat';
+      $('#readerStatus').textContent='Normalansicht aktiviert.';
+      return;
+    }
+    if(!document.fullscreenElement){
+      if(!el.requestFullscreen)throw new Error('Der Browser unterstützt den Vollbildmodus nicht.');
+      await el.requestFullscreen();
+    }
+    if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
+    else throw new Error('Dein Browser unterstützt keine automatische Querformat-Sperre.');
+    readerLandscape=true;
+    $('#readerLandscapeBtn').textContent='↕ Hochformat';
+    $('#readerStatus').textContent='Querformat aktiviert. Zum Zurückkehren erneut doppeltippen oder „Hochformat“ wählen.';
+    setTimeout(()=>readerRender(),250);
+  }catch(e){
+    $('#readerStatus').textContent='Querformat konnte nicht automatisch aktiviert werden. Bitte Android „Automatisch drehen“ einschalten und die App als installierte App öffnen. ('+e.message+')';
+    if(document.fullscreenElement){try{await document.exitFullscreen()}catch(_){}}
+  }
+}
+function readerBindDoubleTap(){
+  const el=$('#readerCanvasWrap');if(!el||el.dataset.doubleTapBound)return;el.dataset.doubleTapBound='1';
+  el.addEventListener('dblclick',e=>{e.preventDefault();readerToggleLandscape()});
+  el.addEventListener('touchend',e=>{
+    if(e.changedTouches.length!==1)return;
+    const t=e.changedTouches[0],now=Date.now();
+    if(now-readerLastTap<360){e.preventDefault();readerLastTap=0;readerToggleLandscape();}
+    else readerLastTap=now;
+  },{passive:false});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&readerLandscape){readerLandscape=false;if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();const b=$('#readerLandscapeBtn');if(b)b.textContent='↔ Querformat';setTimeout(()=>readerRender(),180)}});
+}
 function readerStep(delta){if(!readerPdf)return;readerPage=Math.max(1,Math.min(readerPdf.numPages,readerPage+delta));readerRender()}
 function readerGoPage(){if(!readerPdf)return;const n=Number($('#readerPageNo').value);if(Number.isInteger(n)&&n>=1&&n<=readerPdf.numPages){readerPage=n;readerRender()}else $('#readerPageNo').value=readerPage}
 function readerZoom(delta){readerScale=Math.max(.65,Math.min(3.2,readerScale+delta));readerRender()}
@@ -2187,7 +2225,7 @@ V.book=async()=>{
   $('#v').innerHTML='<section class="card hero"><div class="hero-pill">✦ Persönlicher Lesebereich</div><h2>Deine PDF-Bibliothek</h2><div class="hero-meta">Füge beliebig viele PDF-Bücher hinzu. Die Dateien bleiben ausschließlich im Browser dieses Geräts und werden nicht an einen Server übertragen.</div></section>'+
   '<section class="card"><label for="readerFile"><b>PDF-Dateien hinzufügen</b></label><input id="readerFile" type="file" accept="application/pdf,.pdf" multiple style="display:block;width:100%;margin:12px 0" onchange="readerChoose(this)"><p class="mut">Du kannst mehrere PDFs gleichzeitig auswählen. Es gibt keine feste App-Begrenzung; die tatsächliche Anzahl hängt nur vom freien Speicherplatz und den Browsergrenzen des Geräts ab. Auf anderen Geräten müssen die Dateien dort erneut hinzugefügt werden.</p><div id="readerStatus" class="mut" aria-live="polite">Deine lokal gespeicherten Bücher werden geladen …</div></section>'+
   '<section class="card"><div id="readerLibrary"></div></section>'+
-  '<section class="card" id="readerControls" hidden><div class="row"><button id="readerPrev" class="b s" onclick="readerStep(-1)">← Zurück</button><div class="row" style="gap:5px"><input id="readerPageNo" type="number" min="1" value="1" aria-label="Seitenzahl" style="width:76px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="readerGoPage()"><span id="readerPageTotal" class="mut"></span></div><button id="readerNext" class="b" onclick="readerStep(1)">Weiter →</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="b s" onclick="readerZoom(-.15)">A−</button><button class="b s" onclick="readerResetZoom()">Anpassen</button><button class="b s" onclick="readerZoom(.15)">A+</button></div></section>'+
+  '<section class="card" id="readerControls" hidden><div class="row"><button id="readerPrev" class="b s" onclick="readerStep(-1)">← Zurück</button><div class="row" style="gap:5px"><input id="readerPageNo" type="number" min="1" value="1" aria-label="Seitenzahl" style="width:76px;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="readerGoPage()"><span id="readerPageTotal" class="mut"></span></div><button id="readerNext" class="b" onclick="readerStep(1)">Weiter →</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="b s" onclick="readerZoom(-.15)">A−</button><button class="b s" onclick="readerResetZoom()">Anpassen</button><button class="b s" onclick="readerZoom(.15)">A+</button><button id="readerLandscapeBtn" class="b s" onclick="readerToggleLandscape()">↔ Querformat</button></div></section>'+
   '<section class="card" id="readerCanvasWrap" hidden style="padding:8px;overflow:auto;text-align:center;background:#e9eff0;touch-action:pan-x pan-y"><canvas id="readerCanvas" style="display:block;margin:0 auto;background:white;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)"></canvas></section>';
   await readerRenderLibrary();
   const saved=(await readerGetAll())[0];
