@@ -1749,7 +1749,7 @@ function plan(){
 let tab='home';
 const TABS=[['home','Heute'],['themen','Lernen'],['trainer','Üben'],['sim','Prüfung'],['mehr','Mehr']];
 const NAV_PATH={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',themen:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 11h8"/>',trainer:'<path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="m14.8 6.2 3 3"/>',sim:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mehr:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
-function nav(){const act={arch:'mehr',karten:'mehr',stat:'mehr',fall:'mehr',mund:'mehr',lern:'mehr',ueb:'mehr',lesson:'themen'}[tab]||tab;$('#nav').innerHTML=TABS.map(t=>`<button type="button" class="${act===t[0]?'on':''}" aria-label="${t[1]}" onclick="go('${t[0]}')"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">${NAV_PATH[t[0]]}</svg><span>${t[1]}</span></button>`).join('')}
+function nav(){const act={arch:'mehr',karten:'mehr',stat:'mehr',fall:'mehr',mund:'mehr',lern:'mehr',ueb:'mehr',book:'mehr',lesson:'themen'}[tab]||tab;$('#nav').innerHTML=TABS.map(t=>`<button type="button" class="${act===t[0]?'on':''}" aria-label="${t[1]}" onclick="go('${t[0]}')"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">${NAV_PATH[t[0]]}</svg><span>${t[1]}</span></button>`).join('')}
 function go(t,arg){tab=t;nav();window.scrollTo(0,0);V[t](arg)}
 const tg=t=>`<span class="tag ${t.prio}">${t.prio}</span>`;
 const V={};
