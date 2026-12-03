@@ -1,4 +1,4 @@
-const CACHE='hp-lernademie-v38';
+const CACHE='hp-lernademie-v39';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./academy.js','./enhancements.js'];
 
 self.addEventListener('install',event=>{
