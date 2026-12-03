@@ -2081,6 +2081,7 @@ async function readerOpenBytes(bytes){
   readerPage=Math.min(readerPdf.numPages,Math.max(1,Number(localStorage.getItem(readerProgressKey()))||1));
   $('#readerStatus').textContent=readerPdf.numPages+' Seiten · Nur auf diesem Gerät gespeichert';
   $('#readerControls').hidden=false;$('#readerCanvasWrap').hidden=false;
+  readerBindSwipe();
   await readerRender();
 }
 async function readerRender(){
@@ -2098,6 +2099,23 @@ async function readerRender(){
     localStorage.setItem(readerProgressKey(),String(readerPage));
   }catch(e){$('#readerStatus').textContent='Seite konnte nicht dargestellt werden: '+e.message}
   finally{readerBusy=false}
+}
+let readerSwipeBoundEl=null;
+function readerBindSwipe(){
+  const el=$('#readerCanvasWrap');if(!el||readerSwipeBoundEl===el)return;
+  readerSwipeBoundEl=el;el.style.touchAction='pan-y';el.style.userSelect='none';
+  let startX=0,startY=0,tracking=false;
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch')return;
+    startX=e.clientX;startY=e.clientY;tracking=true;
+  },{passive:true});
+  el.addEventListener('pointerup',e=>{
+    if(!tracking)return;tracking=false;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3||readerBusy)return;
+    readerStep(dx<0?1:-1);
+  },{passive:true});
+  el.addEventListener('pointercancel',()=>{tracking=false},{passive:true});
 }
 function readerStep(delta){if(!readerPdf)return;readerPage=Math.max(1,Math.min(readerPdf.numPages,readerPage+delta));readerRender()}
 function readerGoPage(){if(!readerPdf)return;const n=Number($('#readerPageNo').value);if(Number.isInteger(n)&&n>=1&&n<=readerPdf.numPages){readerPage=n;readerRender()}else $('#readerPageNo').value=readerPage}
